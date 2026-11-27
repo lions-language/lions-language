@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/performance/series-v1.schema.json",
+  "title": "Lions performance series v1",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "series_id", "plan_id", "plan_path", "source_plan_sha256", "plan_sha256", "started_at_utc", "completed_at_utc", "status", "result_classification", "performance_conclusion_allowed", "phase_order", "failure"],
+  "properties": {
+    "schema_id": {"const": "lions.performance.series.v1"},
+    "schema_version": {"const": 1},
+    "series_id": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "plan_path": {"type": "string"},
+    "source_plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan_sha256": {"type": ["string", "null"]},
+    "started_at_utc": {"type": "string"},
+    "completed_at_utc": {"type": ["string", "null"]},
+    "status": {"enum": ["running", "captured", "analyzed", "failed"]},
+    "result_classification": {"type": ["string", "null"]},
+    "performance_conclusion_allowed": {"type": "boolean"},
+    "phase_order": {"type": "array", "items": {"type": "string"}},
+    "failure": {"type": ["string", "null"]},
+    "analysis_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}

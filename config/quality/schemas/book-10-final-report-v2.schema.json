@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-final-report-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "generated_at", "manifest", "source_snapshot", "environment", "profiles", "historical_regressions", "stage_stability", "capability_summary", "workload_summary", "deferred_summary", "planned_tests", "active_tests", "final_tests", "correctness_mismatches", "sanitizer_errors", "unclassified_capabilities", "missing_workloads", "nondeterministic_artifacts", "performance_conclusion", "book_tag", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-10-final-report-v2"},
+    "generated_at": {"type": "string"},
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "scope_path", "scope_sha256"],
+      "properties": {
+        "path": {"const": "config/quality/book-10-corpus.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "scope_path": {"const": "config/quality/book-10-capability-scope.json"},
+        "scope_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "source_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "id", "base_commit", "subdirectory", "worktree_clean", "status_sha256", "tree_sha256", "file_count", "deleted_tracked_paths", "archive_format", "archive_path", "archive_sha256", "archive_bytes"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "id": {"const": "book-10-source-snapshot-v1"},
+        "base_commit": {"type": "string"},
+        "subdirectory": {"const": "lions-language"},
+        "worktree_clean": {"type": "boolean"},
+        "status_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "file_count": {"type": "integer", "minimum": 1},
+        "deleted_tracked_paths": {"type": "array", "items": {"type": "string"}},
+        "archive_format": {"const": "zip-deflate-fixed-mtime-v1"},
+        "archive_path": {"type": "string"},
+        "archive_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "archive_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "go", "llvm", "lions", "git_commit", "child_max_rss_kib", "sha256"],
+      "properties": {
+        "target": {"const": "x86_64-unknown-linux-gnu"},
+        "go": {"type": "string"},
+        "llvm": {"type": "string"},
+        "lions": {"type": "string"},
+        "git_commit": {"type": "string"},
+        "child_max_rss_kib": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "commands", "tests", "core_capsules", "passed"],
+        "properties": {
+          "profile": {"enum": ["debug", "release", "sanitize"]},
+          "commands": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["command", "exit_code", "duration_seconds", "log", "sha256"],
+              "properties": {
+                "command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                "exit_code": {"const": 0},
+                "duration_seconds": {"type": "number", "minimum": 0},
+                "log": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          },
+          "tests": {"const": 72},
+          "core_capsules": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "identity", "checksums", "raw_counters", "replay"],
+            "properties": {
+              "path": {"type": "string"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "identity": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["source_sha256", "object_sha256", "binary_sha256", "go_driver_sha256", "checksums", "raw_counters_sha256", "sha256"],
+                "properties": {
+                  "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "object_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "go_driver_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "checksums": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}},
+                  "raw_counters_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }
+              },
+              "checksums": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}},
+              "raw_counters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["allocations", "allocated_bytes", "peak_live_bytes", "live_bytes", "goroutines", "dispatches", "readies", "exits", "local_enqueues", "global_enqueues", "stolen", "parks", "wait_prepared", "wait_committed", "wait_woken", "wait_cancelled", "wait_consumed", "stack_relocations", "rejected_wait_transitions", "invariant_checks"],
+                "properties": {
+                  "allocations": {"type": "integer", "minimum": 1},
+                  "allocated_bytes": {"type": "integer", "minimum": 1},
+                  "peak_live_bytes": {"type": "integer", "minimum": 1},
+                  "live_bytes": {"const": 0},
+                  "goroutines": {"type": "integer", "minimum": 1},
+                  "dispatches": {"type": "integer", "minimum": 1},
+                  "readies": {"type": "integer", "minimum": 1},
+                  "exits": {"type": "integer", "minimum": 1},
+                  "local_enqueues": {"type": "integer", "minimum": 1},
+                  "global_enqueues": {"type": "integer", "minimum": 0},
+                  "stolen": {"type": "integer", "minimum": 0},
+                  "parks": {"type": "integer", "minimum": 1},
+                  "wait_prepared": {"type": "integer", "minimum": 1},
+                  "wait_committed": {"type": "integer", "minimum": 1},
+                  "wait_woken": {"type": "integer", "minimum": 1},
+                  "wait_cancelled": {"type": "integer", "minimum": 0},
+                  "wait_consumed": {"type": "integer", "minimum": 1},
+                  "stack_relocations": {"type": "integer", "minimum": 0},
+                  "rejected_wait_transitions": {"const": 0},
+                  "invariant_checks": {"type": "integer", "minimum": 0}
+                }
+              },
+              "replay": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["iterations", "identity_variants", "initial_report_sha256", "replay_report_sha256"],
+                "properties": {
+                  "iterations": {"const": 2},
+                  "identity_variants": {"const": 1},
+                  "initial_report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "replay_report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }
+              }
+            }
+          },
+          "passed": {"const": true}
+        }
+      }
+    },
+    "historical_regressions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "registered", "passed", "command"],
+        "properties": {
+          "profile": {"enum": ["debug", "release", "sanitize"]},
+          "registered": {"const": 234},
+          "passed": {"const": 234},
+          "command": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command", "exit_code", "duration_seconds", "log", "sha256"],
+            "properties": {
+              "command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "exit_code": {"const": 0},
+              "duration_seconds": {"type": "number", "minimum": 0},
+              "log": {"type": "string"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        }
+      }
+    },
+    "stage_stability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_seconds", "elapsed_seconds", "iterations", "checksum_variants", "artifact_identity_variants", "artifact_identity", "log", "sha256"],
+      "properties": {
+        "requested_seconds": {"const": 300},
+        "elapsed_seconds": {"type": "number", "minimum": 300},
+        "iterations": {"type": "integer", "minimum": 1},
+        "checksum_variants": {"const": 1},
+        "artifact_identity_variants": {"const": 1},
+        "artifact_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_sha256", "object_sha256", "binary_sha256", "go_driver_sha256", "checksums", "raw_counters_sha256", "sha256"],
+          "properties": {
+            "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "object_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "go_driver_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "checksums": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}},
+            "raw_counters_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "log": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "capability_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "closed", "exact_set_sha256", "capabilities"],
+      "properties": {
+        "required": {"const": 23},
+        "closed": {"const": 23},
+        "exact_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "capabilities": {
+          "type": "array",
+          "minItems": 23,
+          "maxItems": 23,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "group", "milestone", "status", "evidence_tests", "evidence_sha256"],
+            "properties": {
+              "id": {"type": "string"},
+              "group": {"enum": ["builtin-data", "memory", "concurrency"]},
+              "milestone": {"enum": ["S1", "S2", "S3", "S4", "S5"]},
+              "status": {"const": "closed"},
+              "evidence_tests": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        }
+      }
+    },
+    "workload_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "frozen", "checksums", "exact_set_sha256", "workloads"],
+      "properties": {
+        "required": {"const": 4},
+        "frozen": {"const": 4},
+        "checksums": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}},
+        "exact_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "workloads": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "family", "status", "evidence_test", "source", "source_sha256", "operation_contract", "required_capabilities", "checksum"],
+            "properties": {
+              "id": {"enum": ["B10-W001", "B10-W002", "B10-W003", "B10-W004"]},
+              "family": {"enum": ["slice", "map", "gc", "scheduler"]},
+              "status": {"const": "frozen"},
+              "evidence_test": {"const": "book10.slice-06-capsule"},
+              "source": {"const": "tests/Stdlib/Inputs/book10_core_capsules.go"},
+              "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "operation_contract": {"const": "book10-core-operations-v2"},
+              "required_capabilities": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "checksum": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "deferred_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owners", "provider_routes", "unclassified_packages", "unclassified_providers", "legacy_scope_sha256", "legacy_scope_status"],
+      "properties": {
+        "owners": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["owner", "scope", "package_count"],
+            "properties": {
+              "owner": {"enum": ["book-11", "book-12", "book-14", "book-16", "book-18", "book-20", "book-21"]},
+              "scope": {"type": "string"},
+              "package_count": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "provider_routes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["disposition", "owner", "requirements"],
+            "properties": {
+              "disposition": {"type": "string"},
+              "owner": {"type": "string"},
+              "requirements": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "unclassified_packages": {"const": 0},
+        "unclassified_providers": {"const": 0},
+        "legacy_scope_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "legacy_scope_status": {"const": "superseded-planning-input/adr-0039"}
+      }
+    },
+    "planned_tests": {"const": 26},
+    "active_tests": {"const": 26},
+    "final_tests": {"const": 72},
+    "correctness_mismatches": {"const": 0},
+    "sanitizer_errors": {"const": 0},
+    "unclassified_capabilities": {"const": 0},
+    "missing_workloads": {"const": 0},
+    "nondeterministic_artifacts": {"const": 0},
+    "performance_conclusion": {"const": false},
+    "book_tag": {"const": "book-10-final"},
+    "gating_passed": {"const": true}
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-04-quality-v1.schema.json",
+  "title": "Lions Book 4 HIR/MIR quality manifest",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "book", "target", "profiles", "go_baseline",
+    "regression_manifests", "runtime_contract", "generic_baseline_schema", "required_tests", "pass_pipeline",
+    "policy", "cases", "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-04-corpus-v1"},
+    "book": {"const": 4},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {
+      "type": "array",
+      "prefixItems": [{"const": "debug"}, {"const": "release"}, {"const": "sanitize"}],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "go_baseline": {"type": "object"},
+    "regression_manifests": {"type": "object"},
+    "runtime_contract": {"const": "docs/runtime-contract/mir-operations-v1.md"},
+    "generic_baseline_schema": {
+      "const": "config/quality/schemas/book-04-generic-baseline-v1.schema.json"
+    },
+    "required_tests": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^book04\\."},
+      "minItems": 22,
+      "maxItems": 22,
+      "uniqueItems": true
+    },
+    "pass_pipeline": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "policy": {"type": "object"},
+    "cases": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {
+        "type": "object",
+        "required": ["id", "chapter", "test", "features", "sources"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "chapter": {"type": "string", "pattern": "^(0[0-9]|1[0-8])$"},
+          "test": {"type": "string", "pattern": "^book04\\.chapter-"},
+          "features": {"type": "array", "minItems": 2, "uniqueItems": true},
+          "sources": {"type": "array", "minItems": 2, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage": {"type": "object"}
+  },
+  "additionalProperties": false
+}

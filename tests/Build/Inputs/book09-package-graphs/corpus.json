@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "book09-package-graph-input-v1",
+  "status": "locked-input-contract",
+  "activation_slice": "S2",
+  "oracle": "go1.24.6 cmd/go load and package initialization order",
+  "planned_dimensions": [
+    "diamond",
+    "cycle",
+    "internal-boundary",
+    "package-variants",
+    "dependency-init-order",
+    "stable-insertion-order"
+  ],
+  "generated_evidence": false
+}

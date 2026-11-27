@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-03-quality-v1.schema.json",
+  "title": "Lions Book 3 static-semantics quality manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "book",
+    "target",
+    "profiles",
+    "semantic_coverage",
+    "focused_differential",
+    "regression_manifests",
+    "go_baseline",
+    "corpus_policy",
+    "required_tests",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-03-corpus-v1"},
+    "book": {"const": 3},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "debug"},
+        {"const": "release"},
+        {"const": "sanitize"}
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "semantic_coverage": {"type": "string", "minLength": 1},
+    "focused_differential": {"type": "string", "minLength": 1},
+    "regression_manifests": {
+      "type": "object",
+      "required": ["book01", "book02"],
+      "properties": {
+        "book01": {"const": "config/quality/book-01-corpus.json"},
+        "book02": {"const": "config/quality/book-02-corpus.json"}
+      },
+      "additionalProperties": false
+    },
+    "go_baseline": {
+      "type": "object",
+      "required": ["version", "revision", "language_version", "default_source"],
+      "properties": {
+        "version": {"const": "go1.24.6"},
+        "revision": {"const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"},
+        "language_version": {"const": "go1.24"},
+        "default_source": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "corpus_policy": {
+      "type": "object",
+      "required": [
+        "types_inventory_files",
+        "types_units",
+        "types_accepted",
+        "types_rejected",
+        "compile_inventory_files",
+        "compile_selected_units",
+        "compile_selected_accepted",
+        "compile_selected_rejected",
+        "compile_skipped_files",
+        "compile_selection_method",
+        "jobs",
+        "timeout_seconds",
+        "allowed_differences",
+        "allowed_crashes_or_timeouts"
+      ],
+      "properties": {
+        "types_inventory_files": {"const": 342},
+        "types_units": {"const": 338},
+        "types_accepted": {"const": 76},
+        "types_rejected": {"const": 262},
+        "compile_inventory_files": {"const": 3250},
+        "compile_selected_units": {"const": 488},
+        "compile_selected_accepted": {"const": 0},
+        "compile_selected_rejected": {"const": 488},
+        "compile_skipped_files": {"const": 2762},
+        "compile_selection_method": {
+          "const": "go/types.TestStdTest+TestStdFixed rejecting errorcheck@go1.24.6"
+        },
+        "jobs": {"const": 8},
+        "timeout_seconds": {"const": 10},
+        "allowed_differences": {"const": 0},
+        "allowed_crashes_or_timeouts": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "required_tests": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^book03\\."},
+      "minItems": 21,
+      "maxItems": 21,
+      "uniqueItems": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["positive", "negative", "recovery", "regression"],
+      "properties": {
+        "positive": {"$ref": "#/$defs/coverageCases"},
+        "negative": {"$ref": "#/$defs/coverageCases"},
+        "recovery": {"$ref": "#/$defs/coverageCases"},
+        "regression": {"$ref": "#/$defs/coverageCases"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "coverageCases": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

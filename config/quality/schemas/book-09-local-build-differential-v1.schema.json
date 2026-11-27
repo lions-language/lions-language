@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-local-build-differential-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "go_version", "packages", "selected_source_differences",
+    "package_graph_differences", "program_result_differences", "clean_rounds",
+    "distinct_executable_digests", "unclassified_differences"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-local-build-differential-v1"},
+    "go_version": {"const": "go1.24.6"},
+    "packages": {"const": 4},
+    "selected_source_differences": {"const": 0},
+    "package_graph_differences": {"const": 0},
+    "program_result_differences": {"const": 0},
+    "clean_rounds": {"const": 10},
+    "distinct_executable_digests": {"const": 1},
+    "unclassified_differences": {"const": 0}
+  }
+}

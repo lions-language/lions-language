@@ -1,4 +1,11 @@
-!.gitignore
-target/
-Cargo.lock
-*.swp
+# SPDX-FileCopyrightText: 2026 Lions contributors
+# SPDX-License-Identifier: LicenseRef-Lions-Project
+
+# Repository-local build trees, toolchains, caches, and scratch directories.
+/out/
+/.cache/
+# Generated quality/performance evidence; source manifests and schemas stay tracked.
+/artifacts/
+/compile_commands.json
+**/__pycache__/
+*.pyc

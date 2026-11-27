@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-05-conformance-v1.schema.json",
+  "title": "Lions Book 5 backend conformance evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "call_abi_version", "runtime_declaration_version",
+    "llvm_lowering_contract_version", "x86_64", "aarch64", "inspection", "audit",
+    "performance", "commands"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-05-conformance-v1"},
+    "call_abi_version": {"const": 0},
+    "runtime_declaration_version": {"const": 0},
+    "llvm_lowering_contract_version": {"const": 0},
+    "x86_64": {
+      "type": "object",
+      "required": [
+        "triple", "o0_object", "default_object", "o2_object", "o0_executable",
+        "default_executable", "o2_executable", "direct_call_object",
+        "direct_call_executable", "o0_exit_code", "default_exit_code", "o2_exit_code",
+        "direct_call_exit_code", "output_differences"
+      ],
+      "properties": {
+        "triple": {"const": "x86_64-unknown-linux-gnu"},
+        "o0_exit_code": {"const": 42},
+        "default_exit_code": {"const": 42},
+        "o2_exit_code": {"const": 42},
+        "direct_call_exit_code": {"const": 42},
+        "output_differences": {"const": 0}
+      }
+    },
+    "aarch64": {
+      "type": "object",
+      "required": ["triple", "object", "object_smoke", "disassembly_smoke", "execution"],
+      "properties": {
+        "triple": {"const": "aarch64-unknown-linux-gnu"},
+        "object_smoke": {"const": true},
+        "disassembly_smoke": {"const": true},
+        "execution": {"const": "not-run-cross-target"}
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": {"const": true}
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "unproved_flags": {"const": 0},
+        "verifier_failures": {"const": 0},
+        "unclassified_differences": {"const": 0},
+        "crashes_or_timeouts": {"const": 0}
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "classification", "performance_conclusion", "workload", "lions",
+        "go_trend_baseline", "allocation_free_execution"
+      ],
+      "properties": {
+        "classification": {"const": "trend-only"},
+        "performance_conclusion": {"const": false},
+        "workload": {"const": "constant-return-42"},
+        "lions": {"type": "object"},
+        "go_trend_baseline": {"type": "object"},
+        "allocation_free_execution": {
+          "type": "object",
+          "required": [
+            "id", "classification", "performance_conclusion", "protocol",
+            "allocation_audit", "correctness", "kernels", "raw_sample_count", "report"
+          ],
+          "properties": {
+            "id": {"const": "book-05-allocation-free-performance-v1"},
+            "classification": {"const": "trend-only"},
+            "performance_conclusion": {"const": false},
+            "raw_sample_count": {"const": 192}
+          }
+        }
+      }
+    },
+    "commands": {"type": "array", "minItems": 23}
+  }
+}

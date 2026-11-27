@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "book-02-corpus-v1",
+  "book": 2,
+  "target": "x86_64-unknown-linux-gnu",
+  "profiles": ["debug", "release", "sanitize"],
+  "grammar_coverage": "config/syntax/go1.24.6-grammar-coverage.json",
+  "corpus_evidence": "config/syntax/book-02-corpus-evidence.json",
+  "full_fixture": "tests/Syntax/Inputs/full.go",
+  "go_baseline": {
+    "version": "go1.24.6",
+    "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "default_source": "../go-compiler-research/workspace/go",
+    "production_files": 6035,
+    "focused_files": 56,
+    "allowed_unclassified_differences": 0
+  },
+  "fuzz": {
+    "seed": "0x4c494f4e53594e54",
+    "deterministic_mutations": 2048,
+    "max_input_bytes": 4096,
+    "max_parser_nesting": 64,
+    "diagnostic_error_limit": 8,
+    "structured_campaign": {
+      "targets": ["lexer", "parser"],
+      "seed_count": 8,
+      "cumulative_seconds_per_target": 3600,
+      "parallel_jobs": 16
+    }
+  },
+  "required_tests": [
+    "book02.grammar-coverage",
+    "book02.grammar-coverage-selftest",
+    "book02.unicode-lexer",
+    "book02.unicode-table-generation",
+    "book02.complete-syntax",
+    "book02.syntax-fuzz-smoke",
+    "book02.go-parse-differential"
+  ],
+  "coverage": {
+    "positive": [
+      "166-source-derived-EBNF-productions",
+      "14-normative-lexical-sections",
+      "6035-fixed-Go-production-files",
+      "lossless-source-reconstruction"
+    ],
+    "negative": [
+      "invalid-UTF8-and-literal-families",
+      "56-fixed-Go-parser-focused-files",
+      "context-sensitive-parser-shape-regressions",
+      "zero-unclassified-acceptance-differences"
+    ],
+    "recovery": [
+      "2048-deterministic-mutations",
+      "bounded-64-level-parser-nesting",
+      "bounded-diagnostic-count"
+    ],
+    "regression": [
+      "all-book01-tests-in-every-profile",
+      "legacy-object-emission-pipeline-remains-operational"
+    ]
+  }
+}

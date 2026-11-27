@@ -1,0 +1,32 @@
+{
+  "digit": {
+    "code_point_count": 670,
+    "range_count": 63
+  },
+  "domain": {
+    "ascii_fast_path": true,
+    "first_code_point": 128,
+    "last_code_point": 1114111
+  },
+  "generator_version": 1,
+  "letter": {
+    "code_point_count": 136052,
+    "range_count": 657
+  },
+  "output": "lib/Lex/UnicodeTables.inc",
+  "output_sha256": "354d94f12fcef16148aa683d8fe0578c2a5bf87ab8c0c0d995d346d017cbe568",
+  "schema_version": 1,
+  "source": {
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "go_version": "go1.24.6",
+    "id": "go-1.24.6",
+    "scanner": "utils/syntax/go-unicode-scan/main.go",
+    "scanner_sha256": "8f144dadb20e928109ef64f29aa382e4ee5249df7abb2d0af3427ab945d78cb6",
+    "unicode_version": "15.0.0"
+  },
+  "table_sha256": "4f7da515f13e06395b324504013007b2bf280a98a5e8d7491d1bc545e152f06d",
+  "uppercase": {
+    "code_point_count": 1805,
+    "range_count": 645
+  }
+}

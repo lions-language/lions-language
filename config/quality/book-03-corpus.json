@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "book-03-corpus-v1",
+  "book": 3,
+  "target": "x86_64-unknown-linux-gnu",
+  "profiles": ["debug", "release", "sanitize"],
+  "semantic_coverage": "config/semantics/go1.24.6-static-semantics-coverage.json",
+  "focused_differential": "config/quality/book-03-differential.json",
+  "regression_manifests": {
+    "book01": "config/quality/book-01-corpus.json",
+    "book02": "config/quality/book-02-corpus.json"
+  },
+  "go_baseline": {
+    "version": "go1.24.6",
+    "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "language_version": "go1.24",
+    "default_source": "../go-compiler-research/workspace/go"
+  },
+  "corpus_policy": {
+    "types_inventory_files": 342,
+    "types_units": 338,
+    "types_accepted": 76,
+    "types_rejected": 262,
+    "compile_inventory_files": 3250,
+    "compile_selected_units": 488,
+    "compile_selected_accepted": 0,
+    "compile_selected_rejected": 488,
+    "compile_skipped_files": 2762,
+    "compile_selection_method": "go/types.TestStdTest+TestStdFixed rejecting errorcheck@go1.24.6",
+    "jobs": 8,
+    "timeout_seconds": 10,
+    "allowed_differences": 0,
+    "allowed_crashes_or_timeouts": 0
+  },
+  "required_tests": [
+    "book03.semantic-query-contract",
+    "book03.chapter-01",
+    "book03.chapter-02",
+    "book03.chapter-03",
+    "book03.chapter-04",
+    "book03.chapter-05",
+    "book03.chapter-06",
+    "book03.chapter-07",
+    "book03.chapter-08",
+    "book03.chapter-09",
+    "book03.chapter-10",
+    "book03.chapter-11",
+    "book03.chapter-12",
+    "book03.chapter-13",
+    "book03.chapter-14",
+    "book03.chapter-15",
+    "book03.chapter-16",
+    "book03.chapter-17",
+    "book03.chapter-18",
+    "book03.static-semantics-coverage",
+    "book03.static-semantics-coverage-selftest"
+  ],
+  "coverage": {
+    "positive": [
+      "12-focused-semantic-fact-cases",
+      "76-go-types-accepted-units"
+    ],
+    "negative": [
+      "262-go-types-rejected-units",
+      "488-selected-compile-type-error-units"
+    ],
+    "recovery": [
+      "zero-crashes-or-timeouts-across-826-semantic-units",
+      "ten-second-per-unit-timeout"
+    ],
+    "regression": [
+      "all-book01-tests-in-every-profile",
+      "all-book02-tests-in-every-profile"
+    ]
+  }
+}

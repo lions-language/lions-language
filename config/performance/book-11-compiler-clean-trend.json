@@ -1,0 +1,45 @@
+{
+  "schema_id": "lions.performance.benchmark-plan.v1",
+  "schema_version": 1,
+  "plan_id": "book-11-compiler-clean-trend-v1",
+  "purpose": "Trend-only paired clean production build cost and artifact-size series for the frozen Book 10 capsule.",
+  "target": "x86_64-unknown-linux-gnu",
+  "claims": {"performance_conclusion": false, "required_classification": "trend-only"},
+  "go_baseline": {"version": "go1.24.6", "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055", "source_id": "go-1.24.6"},
+  "workload": {"id": "B11-W005-compiler-clean-trend-v1", "root": "tests/Stdlib/Inputs", "benchmark_name": "BenchmarkBook11CompilerClean", "primary_metric": "ns/op", "metric_direction": "lower-is-better"},
+  "commands": {
+    "build": {
+      "argv": ["/usr/bin/python3", "-B", "{repo_root}/utils/performance/build_book11_core.py", "--variant", "go", "--source", "{repo_root}/tests/Stdlib/Inputs/book10_core_capsules.go", "--book10-handoff", "{repo_root}/config/performance/book-11-core-input.json", "--go", "{go}", "--output", "{binary}"],
+      "cwd": "{repo_root}", "timeout_seconds": 300
+    },
+    "correctness": {"argv": ["{binary}", "correctness"], "cwd": "{repo_root}", "timeout_seconds": 120},
+    "benchmark": {
+      "argv": ["/usr/bin/python3", "-B", "{repo_root}/utils/performance/measure_book11_artifact.py", "--mode", "build", "--cache-state", "clean", "--variant", "go", "--source", "{repo_root}/tests/Stdlib/Inputs/book10_core_capsules.go", "--book10-handoff", "{repo_root}/config/performance/book-11-core-input.json", "--go", "{go}", "--output", "{binary}"],
+      "cwd": "{repo_root}", "timeout_seconds": 300
+    }
+  },
+  "sampling": {"warmups_per_variant": 0, "valid_samples_per_variant": 20, "seed": 2026091105, "bootstrap_resamples": 10000},
+  "variants": [
+    {"id": "official-go1.24.6", "role": "baseline", "environment": {"CGO_ENABLED": "0", "GOMAXPROCS": "1", "GOFLAGS": ""}},
+    {
+      "id": "lions-production-o2", "role": "candidate", "environment": {},
+      "commands": {
+        "build": {
+          "argv": ["/usr/bin/python3", "-B", "{repo_root}/utils/performance/build_book11_core.py", "--variant", "lions", "--source", "{repo_root}/tests/Stdlib/Inputs/book10_core_capsules.go", "--book10-handoff", "{repo_root}/config/performance/book-11-core-input.json", "--producer", "{repo_root}/out/book-11-release/lions-book10-core-capsule-producer", "--runtime-library", "{repo_root}/out/book-11-release/components/Runtime/liblionsRuntime.a", "--include-root", "{repo_root}/include", "--clang", "{repo_root}/out/toolchains/llvm23/bin/clang++", "--llvm-objcopy", "{repo_root}/out/toolchains/llvm23/bin/llvm-objcopy", "--llvm-readobj", "{repo_root}/out/toolchains/llvm23/bin/llvm-readobj", "--output", "{binary}"],
+          "cwd": "{repo_root}", "timeout_seconds": 300
+        },
+        "correctness": {"argv": ["{binary}", "{output_root}/build-lions/llvm-stackmaps.bin", "{output_root}/build-lions/lions-stackmaps.bin", "correctness"], "cwd": "{repo_root}", "timeout_seconds": 120},
+        "benchmark": {
+          "argv": ["/usr/bin/python3", "-B", "{repo_root}/utils/performance/measure_book11_artifact.py", "--mode", "build", "--cache-state", "clean", "--variant", "lions", "--source", "{repo_root}/tests/Stdlib/Inputs/book10_core_capsules.go", "--book10-handoff", "{repo_root}/config/performance/book-11-core-input.json", "--producer", "{repo_root}/out/book-11-release/lions-book10-core-capsule-producer", "--runtime-library", "{repo_root}/out/book-11-release/components/Runtime/liblionsRuntime.a", "--include-root", "{repo_root}/include", "--clang", "{repo_root}/out/toolchains/llvm23/bin/clang++", "--llvm-objcopy", "{repo_root}/out/toolchains/llvm23/bin/llvm-objcopy", "--llvm-readobj", "{repo_root}/out/toolchains/llvm23/bin/llvm-readobj", "--output", "{binary}"],
+          "cwd": "{repo_root}", "timeout_seconds": 300
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {"id": "lions-over-go-clean-wall", "numerator_variant": "lions-production-o2", "denominator_variant": "official-go1.24.6", "metric": "ns/op"},
+    {"id": "lions-over-go-clean-cpu", "numerator_variant": "lions-production-o2", "denominator_variant": "official-go1.24.6", "metric": "cpu-ns/op"},
+    {"id": "lions-over-go-clean-rss", "numerator_variant": "lions-production-o2", "denominator_variant": "official-go1.24.6", "metric": "peak-rss-B"},
+    {"id": "lions-over-go-binary-size", "numerator_variant": "lions-production-o2", "denominator_variant": "official-go1.24.6", "metric": "binary-B"}
+  ]
+}

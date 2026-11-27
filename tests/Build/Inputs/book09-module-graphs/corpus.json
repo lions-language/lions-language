@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "book09-module-graph-input-v1",
+  "status": "locked-input-contract",
+  "activation_slice": "S7",
+  "oracle": "go1.24.6 cmd/go modload and MVS",
+  "planned_dimensions": [
+    "single-main",
+    "workspace-roots",
+    "require-replace-exclude-retract",
+    "pruned-and-unpruned",
+    "vendor-and-offline",
+    "private-no-leak"
+  ],
+  "fixtures": [
+    "single/go.mod",
+    "single/dep/go.mod",
+    "workspace/go.work",
+    "workspace/app/go.mod",
+    "workspace/lib/go.mod",
+    "workspace/third/go.mod"
+  ],
+  "generated_evidence": true
+}

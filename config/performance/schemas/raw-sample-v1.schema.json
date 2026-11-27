@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/performance/raw-sample-v1.schema.json",
+  "title": "Lions raw benchmark sample v1",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "sample_id", "plan_id", "variant_id", "phase", "included_in_analysis", "valid", "failure", "pair_index", "order_index", "command_id", "command_sha256", "execution", "benchmark_result", "correctness_sha256"],
+  "properties": {
+    "schema_id": {"const": "lions.performance.raw-sample.v1"},
+    "schema_version": {"const": 1},
+    "sample_id": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "variant_id": {"type": "string"},
+    "phase": {"enum": ["warmup", "measurement"]},
+    "included_in_analysis": {"type": "boolean"},
+    "valid": {"type": "boolean"},
+    "failure": {"type": ["string", "null"]},
+    "pair_index": {"type": "integer", "minimum": 0},
+    "order_index": {"type": "integer", "minimum": 0},
+    "command_id": {"type": "string"},
+    "command_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "execution": {
+      "type": "object",
+      "required": ["started_at_utc", "completed_at_utc", "duration_seconds", "exit_code", "timed_out", "stdout", "stderr"],
+      "properties": {
+        "started_at_utc": {"type": "string"},
+        "completed_at_utc": {"type": "string"},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "exit_code": {"type": "integer"},
+        "timed_out": {"type": "boolean"},
+        "stdout": {"type": "string"},
+        "stderr": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "benchmark_result": {
+      "type": ["object", "null"],
+      "properties": {
+        "benchmark_name": {"type": "string"},
+        "iterations": {"type": "integer", "minimum": 1},
+        "metrics": {"type": "object", "additionalProperties": {"type": "number"}},
+        "source_line": {"type": "string"}
+      },
+      "required": ["benchmark_name", "iterations", "metrics", "source_line"],
+      "additionalProperties": false
+    },
+    "correctness_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"valid": {"const": true}}},
+      "then": {
+        "properties": {
+          "failure": {"type": "null"},
+          "benchmark_result": {"type": "object"}
+        }
+      },
+      "else": {
+        "properties": {
+          "included_in_analysis": {"const": false},
+          "failure": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

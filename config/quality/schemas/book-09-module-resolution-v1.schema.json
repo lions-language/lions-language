@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-module-resolution-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "resolution_schema", "fetch_schema",
+    "unpruned_modules", "pruned_modules", "resolution_digest", "content_digest",
+    "h1_checksum", "resolver_rejections", "archive_store_rejections",
+    "vendor_rejections", "loopback_connections", "direct_attempts",
+    "nonfixture_network_connections", "credential_leaks", "accepted_corruptions",
+    "offline_network_connections", "temporary_files", "go_version",
+    "go_selected_modules", "go_differences", "proxy_requests", "private_proxy_requests",
+    "fixture_bytes_unchanged"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-module-resolution-v1"},
+    "resolution_schema": {"const": 0},
+    "fetch_schema": {"const": 0},
+    "unpruned_modules": {"type": "array", "minItems": 8, "maxItems": 8},
+    "pruned_modules": {"type": "array", "minItems": 7, "maxItems": 7},
+    "resolution_digest": {"type": "string"},
+    "content_digest": {"type": "string"},
+    "h1_checksum": {"type": "string"},
+    "resolver_rejections": {"const": 3},
+    "archive_store_rejections": {"const": 11},
+    "vendor_rejections": {"const": 5},
+    "loopback_connections": {"const": 13},
+    "direct_attempts": {"const": 1},
+    "nonfixture_network_connections": {"const": 0},
+    "credential_leaks": {"const": 0},
+    "accepted_corruptions": {"const": 0},
+    "offline_network_connections": {"const": 0},
+    "temporary_files": {"const": 0},
+    "go_version": {"const": "go version go1.24.6 linux/amd64"},
+    "go_selected_modules": {"const": 8},
+    "go_differences": {"const": 0},
+    "proxy_requests": {"const": 13},
+    "private_proxy_requests": {"const": 0},
+    "fixture_bytes_unchanged": {"const": true}
+  },
+  "additionalProperties": false
+}

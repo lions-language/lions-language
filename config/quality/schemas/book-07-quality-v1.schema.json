@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-07-quality-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "book", "primary_target", "profiles", "go_baseline",
+    "regression_manifests", "contracts", "report_schemas", "required_tests", "policy",
+    "cases", "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-07-corpus-v1"},
+    "book": {"const": 7},
+    "primary_target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {"const": ["debug", "release", "sanitize"]},
+    "go_baseline": {"const": "go1.24.6"},
+    "required_tests": {"type": "array", "minItems": 45, "maxItems": 45},
+    "cases": {"type": "array", "minItems": 19, "maxItems": 19}
+  },
+  "additionalProperties": true
+}

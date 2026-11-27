@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-core-capsules-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "go_version", "target", "source", "inputs", "operation_contract", "gc_adapter", "stdlib_dependency_policy", "capsules", "lions", "go", "correctness_mismatches", "performance_conclusion", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-10-core-capsules-v2"},
+    "go_version": {"const": "go1.24.6"},
+    "target": {"const": "linux/amd64"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"const": "tests/Stdlib/Inputs/book10_core_capsules.go"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slice_n", "map_n", "gc_graph_depth", "gc_churn_rounds", "gc_churn_nodes", "gc_dense_nodes", "gc_large_elements", "scheduler_rounds"],
+      "properties": {
+        "slice_n": {"const": 64},
+        "map_n": {"const": 64},
+        "gc_graph_depth": {"const": 256},
+        "gc_churn_rounds": {"const": 24},
+        "gc_churn_nodes": {"const": 48},
+        "gc_dense_nodes": {"const": 96},
+        "gc_large_elements": {"const": 4096},
+        "scheduler_rounds": {"const": 64}
+      }
+    },
+    "operation_contract": {"const": "book10-core-operations-v2"},
+    "gc_adapter": {"const": "external-force-collect-v2"},
+    "stdlib_dependency_policy": {"const": "workload-import-free; go-driver-runtime-only"},
+    "capsules": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "family", "checksum", "go_checksum", "ready"],
+        "properties": {
+          "id": {"enum": ["B10-W001", "B10-W002", "B10-W003", "B10-W004"]},
+          "family": {"enum": ["slice", "map", "gc", "scheduler"]},
+          "checksum": {"type": "integer"},
+          "go_checksum": {"type": "integer"},
+          "ready": {"const": true}
+        }
+      }
+    },
+    "lions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object_sha256", "binary_sha256", "output", "evidence", "counters_output", "raw_counters"],
+      "properties": {
+        "object_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "output": {"type": "string"},
+        "evidence": {"type": "string"},
+        "counters_output": {"type": "string"},
+        "raw_counters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allocations", "allocated_bytes", "peak_live_bytes", "live_bytes", "goroutines", "dispatches", "readies", "exits", "local_enqueues", "global_enqueues", "stolen", "parks", "wait_prepared", "wait_committed", "wait_woken", "wait_cancelled", "wait_consumed", "stack_relocations", "rejected_wait_transitions", "invariant_checks"],
+          "properties": {
+            "allocations": {"type": "integer", "minimum": 1},
+            "allocated_bytes": {"type": "integer", "minimum": 1},
+            "peak_live_bytes": {"type": "integer", "minimum": 1},
+            "live_bytes": {"const": 0},
+            "goroutines": {"type": "integer", "minimum": 1},
+            "dispatches": {"type": "integer", "minimum": 1},
+            "readies": {"type": "integer", "minimum": 1},
+            "exits": {"type": "integer", "minimum": 1},
+            "local_enqueues": {"type": "integer", "minimum": 1},
+            "global_enqueues": {"type": "integer", "minimum": 0},
+            "stolen": {"type": "integer", "minimum": 0},
+            "parks": {"type": "integer", "minimum": 1},
+            "wait_prepared": {"type": "integer", "minimum": 1},
+            "wait_committed": {"type": "integer", "minimum": 1},
+            "wait_woken": {"type": "integer", "minimum": 1},
+            "wait_cancelled": {"type": "integer", "minimum": 0},
+            "wait_consumed": {"type": "integer", "minimum": 1},
+            "stack_relocations": {"type": "integer", "minimum": 0},
+            "rejected_wait_transitions": {"const": 0},
+            "invariant_checks": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "go": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["driver_sha256", "output"],
+      "properties": {
+        "driver_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "output": {"type": "string"}
+      }
+    },
+    "correctness_mismatches": {"const": 0},
+    "performance_conclusion": {"const": false},
+    "gating_passed": {"const": true}
+  }
+}

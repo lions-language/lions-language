@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-stage-stability-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "requested_seconds", "elapsed_seconds", "iterations", "incremental_computations", "warm_cache_hits", "offline_builds", "program_runs", "crashes_or_timeouts", "cache_false_hits", "corruptions", "nonfixture_network_connections", "temporary_file_leaks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-stage-stability-v1"},
+    "requested_seconds": {"type": "integer", "minimum": 1},
+    "elapsed_seconds": {"type": "number", "minimum": 1},
+    "iterations": {"type": "integer", "minimum": 1},
+    "incremental_computations": {"type": "integer", "minimum": 1, "maximum": 2},
+    "warm_cache_hits": {"type": "integer", "minimum": 0},
+    "offline_builds": {"type": "integer", "minimum": 1},
+    "program_runs": {"type": "integer", "minimum": 1},
+    "crashes_or_timeouts": {"const": 0},
+    "cache_false_hits": {"const": 0},
+    "corruptions": {"const": 0},
+    "nonfixture_network_connections": {"const": 0},
+    "temporary_file_leaks": {"const": 0}
+  }
+}

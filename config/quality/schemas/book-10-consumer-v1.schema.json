@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-consumer-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "book09_report_schema", "book09_gate", "production_capabilities", "missing_capabilities", "inventory"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-book-09-consumer-selftest-v1"},
+    "status": {"const": "pass"},
+    "book09_report_schema": {"const": 2},
+    "book09_gate": {"const": "ready/book-10"},
+    "production_capabilities": {"type": "array", "minItems": 5, "maxItems": 5},
+    "missing_capabilities": {"const": []},
+    "inventory": {"type": "object"}
+  },
+  "additionalProperties": false
+}
+

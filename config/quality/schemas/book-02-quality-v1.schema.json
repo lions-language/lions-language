@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-02-quality-v1.schema.json",
+  "title": "Lions Book 2 syntax quality manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "book",
+    "target",
+    "profiles",
+    "grammar_coverage",
+    "corpus_evidence",
+    "full_fixture",
+    "go_baseline",
+    "fuzz",
+    "required_tests",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-02-corpus-v1"},
+    "book": {"const": 2},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "debug"},
+        {"const": "release"},
+        {"const": "sanitize"}
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "grammar_coverage": {"type": "string", "minLength": 1},
+    "corpus_evidence": {"type": "string", "minLength": 1},
+    "full_fixture": {"type": "string", "minLength": 1},
+    "go_baseline": {
+      "type": "object",
+      "required": [
+        "version",
+        "revision",
+        "default_source",
+        "production_files",
+        "focused_files",
+        "allowed_unclassified_differences"
+      ],
+      "properties": {
+        "version": {"const": "go1.24.6"},
+        "revision": {"const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"},
+        "default_source": {"type": "string", "minLength": 1},
+        "production_files": {"const": 6035},
+        "focused_files": {"const": 56},
+        "allowed_unclassified_differences": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "fuzz": {
+      "type": "object",
+      "required": [
+        "seed",
+        "deterministic_mutations",
+        "max_input_bytes",
+        "max_parser_nesting",
+        "diagnostic_error_limit",
+        "structured_campaign"
+      ],
+      "properties": {
+        "seed": {"const": "0x4c494f4e53594e54"},
+        "deterministic_mutations": {"const": 2048},
+        "max_input_bytes": {"const": 4096},
+        "max_parser_nesting": {"const": 64},
+        "diagnostic_error_limit": {"const": 8},
+        "structured_campaign": {
+          "type": "object",
+          "required": [
+            "targets",
+            "seed_count",
+            "cumulative_seconds_per_target",
+            "parallel_jobs"
+          ],
+          "properties": {
+            "targets": {
+              "type": "array",
+              "prefixItems": [{"const": "lexer"}, {"const": "parser"}],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "seed_count": {"const": 8},
+            "cumulative_seconds_per_target": {"const": 3600},
+            "parallel_jobs": {"const": 16}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "required_tests": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^book02\\."},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["positive", "negative", "recovery", "regression"],
+      "properties": {
+        "positive": {"$ref": "#/$defs/coverageCases"},
+        "negative": {"$ref": "#/$defs/coverageCases"},
+        "recovery": {"$ref": "#/$defs/coverageCases"},
+        "regression": {"$ref": "#/$defs/coverageCases"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "coverageCases": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

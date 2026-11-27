@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-reproducibility-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "clean_runs", "warm_runs", "single_parallel_runs", "normalized_actions_exact", "object_bytes_exact", "executable_bytes_exact", "normalized_action_digest", "cache_false_hits", "unexpected_invalidations", "nondeterministic_artifacts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-reproducibility-v1"},
+    "clean_runs": {"const": 10},
+    "warm_runs": {"const": 10},
+    "single_parallel_runs": {"const": 10},
+    "normalized_actions_exact": {"const": true},
+    "object_bytes_exact": {"const": true},
+    "executable_bytes_exact": {"const": true},
+    "normalized_action_digest": {"type": "string"},
+    "cache_false_hits": {"const": 0},
+    "unexpected_invalidations": {"const": 0},
+    "nondeterministic_artifacts": {"const": 0}
+  }
+}

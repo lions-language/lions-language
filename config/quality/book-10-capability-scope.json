@@ -1,0 +1,3510 @@
+{
+  "completion_quantifier": "capability-workload-closure",
+  "deferred_owners": [
+    {
+      "owner": "book-11",
+      "package_count": 0,
+      "scope": "formal core runtime comparison"
+    },
+    {
+      "owner": "book-12",
+      "package_count": 20,
+      "scope": "raw network and netpoll"
+    },
+    {
+      "owner": "book-14",
+      "package_count": 15,
+      "scope": "file and basic I/O"
+    },
+    {
+      "owner": "book-16",
+      "package_count": 1,
+      "scope": "cgo Clang FFI and native provider"
+    },
+    {
+      "owner": "book-18",
+      "package_count": 0,
+      "scope": "assembly directive object and build-mode provider"
+    },
+    {
+      "owner": "book-20",
+      "package_count": 137,
+      "scope": "service and data standard library"
+    },
+    {
+      "owner": "book-21",
+      "package_count": 146,
+      "scope": "remaining long-tail standard library"
+    }
+  ],
+  "go_version": "go1.24.6",
+  "id": "book-10-capability-scope-v1",
+  "inputs": {
+    "bootstrap_digest": "f897667175bae6f93c604775f4625d5f4b59040c4fe92a6027e251bb9ee8db57",
+    "inventory_digest": "32195b9389b3c4cbe7456d69c8f205add557bffb180cb3fd4799692cb12198b3",
+    "legacy_scope_digest": "63dd720a3519528d04149f431ee190937c9939aae1f1772239be9f03d893dd23",
+    "legacy_scope_status": "superseded-planning-input/adr-0039"
+  },
+  "package_owners": [
+    {
+      "import_path": "archive/tar",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 85,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "archive/zip",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 78,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "bufio",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 80,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "bytes",
+      "owner": "book-14",
+      "provider_requirements": 1,
+      "required_api_records": 100,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "cmp",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "compress/bzip2",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 3,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "compress/flate",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 38,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "compress/gzip",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 33,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "compress/lzw",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 15,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "compress/zlib",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 25,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "container/heap",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 11,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "container/list",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 21,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "container/ring",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 10,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "context",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 21,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 56,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/aes",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 5,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/cipher",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 37,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/des",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/dsa",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 24,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/ecdh",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 19,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/ecdsa",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 30,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/ed25519",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 24,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/elliptic",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 43,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/fips140",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 1,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/hkdf",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 3,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/hmac",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 2,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/internal/boring",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/boring/bbig",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/boring/bcache",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/boring/sig",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/cryptotest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/entropy",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/aes",
+      "owner": "book-20",
+      "provider_requirements": 5,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/aes/gcm",
+      "owner": "book-20",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/alias",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/bigmod",
+      "owner": "book-20",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/check",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/check/checktest",
+      "owner": "book-21",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/fips140/drbg",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/ecdh",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/ecdsa",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/ed25519",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/edwards25519",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/edwards25519/field",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/hkdf",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/hmac",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/mlkem",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/nistec",
+      "owner": "book-20",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/nistec/fiat",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/pbkdf2",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/rsa",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/sha256",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/sha3",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/sha512",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/ssh",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/fips140/subtle",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/tls12",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140/tls13",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140deps",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/fips140deps/byteorder",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140deps/cpu",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140deps/godebug",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140hash",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140only",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/fips140test",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/internal/hpke",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/impl",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/randutil",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/sysrand",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/internal/sysrand/internal/seccomp",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "crypto/md5",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/mlkem",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 32,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/pbkdf2",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 1,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/rand",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 5,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/rc4",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 7,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/rsa",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 56,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/sha1",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/sha256",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 10,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/sha3",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 31,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/sha512",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 18,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/subtle",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 8,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/tls",
+      "owner": "book-20",
+      "provider_requirements": 3,
+      "required_api_records": 330,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/tls/internal/fips140tls",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "crypto/x509",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 321,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "crypto/x509/pkix",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 51,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "database/sql",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 165,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "database/sql/driver",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 121,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/buildinfo",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 3,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/dwarf",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 637,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/elf",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 3254,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/gosym",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 55,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/macho",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 458,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/pe",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 347,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "debug/plan9obj",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 38,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "embed",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "embed/internal/embedtest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "encoding",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 12,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/ascii85",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 7,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/asn1",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 73,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/base32",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 21,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/base64",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 24,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/binary",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 36,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/csv",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 34,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/gob",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 17,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/hex",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 15,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/json",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 71,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/pem",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 7,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "encoding/xml",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 83,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "errors",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "expvar",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 39,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "flag",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 93,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "fmt",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 43,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/ast",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 464,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/ast/internal/tests",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "go/build",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 105,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/build/constraint",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 30,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/constant",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 49,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/doc",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 77,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/doc/comment",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 55,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/format",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 2,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/importer",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/internal/gccgoimporter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "go/internal/gcimporter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "go/internal/srcimporter",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "go/parser",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 21,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/printer",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 18,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/scanner",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 23,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/token",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 220,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/types",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 483,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "go/version",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 3,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 20,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash/adler32",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash/crc32",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 16,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash/crc64",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 11,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash/fnv",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "hash/maphash",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 17,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "html",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 2,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "html/template",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 76,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 281,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/color",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 78,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/color/palette",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 2,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/draw",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 25,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/gif",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 22,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/internal/imageutil",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "image/jpeg",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 15,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "image/png",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 24,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "index/suffixarray",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 7,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "internal/abi",
+      "owner": "book-10",
+      "provider_requirements": 5,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/asan",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/bisect",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/buildcfg",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/bytealg",
+      "owner": "book-10",
+      "provider_requirements": 11,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/byteorder",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/cfg",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/chacha8rand",
+      "owner": "book-10",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/copyright",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/calloc",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/cfile",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/cformat",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/cmerge",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/decodecounter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/decodemeta",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/encodecounter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/encodemeta",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/pods",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/rtcov",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/coverage/slicereader",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/slicewriter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/stringtab",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/test",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/coverage/uleb128",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/cpu",
+      "owner": "book-10",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/dag",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/diff",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/exportdata",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/filepathlite",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/fmtsort",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/fuzz",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/goarch",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/godebug",
+      "owner": "book-12",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/godebugs",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/goexperiment",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/goos",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/goroot",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/gover",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/goversion",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/itoa",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/lazyregexp",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/lazytemplate",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/msan",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/nettrace",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/obscuretestdata",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/oserror",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/pkgbits",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/platform",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/poll",
+      "owner": "book-12",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/profile",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/profilerecord",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/race",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/reflectlite",
+      "owner": "book-12",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/runtime/atomic",
+      "owner": "book-10",
+      "provider_requirements": 9,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/runtime/exithook",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/runtime/maps",
+      "owner": "book-10",
+      "provider_requirements": 5,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/runtime/math",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/runtime/sys",
+      "owner": "book-10",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/runtime/syscall",
+      "owner": "book-10",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/saferio",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/singleflight",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/stringslite",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/sync",
+      "owner": "book-10",
+      "provider_requirements": 3,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "internal/synctest",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/syscall/execenv",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/syscall/unix",
+      "owner": "book-12",
+      "provider_requirements": 5,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/sysinfo",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/syslist",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/testenv",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/testlog",
+      "owner": "book-12",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/testpty",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/event",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/event/go122",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/internal/oldtrace",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/internal/testgen/go122",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/raw",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/testtrace",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/traceviewer",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/traceviewer/format",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/trace/version",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/txtar",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/types/errors",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/unsafeheader",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "internal/xcoff",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "internal/zstd",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "io",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 107,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "io/fs",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 99,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "io/ioutil",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 16,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "iter",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "log",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 51,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "log/internal",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "log/slog",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 164,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "log/slog/internal",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "log/slog/internal/benchmarks",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "log/slog/internal/buffer",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "log/slog/internal/slogtest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "log/syslog",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 71,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "maps",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 10,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math",
+      "owner": "book-21",
+      "provider_requirements": 6,
+      "required_api_records": 130,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math/big",
+      "owner": "book-21",
+      "provider_requirements": 3,
+      "required_api_records": 181,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math/bits",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 51,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math/cmplx",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 27,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math/rand",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 47,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "math/rand/v2",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 59,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "mime",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 16,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "mime/multipart",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 36,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "mime/quotedprintable",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 8,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net",
+      "owner": "book-12",
+      "provider_requirements": 11,
+      "required_api_records": 377,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http",
+      "owner": "book-20",
+      "provider_requirements": 5,
+      "required_api_records": 483,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/cgi",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 14,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/cookiejar",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 9,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/fcgi",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/httptest",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 32,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/httptrace",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 32,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/httputil",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 52,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/http/internal",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "net/http/internal/ascii",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "net/http/internal/testcert",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "net/http/pprof",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/internal/cgotest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "net/internal/socktest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "net/mail",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 20,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/netip",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 79,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/rpc",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 57,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/rpc/jsonrpc",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 5,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/smtp",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 27,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/textproto",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 64,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "net/url",
+      "owner": "book-20",
+      "provider_requirements": 1,
+      "required_api_records": 60,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "os",
+      "owner": "book-14",
+      "provider_requirements": 3,
+      "required_api_records": 262,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "os/exec",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 49,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "os/exec/internal/fdtest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "os/signal",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 6,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "os/user",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 23,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "path",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 9,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "path/filepath",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 30,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "plugin",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 4,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "reflect",
+      "owner": "book-21",
+      "provider_requirements": 10,
+      "required_api_records": 258,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "reflect/internal/example1",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "reflect/internal/example2",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "regexp",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 50,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "regexp/syntax",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 178,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime",
+      "owner": "book-10",
+      "provider_requirements": 221,
+      "required_api_records": 120,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/cgo",
+      "owner": "book-16",
+      "provider_requirements": 25,
+      "required_api_records": 5,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/coverage",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 5,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/debug",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 37,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/internal/startlinetest",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "runtime/internal/wasitest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "runtime/metrics",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 27,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/pprof",
+      "owner": "book-21",
+      "provider_requirements": 2,
+      "required_api_records": 19,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "runtime/race",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "runtime/race/internal/amd64v1",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "runtime/trace",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 12,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "slices",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 40,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "sort",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 40,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "strconv",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 44,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "strings",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 83,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "structs",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 1,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "sync",
+      "owner": "book-10",
+      "provider_requirements": 2,
+      "required_api_records": 45,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "sync/atomic",
+      "owner": "book-10",
+      "provider_requirements": 3,
+      "required_api_records": 94,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "syscall",
+      "owner": "book-12",
+      "provider_requirements": 13,
+      "required_api_records": 4458,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "testing",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 158,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "testing/fstest",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 13,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "testing/internal/testdeps",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "testing/iotest",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 10,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "testing/quick",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 21,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "testing/slogtest",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 2,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "text/scanner",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 59,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "text/tabwriter",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 19,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "text/template",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 39,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "text/template/parse",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 262,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "time",
+      "owner": "book-12",
+      "provider_requirements": 4,
+      "required_api_records": 189,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "time/tzdata",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "unicode",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 325,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "unicode/utf16",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 7,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "unicode/utf8",
+      "owner": "book-14",
+      "provider_requirements": 0,
+      "required_api_records": 23,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "unique",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 3,
+      "role": "public-surface"
+    },
+    {
+      "import_path": "unsafe",
+      "owner": "book-10",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "core-runtime-sdk"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/chacha20",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/chacha20poly1305",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/cryptobyte",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/cryptobyte/asn1",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/internal/alias",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/crypto/internal/poly1305",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/dns/dnsmessage",
+      "owner": "book-12",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/http/httpguts",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/http/httpproxy",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/http2/hpack",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/idna",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/net/nettest",
+      "owner": "book-21",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "remaining-ledger"
+    },
+    {
+      "import_path": "vendor/golang.org/x/sys/cpu",
+      "owner": "book-20",
+      "provider_requirements": 2,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/text/secure/bidirule",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/text/transform",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/text/unicode/bidi",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "vendor/golang.org/x/text/unicode/norm",
+      "owner": "book-20",
+      "provider_requirements": 0,
+      "required_api_records": 0,
+      "role": "transitive-internal"
+    },
+    {
+      "import_path": "weak",
+      "owner": "book-21",
+      "provider_requirements": 1,
+      "required_api_records": 3,
+      "role": "public-surface"
+    }
+  ],
+  "performance_conclusion": false,
+  "provider_routes": [
+    {
+      "disposition": "deferred/book-16",
+      "owner": "book-16",
+      "requirements": 32
+    },
+    {
+      "disposition": "deferred/book-18",
+      "owner": "book-18",
+      "requirements": 419
+    },
+    {
+      "disposition": "deferred/books-16-and-18",
+      "owner": "books-16-and-18",
+      "requirements": 1
+    }
+  ],
+  "required_capabilities": [
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "stdlib.internal-runtime-sys-production-probe"
+      ],
+      "gap_ids": [
+        "G10-021"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C001",
+      "milestone": "S1",
+      "status": "closed",
+      "title": "parameter/result/local/global zero value"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "stdlib.channel-production-probe",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-002",
+        "G10-003"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C002",
+      "milestone": "S1",
+      "status": "closed",
+      "title": "len and cap over array/slice/string/map/channel"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "stdlib.map-provider-abi-v1",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-003",
+        "G10-006"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C003",
+      "milestone": "S1",
+      "status": "closed",
+      "title": "make and new allocation/status contract"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "stdlib.slice-clear-provider-abi-v1",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-003",
+        "G10-006",
+        "G10-026",
+        "G10-027"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C004",
+      "milestone": "S2",
+      "status": "closed",
+      "title": "append and overlap-safe copy"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "stdlib.map-provider-abi-v1",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006",
+        "G10-023"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C005",
+      "milestone": "S3",
+      "status": "closed",
+      "title": "delete and clear for map and slice"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.panic-production-probe",
+        "stdlib.defer-production-probe",
+        "stdlib.channel-production-probe"
+      ],
+      "gap_ids": [
+        "G10-003",
+        "G10-006",
+        "G10-024",
+        "G10-025"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C006",
+      "milestone": "S1",
+      "status": "closed",
+      "title": "close panic and recover provider boundary"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.string-slice-global",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-002",
+        "G10-003"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C007",
+      "milestone": "S2",
+      "status": "closed",
+      "title": "array slice and string layout/index/reslice/conversion"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.map-provider-abi-v1",
+        "stdlib.string-slice-global",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006",
+        "G10-028",
+        "G10-029"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C008",
+      "milestone": "S3",
+      "status": "closed",
+      "title": "map hash equality lookup insert growth range and iterator"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.descriptor-abi-v1",
+        "stdlib.string-slice-global",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-002",
+        "G10-005",
+        "G10-006",
+        "G10-027"
+      ],
+      "group": "builtin-data",
+      "id": "B10-C009",
+      "milestone": "S2",
+      "status": "closed",
+      "title": "interface aggregate projection comparison and typed copy"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.descriptor-abi-v1",
+        "stdlib.channel-production-probe",
+        "book07.slice-03d-object-e2e"
+      ],
+      "gap_ids": [
+        "G10-005",
+        "G10-006"
+      ],
+      "group": "memory",
+      "id": "B10-C010",
+      "milestone": "S2",
+      "status": "closed",
+      "title": "descriptor provider startup and dynamic-call contract"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.slice-02b-object-allocation",
+        "book07.slice-02d-runtime-integration",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-003",
+        "G10-006"
+      ],
+      "group": "memory",
+      "id": "B10-C011",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "allocation fast/slow path and failure status"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.slice-03c1-gc-metadata",
+        "book07.slice-03c2-llvm-stackmap",
+        "book07.slice-03c3-semantic-section",
+        "stdlib.channel-production-probe"
+      ],
+      "gap_ids": [
+        "G10-006",
+        "G10-034"
+      ],
+      "group": "memory",
+      "id": "B10-C012",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "stack global and heap root publication"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.slice-04b-write-barriers",
+        "stdlib.slice-clear-provider-abi-v1",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-003",
+        "G10-006",
+        "G10-027"
+      ],
+      "group": "memory",
+      "id": "B10-C013",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "pointer-bearing typed copy and write barrier"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.slice-02c-precise-stw",
+        "book07.slice-04a-incremental-mark",
+        "book07.slice-04c-concurrent-lifecycle",
+        "book07.slice-04d-concurrent-stress"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "memory",
+      "id": "B10-C014",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "mark sweep assist and forced collection"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.slice-05c-stack-adjustment",
+        "book07.slice-05d1-safepoint-coordinator",
+        "book07.slice-05d2-stack-integration"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "memory",
+      "id": "B10-C015",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "stack map growth copy and safepoint integration"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book07.conformance",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "memory",
+      "id": "B10-C016",
+      "milestone": "S4",
+      "status": "closed",
+      "title": "allocation GC heap RSS and stack counter snapshot"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book08.slice-01b-scheduler-registry",
+        "book08.slice-02b-goroutine-execution",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "concurrency",
+      "id": "B10-C017",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "goroutine spawn ready park and exit"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book08.slice-01c-run-queues",
+        "book08.slice-02d-mn-stress",
+        "book08.conformance"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "concurrency",
+      "id": "B10-C018",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "local/global run queue and work stealing"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.channel-provider-abi-v1",
+        "stdlib.channel-production-probe",
+        "book08.slice-04-channel-select",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006",
+        "G10-025",
+        "G10-030",
+        "G10-031",
+        "G10-032"
+      ],
+      "group": "concurrency",
+      "id": "B10-C019",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "channel send receive close and wakeup"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.channel-select-mir-provider-v1",
+        "stdlib.channel-select-production-probe",
+        "book08.slice-04-channel-select",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006",
+        "G10-033"
+      ],
+      "group": "concurrency",
+      "id": "B10-C020",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "select readiness fairness and cancellation"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book08.slice-03-park-sync",
+        "book08.conformance",
+        "book10.slice-06-capsule"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "concurrency",
+      "id": "B10-C021",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "mutex and atomic synchronization surface"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "book08.slice-06-preemption-diagnostics",
+        "book08.slice-02d-mn-stress"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "concurrency",
+      "id": "B10-C022",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "cooperative preemption and blocking transition"
+    },
+    {
+      "evidence_requirements": [
+        "production-compile",
+        "behavior-and-failure",
+        "runtime-provider",
+        "capsule-checksum"
+      ],
+      "evidence_tests": [
+        "stdlib.map-provider-abi-v1",
+        "book08.slice-06-preemption-diagnostics",
+        "book08.conformance"
+      ],
+      "gap_ids": [
+        "G10-006"
+      ],
+      "group": "concurrency",
+      "id": "B10-C023",
+      "milestone": "S5",
+      "status": "closed",
+      "title": "lost-wakeup deadlock and misuse diagnostics"
+    }
+  ],
+  "schema_version": 1,
+  "scope_digest": "5f4727ef42757afa4ada47869a382e1093e709669f0e73628690be53b0de0203",
+  "status": "final-ready",
+  "summary": {
+    "closed_capabilities": 23,
+    "frozen_workloads": 4,
+    "inventory_api_records": 18911,
+    "inventory_packages": 345,
+    "owner_counts": {
+      "book-10": 26,
+      "book-12": 20,
+      "book-14": 15,
+      "book-16": 1,
+      "book-20": 137,
+      "book-21": 146
+    },
+    "required_capabilities": 23,
+    "required_workloads": 4,
+    "test_classification_counts": {
+      "development-only": 3,
+      "opportunistic-later-book": 6,
+      "required-book10": 72
+    },
+    "unclassified_packages": 0,
+    "unclassified_providers": 0
+  },
+  "target": "linux/amd64",
+  "test_evidence": [
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-00-scope"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-00"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.scope"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.scope-selftest"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.inventory"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.inventory-selftest"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.consumer-v2-selftest"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.manifest"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.manifest-selftest"
+    },
+    {
+      "classification": "development-only",
+      "owner": "none",
+      "test": "stdlib.inventory-bootstrap-contract-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.descriptor-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.go-panic-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.map-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.slice-clear-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.channel-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.execution-context-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.language-frame-provider-abi-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.panic-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.defer-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.frame-unwind-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.channel-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.channel-select-mir-provider-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.channel-select-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.package-publication-v1"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-abi-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-20",
+      "test": "stdlib.encoding-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-20",
+      "test": "stdlib.container-list-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-byteorder-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-runtime-math-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-runtime-sys-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-12",
+      "test": "stdlib.internal-itoa-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-godebugs-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-profilerecord-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-coverage-rtcov-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-21",
+      "test": "stdlib.internal-coverage-uleb128-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-21",
+      "test": "stdlib.internal-coverage-production-probe"
+    },
+    {
+      "classification": "opportunistic-later-book",
+      "owner": "book-21",
+      "test": "stdlib.internal-coverage-calloc-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.internal-sanitizer-stubs-production-probe"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "stdlib.string-slice-global"
+    },
+    {
+      "classification": "development-only",
+      "owner": "none",
+      "test": "book10.foundation-sdk"
+    },
+    {
+      "classification": "development-only",
+      "owner": "none",
+      "test": "book10.legacy-priority-scope"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-01-zero-builtin"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-02-slice-string"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-03-map"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-04-gc-stack"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-05-scheduler"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-06-capsule"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.slice-07-final"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-01"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-02"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-03"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-04"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-05"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-06"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-07"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.chapter-08"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.regression-book01-09"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10",
+      "test": "book10.report"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-02b-object-allocation"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-02c-precise-stw"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-02d-runtime-integration"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-03c1-gc-metadata"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-03c2-llvm-stackmap"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-03c3-semantic-section"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-03d-object-e2e"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-04a-incremental-mark"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-04b-write-barriers"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-04c-concurrent-lifecycle"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-04d-concurrent-stress"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-05c-stack-adjustment"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-05d1-safepoint-coordinator"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.slice-05d2-stack-integration"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book07.conformance"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-01b-scheduler-registry"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-01c-run-queues"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-02b-goroutine-execution"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-02d-mn-stress"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-03-park-sync"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-04-channel-select"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.slice-06-preemption-diagnostics"
+    },
+    {
+      "classification": "required-book10",
+      "owner": "book-10-inherited",
+      "test": "book08.conformance"
+    }
+  ],
+  "workloads": [
+    {
+      "evidence_test": "book10.slice-06-capsule",
+      "family": "slice",
+      "id": "B10-W001",
+      "operation_contract": "book10-core-operations-v2",
+      "owner": "book-11",
+      "required_capabilities": [
+        "B10-C001",
+        "B10-C002",
+        "B10-C003",
+        "B10-C004",
+        "B10-C007",
+        "B10-C011",
+        "B10-C013"
+      ],
+      "source": "tests/Stdlib/Inputs/book10_core_capsules.go",
+      "source_sha256": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65",
+      "status": "frozen",
+      "stdlib_dependency_policy": "forbidden-except-versioned-benchabi"
+    },
+    {
+      "evidence_test": "book10.slice-06-capsule",
+      "family": "map",
+      "id": "B10-W002",
+      "operation_contract": "book10-core-operations-v2",
+      "owner": "book-11",
+      "required_capabilities": [
+        "B10-C001",
+        "B10-C002",
+        "B10-C003",
+        "B10-C005",
+        "B10-C008",
+        "B10-C011",
+        "B10-C013"
+      ],
+      "source": "tests/Stdlib/Inputs/book10_core_capsules.go",
+      "source_sha256": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65",
+      "status": "frozen",
+      "stdlib_dependency_policy": "forbidden-except-versioned-benchabi"
+    },
+    {
+      "evidence_test": "book10.slice-06-capsule",
+      "family": "gc",
+      "id": "B10-W003",
+      "operation_contract": "book10-core-operations-v2",
+      "owner": "book-11",
+      "required_capabilities": [
+        "B10-C009",
+        "B10-C010",
+        "B10-C011",
+        "B10-C012",
+        "B10-C013",
+        "B10-C014",
+        "B10-C015",
+        "B10-C016"
+      ],
+      "source": "tests/Stdlib/Inputs/book10_core_capsules.go",
+      "source_sha256": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65",
+      "status": "frozen",
+      "stdlib_dependency_policy": "forbidden-except-versioned-benchabi"
+    },
+    {
+      "evidence_test": "book10.slice-06-capsule",
+      "family": "scheduler",
+      "id": "B10-W004",
+      "operation_contract": "book10-core-operations-v2",
+      "owner": "book-11",
+      "required_capabilities": [
+        "B10-C017",
+        "B10-C018",
+        "B10-C019",
+        "B10-C020",
+        "B10-C021",
+        "B10-C022",
+        "B10-C023"
+      ],
+      "source": "tests/Stdlib/Inputs/book10_core_capsules.go",
+      "source_sha256": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65",
+      "status": "frozen",
+      "stdlib_dependency_policy": "forbidden-except-versioned-benchabi"
+    }
+  ]
+}

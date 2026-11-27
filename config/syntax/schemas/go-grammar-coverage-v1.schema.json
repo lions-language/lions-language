@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/go-grammar-coverage-v1.schema.json",
+  "title": "Lions Go grammar coverage manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "baseline",
+    "coverage_policy",
+    "lexical_sections",
+    "coverage_groups",
+    "compatibility_requirements"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "go1.24.6-grammar-coverage-v1"},
+    "baseline": {
+      "type": "object",
+      "required": [
+        "go_version",
+        "go_revision",
+        "spec_path",
+        "spec_sha256",
+        "ebnf_production_count",
+        "ebnf_sha256"
+      ],
+      "properties": {
+        "go_version": {"const": "go1.24.6"},
+        "go_revision": {
+          "const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"
+        },
+        "spec_path": {"const": "doc/go_spec.html"},
+        "spec_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ebnf_production_count": {"const": 166},
+        "ebnf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage_policy": {
+      "type": "object",
+      "required": ["statuses", "complete_status", "required_corpus_kinds"],
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "planned"},
+            {"const": "partial"},
+            {"const": "implemented"},
+            {"const": "verified"}
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "complete_status": {"const": "verified"},
+        "required_corpus_kinds": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "positive"},
+            {"const": "negative"},
+            {"const": "recovery"}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "lexical_sections": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/coverageRecord"},
+          {
+            "type": "object",
+            "required": ["spec_section_id"],
+            "properties": {
+              "spec_section_id": {"type": "string", "minLength": 1}
+            }
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "minItems": 14,
+      "maxItems": 14
+    },
+    "coverage_groups": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/coverageRecord"},
+          {
+            "type": "object",
+            "required": ["productions"],
+            "properties": {
+              "productions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "minItems": 27,
+      "maxItems": 27
+    },
+    "compatibility_requirements": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/coverageRecord"},
+          {
+            "type": "object",
+            "required": ["authority"],
+            "properties": {
+              "authority": {"type": "string", "minLength": 1}
+            }
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "minItems": 7,
+      "maxItems": 7
+    }
+  },
+  "$defs": {
+    "coverageRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter",
+        "status",
+        "implementation",
+        "representation",
+        "corpus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "chapter": {
+          "type": "string",
+          "pattern": "^(0[1-9]|1[0-7])$"
+        },
+        "status": {
+          "enum": ["planned", "partial", "implemented", "verified"]
+        },
+        "implementation": {
+          "type": "object",
+          "required": ["components", "entry_points"],
+          "properties": {
+            "components": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "entry_points": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "representation": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Diagnostic",
+              "Directive",
+              "DirectiveKind::GoBuild",
+              "DirectiveKind::KnownCompiler",
+              "DirectiveKind::LegacyBuild",
+              "DirectiveKind::Line",
+              "DirectiveKind::UnknownCompiler",
+              "PresumedSourcePosition",
+              "SourceBuffer",
+              "SourceLocation",
+              "SourcePosition",
+              "SyntaxKind::AssignmentStmt",
+              "SyntaxKind::BinaryExpr",
+              "SyntaxKind::BlockStmt",
+              "SyntaxKind::BranchStmt",
+              "SyntaxKind::CallExpr",
+              "SyntaxKind::CommClause",
+              "SyntaxKind::CompositeLiteralExpr",
+              "SyntaxKind::DeferStmt",
+              "SyntaxKind::EmptyStmt",
+              "SyntaxKind::ExprStmt",
+              "SyntaxKind::Expression",
+              "SyntaxKind::ExpressionList",
+              "SyntaxKind::FieldDecl",
+              "SyntaxKind::ForStmt",
+              "SyntaxKind::FuncDecl",
+              "SyntaxKind::FunctionLiteralExpr",
+              "SyntaxKind::GoStmt",
+              "SyntaxKind::IfStmt",
+              "SyntaxKind::ImportDecl",
+              "SyntaxKind::IncDecStmt",
+              "SyntaxKind::LabeledStmt",
+              "SyntaxKind::MethodDecl",
+              "SyntaxKind::PackageClause",
+              "SyntaxKind::ParameterDecl",
+              "SyntaxKind::ParameterList",
+              "SyntaxKind::ReturnStmt",
+              "SyntaxKind::SelectStmt",
+              "SyntaxKind::SendStmt",
+              "SyntaxKind::ShortVarDeclStmt",
+              "SyntaxKind::SourceFile",
+              "SyntaxKind::SwitchStmt",
+              "SyntaxKind::Type",
+              "SyntaxKind::TypeDecl",
+              "SyntaxKind::TypeParameters",
+              "SyntaxKind::TypeSpec",
+              "SyntaxKind::UnaryExpr",
+              "SyntaxKind::VarDecl",
+              "SyntaxKind::VarSpec",
+              "SyntaxNode",
+              "SyntaxTree",
+              "Token",
+              "TokenBuffer",
+              "TokenFlags::Inserted",
+              "TokenKind",
+              "TokenKind::FloatLiteral",
+              "TokenKind::Identifier",
+              "TokenKind::ImaginaryLiteral",
+              "TokenKind::IntegerLiteral",
+              "TokenKind::Invalid",
+              "TokenKind::RuneLiteral",
+              "TokenKind::StringLiteral",
+              "Trivia",
+              "UTF8DecodeResult"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "corpus": {
+          "type": "object",
+          "required": ["positive", "negative", "recovery"],
+          "properties": {
+            "positive": {"$ref": "#/$defs/corpusId"},
+            "negative": {"$ref": "#/$defs/corpusId"},
+            "recovery": {"$ref": "#/$defs/corpusId"}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "corpusId": {
+      "type": "string",
+      "pattern": "^(spec|negative|recovery)/ch(0[1-9]|1[0-7])-[a-z0-9-]+$"
+    }
+  },
+  "additionalProperties": false
+}

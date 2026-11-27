@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-04-generic-baseline-v1.schema.json",
+  "title": "Lions Book 4 package-local generic correctness baseline",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "strategy", "owner", "maximum_instances",
+    "instance_count", "body_count", "instances", "recursive_reuse", "growth_limit",
+    "total_mir_bytes", "compile_time_ns", "go_differential_case", "differences"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-04-generic-baseline-v1"},
+    "strategy": {"const": "package-local-full-monomorphization"},
+    "owner": {"type": "integer", "minimum": 1},
+    "maximum_instances": {"const": 2},
+    "instance_count": {"const": 2},
+    "body_count": {"const": 2},
+    "instances": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "symbol", "state", "generic_definition", "receiver_type_ids",
+          "type_argument_ids", "mir_semantic_hash", "mir_bytes", "interpreter_result"
+        ],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "symbol": {"type": "string", "minLength": 1},
+          "state": {"const": "complete"},
+          "generic_definition": {"const": 1},
+          "receiver_type_ids": {"type": "array", "maxItems": 0},
+          "type_argument_ids": {
+            "type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}
+          },
+          "mir_semantic_hash": {"type": "integer", "minimum": 1},
+          "mir_bytes": {"type": "integer", "minimum": 1},
+          "interpreter_result": {"type": "string", "pattern": "^returned:"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "recursive_reuse": {"const": true},
+    "growth_limit": {
+      "type": "object",
+      "required": ["rejected", "error"],
+      "properties": {
+        "rejected": {"const": true},
+        "error": {"const": "resource-limit"}
+      },
+      "additionalProperties": false
+    },
+    "total_mir_bytes": {"type": "integer", "minimum": 1},
+    "compile_time_ns": {"type": "integer", "minimum": 0},
+    "go_differential_case": {"const": "generic-identity"},
+    "differences": {"const": 0}
+  },
+  "additionalProperties": false
+}

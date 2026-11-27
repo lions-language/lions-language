@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "book-02-syntax-corpus-evidence-v1",
+  "required_tests": [
+    "book02.grammar-coverage",
+    "book02.grammar-coverage-selftest",
+    "book02.unicode-lexer",
+    "book02.unicode-table-generation",
+    "book02.complete-syntax",
+    "book02.syntax-fuzz-smoke",
+    "book02.go-parse-differential"
+  ],
+  "chapter_evidence": {
+    "01": {
+      "positive": ["book02.unicode-lexer", "book02.unicode-table-generation", "book02.go-parse-differential"],
+      "negative": ["book02.unicode-lexer", "book02.complete-syntax"],
+      "recovery": ["book02.unicode-lexer", "book02.syntax-fuzz-smoke"]
+    },
+    "02": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "recovery": ["book02.syntax-fuzz-smoke"]
+    },
+    "03": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "recovery": ["book02.syntax-fuzz-smoke"]
+    },
+    "04": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "recovery": ["book02.syntax-fuzz-smoke"]
+    },
+    "05": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.syntax-fuzz-smoke"]
+    },
+    "06": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "07": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "08": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "09": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "10": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "11": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "12": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "13": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    },
+    "14": {
+      "positive": ["book02.complete-syntax", "book02.go-parse-differential"],
+      "negative": ["book02.go-parse-differential"],
+      "recovery": ["book02.complete-syntax", "book02.syntax-fuzz-smoke"]
+    }
+  }
+}

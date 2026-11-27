@@ -1,0 +1,62 @@
+{
+  "schema_id": "lions.performance.book-11-core-input.v1",
+  "schema_version": 1,
+  "id": "book-11-core-input-v1",
+  "prerequisite": {
+    "book_tag": "book-10-final",
+    "report_id": "book-10-final-report-v2",
+    "report_schema_version": 2
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "go_baseline": {
+    "version": "go1.24.6",
+    "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"
+  },
+  "source": {
+    "path": "tests/Stdlib/Inputs/book10_core_capsules.go",
+    "sha256": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65"
+  },
+  "operation_contract": "book10-core-operations-v2",
+  "inputs": {
+    "slice_n": 64,
+    "map_n": 64,
+    "gc_graph_depth": 256,
+    "gc_churn_rounds": 24,
+    "gc_churn_nodes": 48,
+    "gc_dense_nodes": 96,
+    "gc_large_elements": 4096,
+    "scheduler_rounds": 64
+  },
+  "workloads": [
+    {
+      "book10_id": "B10-W001",
+      "book11_id": "B11-W001",
+      "family": "slice",
+      "checksum": 257923704,
+      "benchmark_name": "BenchmarkBook11Slice"
+    },
+    {
+      "book10_id": "B10-W002",
+      "book11_id": "B11-W002",
+      "family": "map",
+      "checksum": 294155693,
+      "benchmark_name": "BenchmarkBook11Map"
+    },
+    {
+      "book10_id": "B10-W003",
+      "book11_id": "B11-W003",
+      "family": "gc",
+      "checksum": 599423733,
+      "benchmark_name": "BenchmarkBook11GC"
+    },
+    {
+      "book10_id": "B10-W004",
+      "book11_id": "B11-W004",
+      "family": "scheduler",
+      "checksum": 446496,
+      "benchmark_name": "BenchmarkBook11Scheduler"
+    }
+  ],
+  "performance_conclusion": false,
+  "status": "frozen-input"
+}

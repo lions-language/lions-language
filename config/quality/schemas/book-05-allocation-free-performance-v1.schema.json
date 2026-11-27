@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-05-allocation-free-performance-v1.schema.json",
+  "title": "Lions Book 5 allocation-free performance evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "classification", "performance_conclusion", "protocol",
+    "sources", "binaries", "objects", "allocation_audit", "correctness", "kernels",
+    "raw_samples", "commands"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-05-allocation-free-performance-v1"},
+    "classification": {"const": "trend-only"},
+    "performance_conclusion": {"const": false},
+    "protocol": {
+      "type": "object",
+      "required": [
+        "same_kernel_semantics", "runtime_seed", "correctness_iterations",
+        "iterations_per_sample", "warmups_per_variant", "valid_samples_per_variant",
+        "schedule_seed", "randomized_ab_order", "minimum_timed_region_nanoseconds",
+        "metric", "metric_direction"
+      ],
+      "properties": {
+        "same_kernel_semantics": {"const": true},
+        "runtime_seed": {"const": "0x123456789abcdef0"},
+        "correctness_iterations": {"const": 10000},
+        "iterations_per_sample": {"const": 5000000},
+        "warmups_per_variant": {"const": 2},
+        "valid_samples_per_variant": {"const": 30},
+        "schedule_seed": {"const": 20260826},
+        "randomized_ab_order": {"const": true},
+        "minimum_timed_region_nanoseconds": {"const": 1000000},
+        "metric": {"const": "ns/op"},
+        "metric_direction": {"const": "lower-is-better"}
+      }
+    },
+    "sources": {"type": "object"},
+    "binaries": {"type": "object"},
+    "objects": {"type": "object"},
+    "allocation_audit": {
+      "type": "object",
+      "required": [
+        "lions_disallowed_allocation_symbol_matches",
+        "lions_runtime_declaration_references", "go_kernel_heap_escape_diagnostics",
+        "call_boundary_preserved", "lions_readobj", "lions_disassembly",
+        "go_escape_analysis"
+      ],
+      "properties": {
+        "lions_disallowed_allocation_symbol_matches": {"const": 0},
+        "lions_runtime_declaration_references": {"const": 0},
+        "go_kernel_heap_escape_diagnostics": {"const": 0},
+        "call_boundary_preserved": {"const": true}
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "required": ["integer", "branch", "call"]
+    },
+    "kernels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integer", "branch", "call"],
+      "properties": {
+        "integer": {"$ref": "#/$defs/kernel"},
+        "branch": {"$ref": "#/$defs/kernel"},
+        "call": {"$ref": "#/$defs/kernel"}
+      }
+    },
+    "raw_samples": {
+      "type": "array", "minItems": 192, "maxItems": 192,
+      "items": {"type": "object"}
+    },
+    "commands": {"type": "array", "minItems": 12}
+  },
+  "$defs": {
+    "kernel": {
+      "type": "object",
+      "required": [
+        "benchmark", "iterations_per_sample", "checksum", "lions", "go", "paired_ratio"
+      ],
+      "properties": {
+        "iterations_per_sample": {"const": 5000000},
+        "lions": {"$ref": "#/$defs/distribution"},
+        "go": {"$ref": "#/$defs/distribution"},
+        "paired_ratio": {
+          "type": "object",
+          "required": [
+            "kind", "median_ratio", "confidence_level", "ci_lower", "ci_upper",
+            "bootstrap_resamples"
+          ],
+          "properties": {
+            "kind": {"const": "lions-ns-per-op-over-go-ns-per-op"},
+            "confidence_level": {"const": 0.95},
+            "bootstrap_resamples": {"const": 10000}
+          }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "required": [
+        "samples", "minimum_ns_per_op", "median_ns_per_op", "maximum_ns_per_op"
+      ],
+      "properties": {
+        "samples": {"const": 30},
+        "minimum_ns_per_op": {"type": "number", "exclusiveMinimum": 0},
+        "median_ns_per_op": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_ns_per_op": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  }
+}

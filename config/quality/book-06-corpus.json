@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "id": "book-06-corpus-v1",
+  "book": 6,
+  "primary_target": "x86_64-unknown-linux-gnu",
+  "profiles": ["debug", "release", "sanitize"],
+  "go_baseline": "go1.24.6",
+  "regression_manifests": {
+    "book01": "config/quality/book-01-corpus.json",
+    "book02": "config/quality/book-02-corpus.json",
+    "book03": "config/quality/book-03-corpus.json",
+    "book04": "config/quality/book-04-corpus.json",
+    "book05": "config/quality/book-05-corpus.json"
+  },
+  "contracts": {
+    "object_abi": "docs/abi/object-abi-v0.md",
+    "helper_abi": "docs/runtime-contract/helper-abi-v0.md",
+    "panic_defer": "docs/runtime-contract/panic-defer-v0.md",
+    "unsafe": "docs/spec/unsafe.md"
+  },
+  "conformance_schema": "config/quality/schemas/book-06-conformance-v1.schema.json",
+  "performance_schema": "config/quality/schemas/book-06-performance-v1.schema.json",
+  "required_tests": [
+    "book06.chapter-00", "book06.chapter-01", "book06.chapter-02",
+    "book06.chapter-03", "book06.chapter-04", "book06.chapter-05",
+    "book06.chapter-06", "book06.chapter-07", "book06.chapter-08",
+    "book06.chapter-09", "book06.chapter-10", "book06.chapter-11",
+    "book06.chapter-12", "book06.chapter-13", "book06.chapter-14",
+    "book06.chapter-15", "book06.chapter-16", "book06.chapter-17",
+    "book06.conformance", "book06.performance", "book06.manifest",
+    "book06.manifest-selftest"
+  ],
+  "policy": {
+    "chapter_cases": 18,
+    "runtime_symbols": 27,
+    "abi_measurements": 230,
+    "invalid_frame_rejections": 5,
+    "object_performance_kernels": 6,
+    "valid_samples_per_implementation": 8,
+    "allowed_layout_differences": 0,
+    "allowed_checksum_differences": 0,
+    "allowed_unclassified_differences": 0,
+    "allowed_crashes_or_timeouts": 0,
+    "allowed_missing_tests": 0
+  },
+  "cases": [
+    {
+      "id": "compiler-runtime-contract",
+      "chapter": "00",
+      "test": "book06.chapter-00",
+      "features": ["versioned-object-abi", "21-operation-ordinals", "fail-closed"],
+      "sources": ["include/lions/Runtime/ObjectABI.h", "docs/books/06-object-model-core-runtime/00-compiler-runtime-contract.md"]
+    },
+    {
+      "id": "runtime-startup-module-registration",
+      "chapter": "01",
+      "test": "book06.chapter-01",
+      "features": ["module-table", "global-roots", "init-before-main"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/01-runtime-startup-module-registration.md"]
+    },
+    {
+      "id": "type-descriptor-gc-shape",
+      "chapter": "02",
+      "test": "book06.chapter-02",
+      "features": ["type-identity", "pointer-prefix", "bitmap-rejection"],
+      "sources": ["include/lions/Runtime/ObjectABI.h", "docs/books/06-object-model-core-runtime/02-type-descriptor-gc-shape.md"]
+    },
+    {
+      "id": "zero-copy-move-equality",
+      "chapter": "03",
+      "test": "book06.chapter-03",
+      "features": ["unified-allocator", "typed-copy", "overlap"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/03-zero-copy-move-equality.md"]
+    },
+    {
+      "id": "string",
+      "chapter": "04",
+      "test": "book06.chapter-04",
+      "features": ["byte-semantics", "utf8-conversion", "bounds"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/04-string.md"]
+    },
+    {
+      "id": "array-slice",
+      "chapter": "05",
+      "test": "book06.chapter-05",
+      "features": ["make-append-copy", "growth", "three-index-slice"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/05-array-slice.md"]
+    },
+    {
+      "id": "hash-equality",
+      "chapter": "06",
+      "test": "book06.chapter-06",
+      "features": ["float-zero", "nan", "unhashable"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/06-hash-equality.md"]
+    },
+    {
+      "id": "map-core",
+      "chapter": "07",
+      "test": "book06.chapter-07",
+      "features": ["open-addressing", "growth-tombstone", "nil-map"],
+      "sources": ["lib/Runtime/Map.cpp", "docs/books/06-object-model-core-runtime/07-map-core.md"]
+    },
+    {
+      "id": "map-iterator-misuse",
+      "chapter": "08",
+      "test": "book06.chapter-08",
+      "features": ["random-start", "mutation-semantics", "concurrent-misuse"],
+      "sources": ["lib/Runtime/Map.cpp", "docs/books/06-object-model-core-runtime/08-map-iterator-concurrent-misuse.md"]
+    },
+    {
+      "id": "empty-interface-boxing",
+      "chapter": "09",
+      "test": "book06.chapter-09",
+      "features": ["direct-indirect-boxing", "typed-nil", "assertion"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/09-empty-interface-boxing.md"]
+    },
+    {
+      "id": "nonempty-interface-itab",
+      "chapter": "10",
+      "test": "book06.chapter-10",
+      "features": ["method-identity", "itab-cache", "dispatch"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/10-nonempty-interface-itab.md"]
+    },
+    {
+      "id": "closure-function-value",
+      "chapter": "11",
+      "test": "book06.chapter-11",
+      "features": ["environment-copy", "indirect-call", "nil-function"],
+      "sources": ["lib/Runtime/Core.cpp", "docs/books/06-object-model-core-runtime/11-closure-function-value.md"]
+    },
+    {
+      "id": "linked-defer",
+      "chapter": "12",
+      "test": "book06.chapter-12",
+      "features": ["registration-time-evaluation", "lifo", "normal-return"],
+      "sources": ["lib/Runtime/Control.cpp", "docs/books/06-object-model-core-runtime/12-linked-defer.md"]
+    },
+    {
+      "id": "panic-recover",
+      "chapter": "13",
+      "test": "book06.chapter-13",
+      "features": ["explicit-panic-state", "recover-visibility", "unrecovered-status"],
+      "sources": ["lib/Runtime/Control.cpp", "docs/books/06-object-model-core-runtime/13-panic-recover-unwind.md"]
+    },
+    {
+      "id": "open-coded-defer",
+      "chapter": "14",
+      "test": "book06.chapter-14",
+      "features": ["bitset-slots", "linked-equivalence", "metadata-rejection"],
+      "sources": ["lib/Runtime/Control.cpp", "docs/books/06-object-model-core-runtime/14-open-coded-defer.md"]
+    },
+    {
+      "id": "reflection-metadata",
+      "chapter": "15",
+      "test": "book06.chapter-15",
+      "features": ["field-method-enumeration", "dynamic-call", "readonly-metadata"],
+      "sources": ["include/lions/Runtime/Core.h", "docs/books/06-object-model-core-runtime/15-reflection-metadata.md"]
+    },
+    {
+      "id": "unsafe-boundary",
+      "chapter": "16",
+      "test": "book06.chapter-16",
+      "features": ["sizeof-alignof-offsetof", "pointer-uintptr", "gc-ffi-boundary"],
+      "sources": ["docs/spec/unsafe.md", "docs/books/06-object-model-core-runtime/16-unsafe-boundary.md"]
+    },
+    {
+      "id": "bilateral-abi-acceptance",
+      "chapter": "17",
+      "test": "book06.chapter-17",
+      "features": ["independent-inspector", "operation-frame", "three-profile-gate"],
+      "sources": ["tests/Runtime/Inputs/book06_reference_inspector.cpp", "docs/books/06-object-model-core-runtime/17-bilateral-abi-acceptance.md"]
+    }
+  ],
+  "coverage": {
+    "positive": ["18-chapter-object-runtime-cases", "21-linked-symbols", "six-go-lions-object-kernels"],
+    "negative": ["version-rejection", "bounds-overflow", "unhashable", "failed-assertion", "concurrent-map-use", "invalid-frame"],
+    "recovery": ["typed-zero", "missing-map-zero", "panic-recover", "open-defer-equivalence"],
+    "regression": ["all-book01-tests", "all-book02-tests", "all-book03-tests", "all-book04-tests", "all-book05-tests"]
+  }
+}

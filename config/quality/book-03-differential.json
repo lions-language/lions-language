@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "book-03-semantic-differential-v1",
+  "go_version": "go1.24.6",
+  "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+  "language_version": "go1.24",
+  "allowed_unclassified_differences": 0,
+  "cases": [
+    {
+      "id": "constant",
+      "source": "tests/Sema/Differential/constant.go",
+      "queries": [{"kind": "constant", "name": "K"}]
+    },
+    {
+      "id": "method-selection",
+      "source": "tests/Sema/Differential/method-selection.go",
+      "queries": [
+        {"kind": "object-type", "name": "Selection"},
+        {"kind": "selection", "name": "M"}
+      ]
+    },
+    {
+      "id": "pointer-method",
+      "source": "tests/Sema/Differential/pointer-method.go",
+      "queries": []
+    },
+    {
+      "id": "assertion",
+      "source": "tests/Sema/Differential/assertion.go",
+      "queries": []
+    },
+    {
+      "id": "impossible-assertion",
+      "source": "tests/Sema/Differential/impossible-assertion.go",
+      "queries": []
+    },
+    {
+      "id": "duplicate-switch",
+      "source": "tests/Sema/Differential/duplicate-switch.go",
+      "queries": []
+    },
+    {
+      "id": "generic-instance",
+      "source": "tests/Sema/Differential/generic-instance.go",
+      "queries": [
+        {"kind": "object-type", "name": "GenericResult"},
+        {"kind": "instance", "name": "Identity"}
+      ]
+    },
+    {
+      "id": "inference-conflict",
+      "source": "tests/Sema/Differential/inference-conflict.go",
+      "queries": []
+    },
+    {
+      "id": "range-function",
+      "source": "tests/Sema/Differential/range-function.go",
+      "queries": []
+    },
+    {
+      "id": "invalid-send",
+      "source": "tests/Sema/Differential/invalid-send.go",
+      "queries": []
+    },
+    {
+      "id": "init-order",
+      "source": "tests/Sema/Differential/init-order.go",
+      "queries": [{"kind": "init-order", "name": "package"}]
+    },
+    {
+      "id": "invalid-init",
+      "source": "tests/Sema/Differential/invalid-init.go",
+      "queries": []
+    }
+  ]
+}

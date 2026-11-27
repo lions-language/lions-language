@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-test-generate-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "workflow_schema", "test_variants", "provider_runs",
+    "provider_unavailable_rejections", "generate_directives", "redirected_go_directives",
+    "generate_helper_runs", "invalid_directive_rejections", "interrupt_exit_code",
+    "orphaned_tools", "controlled_tool_temporary_leaks", "manifest_mutation_plans",
+    "manifest_mutation_commits", "dry_run_writes", "ordinary_workflow_writes",
+    "manifest_temporary_leaks", "shell_expansions", "system_go_invocations"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-test-generate-v1"},
+    "workflow_schema": {"const": 0},
+    "test_variants": {"const": 4},
+    "provider_runs": {"const": 1},
+    "provider_unavailable_rejections": {"const": 1},
+    "generate_directives": {"const": 2},
+    "redirected_go_directives": {"const": 1},
+    "generate_helper_runs": {"const": 1},
+    "invalid_directive_rejections": {"const": 1},
+    "interrupt_exit_code": {"const": 130},
+    "orphaned_tools": {"const": 0},
+    "controlled_tool_temporary_leaks": {"const": 0},
+    "manifest_mutation_plans": {"const": 3},
+    "manifest_mutation_commits": {"const": 3},
+    "dry_run_writes": {"const": 0},
+    "ordinary_workflow_writes": {"const": 0},
+    "manifest_temporary_leaks": {"const": 0},
+    "shell_expansions": {"const": 0},
+    "system_go_invocations": {"const": 0}
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "book-01-corpus-v1",
+  "book": 1,
+  "target": "x86_64-unknown-linux-gnu",
+  "profiles": ["debug", "release", "sanitize"],
+  "vertical_source": "tests/Frontend/Inputs/vertical.go",
+  "vertical_golden": "tests/Golden/vertical.expected",
+  "result_probe": "tests/E2E/Inputs/probe.go",
+  "result_harness": "tests/E2E/Inputs/add_harness.cpp",
+  "required_tests": [
+    "book01.toolchain-probe",
+    "book01.basic-unit",
+    "book01.diagnostic-unit",
+    "book01.lex-unit",
+    "book01.ast-unit",
+    "book01.parse-unit",
+    "book01.sema-unit",
+    "book01.ir-unit",
+    "book01.codegen-unit",
+    "book01.frontend-unit",
+    "book01.driver-unit",
+    "book01.lion-cli",
+    "book01.vertical-golden",
+    "book01.go-compatibility-inventory",
+    "book01.performance-harness-selftest",
+    "book01.component-architecture",
+    "book01.component-architecture-selftest",
+    "book01.component-dependency-negative"
+  ],
+  "coverage": {
+    "positive": [
+      "source-to-ELF-object",
+      "object-to-executable",
+      "add(20,22)==42",
+      "token-AST-HIR-MIR-LLVM-golden"
+    ],
+    "negative": [
+      "invalid-driver-option",
+      "invalid-UTF-8-and-character",
+      "syntax-error",
+      "undefined-name-and-invalid-main-signature",
+      "invalid-MIR",
+      "invalid-target"
+    ],
+    "recovery": [
+      "lexer-forward-progress",
+      "parser-synchronization",
+      "256-case-deterministic-malformed-stress",
+      "semantic-Error-type-cascade-suppression"
+    ],
+    "failure_containment": [
+      "no-output-on-failure",
+      "stable-diagnostic-ID",
+      "top-level-ICE-exit-70",
+      "LLVM-verifier-before-emission"
+    ]
+  }
+}

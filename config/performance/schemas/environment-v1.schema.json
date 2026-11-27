@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/performance/environment-v1.schema.json",
+  "title": "Lions performance environment record v1",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "captured_at_utc", "classification", "authority", "host", "cpu", "memory", "numa", "software", "process_environment", "noise_probe"],
+  "properties": {
+    "schema_id": {"const": "lions.performance.environment.v1"},
+    "schema_version": {"const": 1},
+    "captured_at_utc": {"type": "string"},
+    "classification": {"enum": ["trend-only", "authoritative"]},
+    "authority": {
+      "type": "object",
+      "required": ["registered", "machine_id", "registry_file", "qualification_reasons"],
+      "properties": {
+        "registered": {"type": "boolean"},
+        "machine_id": {"type": ["string", "null"]},
+        "registry_file": {"type": ["string", "null"]},
+        "qualification_reasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "host": {
+      "type": "object",
+      "required": ["system", "kernel_release", "architecture", "hostname", "virtualization", "hypervisor_vendor", "container_image_digest", "cgroup"],
+      "properties": {
+        "system": {"const": "Linux"},
+        "kernel_release": {"type": "string"},
+        "architecture": {"const": "x86_64"},
+        "hostname": {"type": "string"},
+        "virtualization": {"type": ["string", "null"]},
+        "hypervisor_vendor": {"type": ["string", "null"]},
+        "container_image_digest": {"type": ["string", "null"]},
+        "cgroup": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "cpu": {
+      "type": "object",
+      "required": ["model", "vendor", "microcode", "online_cpu_list", "process_affinity_cpu_list", "process_affinity_count", "socket_count", "core_count_per_socket", "threads_per_core", "smt_active", "governors_by_cpu", "turbo_enabled", "lscpu_probe"],
+      "properties": {
+        "model": {"type": ["string", "null"]},
+        "vendor": {"type": ["string", "null"]},
+        "microcode": {"type": ["string", "null"]},
+        "online_cpu_list": {"type": ["string", "null"]},
+        "process_affinity_cpu_list": {"type": "string"},
+        "process_affinity_count": {"type": "integer", "minimum": 1},
+        "socket_count": {"type": ["string", "null"]},
+        "core_count_per_socket": {"type": ["string", "null"]},
+        "threads_per_core": {"type": ["string", "null"]},
+        "smt_active": {"type": ["string", "null"]},
+        "governors_by_cpu": {"type": "object", "additionalProperties": {"type": "string"}},
+        "turbo_enabled": {"type": ["boolean", "null"]},
+        "lscpu_probe": {"$ref": "#/$defs/probe"}
+      },
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "required": ["host_total_bytes", "cgroup_limit_bytes"],
+      "properties": {
+        "host_total_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "cgroup_limit_bytes": {"type": ["integer", "null"], "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "numa": {
+      "type": "object",
+      "required": ["online_nodes", "policy_probe", "fixed_policy_proven"],
+      "properties": {
+        "online_nodes": {"type": ["string", "null"]},
+        "policy_probe": {"$ref": "#/$defs/probe"},
+        "fixed_policy_proven": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "software": {
+      "type": "object",
+      "required": ["libc", "python", "go", "harness_version", "lions_checkout"],
+      "properties": {
+        "libc": {"type": ["string", "null"]},
+        "python": {"type": "string"},
+        "harness_version": {"type": "string"},
+        "go": {"$ref": "#/$defs/goIdentity"},
+        "lions_checkout": {"$ref": "#/$defs/checkout"}
+      },
+      "additionalProperties": false
+    },
+    "process_environment": {"type": "object", "additionalProperties": {"type": "string"}},
+    "noise_probe": {
+      "type": "object",
+      "required": ["proc_loadavg", "load_average_1_5_15"],
+      "properties": {
+        "proc_loadavg": {"type": ["string", "null"]},
+        "load_average_1_5_15": {
+          "type": ["array", "null"],
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "probe": {
+      "type": "object",
+      "required": ["argv", "exit_code", "stdout", "stderr"],
+      "properties": {
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "exit_code": {"type": "integer"},
+        "stdout": {"type": "string"},
+        "stderr": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "goIdentity": {
+      "type": "object",
+      "required": ["source_id", "source_root", "source_revision", "source_clean", "version", "binary", "binary_sha256", "binary_provenance", "version_output", "go_env", "tool_binaries"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "source_root": {"type": "string"},
+        "source_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_clean": {"const": true},
+        "version": {"type": "string"},
+        "binary": {"type": "string"},
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "binary_provenance": {"type": "string"},
+        "version_output": {"type": "string"},
+        "go_env": {"type": "object", "additionalProperties": {"type": "string"}},
+        "tool_binaries": {
+          "type": "object",
+          "required": ["compile", "link"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "checkout": {
+      "type": "object",
+      "required": ["source_root", "git_toplevel", "revision", "status_porcelain", "clean"],
+      "properties": {
+        "source_root": {"type": "string"},
+        "git_toplevel": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "status_porcelain": {"type": ["string", "null"]},
+        "clean": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

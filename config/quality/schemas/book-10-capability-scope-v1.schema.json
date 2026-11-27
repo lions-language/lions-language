@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-capability-scope-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "target", "go_version", "completion_quantifier", "performance_conclusion", "inputs", "summary", "required_capabilities", "workloads", "deferred_owners", "package_owners", "provider_routes", "test_evidence", "scope_digest"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-capability-scope-v1"},
+    "status": {"const": "final-ready"},
+    "target": {"const": "linux/amd64"},
+    "go_version": {"const": "go1.24.6"},
+    "completion_quantifier": {"const": "capability-workload-closure"},
+    "performance_conclusion": {"const": false},
+    "inputs": {"type": "object"},
+    "summary": {"type": "object"},
+    "required_capabilities": {"type": "array", "minItems": 23, "maxItems": 23},
+    "workloads": {"type": "array", "minItems": 4, "maxItems": 4},
+    "deferred_owners": {"type": "array", "minItems": 7, "maxItems": 7},
+    "package_owners": {"type": "array", "minItems": 345, "maxItems": 345},
+    "provider_routes": {"type": "array", "minItems": 3, "maxItems": 3},
+    "test_evidence": {"type": "array", "minItems": 81, "maxItems": 81},
+    "scope_digest": {"const": "5f4727ef42757afa4ada47869a382e1093e709669f0e73628690be53b0de0203"}
+  },
+  "additionalProperties": false
+}

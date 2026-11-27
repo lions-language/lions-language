@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-conformance-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "go_version", "package_cases", "normal_source_files", "internal_test_files", "external_test_files", "package_differences", "source_selection_differences", "program_result_differences", "direct_file_regressions", "system_go_compile_fallbacks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-conformance-v1"},
+    "go_version": {"const": "go version go1.24.6 linux/amd64"},
+    "package_cases": {"const": 2},
+    "normal_source_files": {"const": 3},
+    "internal_test_files": {"const": 1},
+    "external_test_files": {"const": 1},
+    "package_differences": {"const": 0},
+    "source_selection_differences": {"const": 0},
+    "program_result_differences": {"const": 0},
+    "direct_file_regressions": {"const": 0},
+    "system_go_compile_fallbacks": {"const": 0}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-local-build-invalidation-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "packages", "clean_rounds", "warm_rounds",
+    "stable_abi_rounds", "abi_change_rounds", "stable_abi_rebuild_closure",
+    "abi_change_rebuild_closure", "unexpected_invalidations", "cache_false_hits",
+    "clean_executable_digests", "warm_executable_digests"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-local-build-invalidation-v1"},
+    "packages": {"const": 4},
+    "clean_rounds": {"const": 10},
+    "warm_rounds": {"const": 10},
+    "stable_abi_rounds": {"const": 10},
+    "abi_change_rounds": {"const": 10},
+    "stable_abi_rebuild_closure": {"const": ["example.com/book09/local/base"]},
+    "abi_change_rebuild_closure": {
+      "const": [
+        "example.com/book09/local/base", "example.com/book09/local/left",
+        "example.com/book09/local/right", "example.com/book09/local/cmd/app"
+      ]
+    },
+    "unexpected_invalidations": {"const": 0},
+    "cache_false_hits": {"const": 0},
+    "clean_executable_digests": {"const": 1},
+    "warm_executable_digests": {"const": 1}
+  }
+}

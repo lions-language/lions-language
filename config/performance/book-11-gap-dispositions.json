@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "book-11-gap-dispositions-v1",
+  "classification": "trend-only-disposition-ledger",
+  "gaps": [
+    {
+      "id": "G11-P001",
+      "family": "slice",
+      "category": "architecture-regression",
+      "evidence": ["lions-over-go-ns-op"],
+      "trigger": "lower-is-better ratio median > 2.0",
+      "profile_kind": "protocol-metric-decomposition-v1",
+      "profile_evidence": ["ns/op", "op-p99-ns", "B/op", "allocs/op", "cpu-ns/op"],
+      "hypothesis": "Each append/copy path crosses the out-of-line Runtime provider and typed-copy boundary; allocation volume is matched, so provider dispatch and element-copy lowering are the first suspects.",
+      "owner": "compiler-codegen/runtime-slice",
+      "optimization_book": 12,
+      "rerun_set": ["B11-W001", "book-12-optimization-slice", "book-14-core-overlap", "book-24-rc-core"],
+      "latest_closure_book": 24,
+      "status": "open-book12-optimization-book24-authoritative-rerun-required"
+    },
+    {
+      "id": "G11-P002",
+      "family": "map",
+      "category": "architecture-regression",
+      "evidence": ["lions-over-go-ns-op", "lions-over-go-operation-p99", "lions-over-go-allocations-op"],
+      "trigger": "lower-is-better ratio median > 2.0",
+      "profile_kind": "protocol-metric-decomposition-plus-implementation-structure-v1",
+      "profile_evidence": ["ns/op", "op-p99-ns", "allocs/op", "B/op", "MapEntry-per-assignment", "owned-root-registration"],
+      "hypothesis": "The open-addressed table creates a native MapEntry and two owned-root registrations per new entry; aggregate/interface hashing then repeats descriptor-driven equal/hash calls. Allocation count and tail identify metadata/root churn rather than payload bytes as the leading gap.",
+      "owner": "runtime-map-gc-roots",
+      "optimization_book": 12,
+      "rerun_set": ["B11-W002", "book-12-optimization-map", "book-21-service-data-map-overlap", "book-24-rc-core"],
+      "latest_closure_book": 24,
+      "status": "open-book12-optimization-book24-authoritative-rerun-required"
+    },
+    {
+      "id": "G11-P003",
+      "family": "scheduler",
+      "category": "architecture-regression",
+      "evidence": ["lions-over-go-ns-op", "lions-over-go-operation-p99", "lions-over-go-operations-per-second"],
+      "trigger": "latency ratio median > 2.0 or throughput ratio median < 0.5",
+      "profile_kind": "protocol-metric-decomposition-plus-provider-counter-v1",
+      "profile_evidence": ["ns/op", "op-p99-ns", "operations/s", "adapter-calibration-ns/op", "scheduler-spawns/op", "scheduler-dispatches/op", "fairness-imbalance"],
+      "hypothesis": "A single managed-goroutine adapter amortizes spawn/dispatch below one event per operation, but channel creation/select still crosses synchronized provider and scheduler state machines on every round.",
+      "owner": "runtime-scheduler-channel",
+      "optimization_book": 12,
+      "rerun_set": ["B11-W004", "book-12-optimization-scheduler", "book-14-network-scheduler-overlap", "book-24-rc-core"],
+      "latest_closure_book": 24,
+      "status": "open-book12-optimization-book24-authoritative-rerun-required"
+    },
+    {
+      "id": "G11-P004",
+      "family": "compiler-artifact",
+      "category": "architecture-regression",
+      "evidence": ["lions-over-go-warm-wall", "lions-over-go-warm-cpu", "lions-over-go-warm-rss"],
+      "trigger": "lower-is-better ratio median > 2.0",
+      "profile_kind": "clean-versus-warm-build-decomposition-v1",
+      "profile_evidence": ["clean ns/op", "warm ns/op", "cpu-ns/op", "peak-rss-B", "binary-B", "object-B"],
+      "hypothesis": "Go reuses its persistent compile cache, while the Lions production capsule pipeline reruns frontend, object emission, stack-map extraction and native link because its direct producer path does not yet consume the persistent content cache.",
+      "owner": "build-cache/compiler-driver",
+      "optimization_book": 12,
+      "rerun_set": ["B11-W005-clean", "B11-W005-warm", "book-12-optimization-warm-build", "book-23-project-build", "book-24-rc-compiler"],
+      "latest_closure_book": 24,
+      "status": "open-book12-optimization-book24-authoritative-rerun-required"
+    },
+    {
+      "id": "G11-P005",
+      "family": "compiler-artifact",
+      "category": "threshold-review",
+      "evidence": ["lions-over-go-startup-wall"],
+      "trigger": "startup lower-is-better ratio median > 1.15",
+      "profile_kind": "fresh-process-wall-cpu-rss-decomposition-v1",
+      "profile_evidence": ["startup ns/op", "startup cpu-ns/op", "startup peak-rss-B", "binary-B"],
+      "hypothesis": "The Lions executable validates and installs physical/semantic stack maps and registers Runtime module roots before running the same frozen correctness capsule; isolate loader/runtime bootstrap from capsule work on the authoritative rerun.",
+      "owner": "runtime-bootstrap/toolchain-link",
+      "optimization_book": 12,
+      "rerun_set": ["B11-W005-startup", "book-12-optimization-startup", "book-24-rc-startup"],
+      "latest_closure_book": 24,
+      "status": "open-book12-optimization-book24-authoritative-rerun-required"
+    }
+  ]
+}

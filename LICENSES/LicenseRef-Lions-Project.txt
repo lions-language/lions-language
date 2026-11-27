@@ -1,0 +1,15 @@
+Copyright (c) 2026 Lions contributors.
+
+All rights reserved.
+
+This repository has not yet selected a public distribution license. No
+permission is granted to copy, modify, distribute, sublicense, or sell original
+Lions project material except where a separate written agreement applies.
+
+Third-party material retains its own license. Its origin and applicable license
+must be recorded in the repository provenance manifest and third-party notice.
+
+This temporary project license is intentionally fail-safe. It must be replaced
+by an explicit project-owner decision and an accepted ADR before any public
+source or binary release.
+

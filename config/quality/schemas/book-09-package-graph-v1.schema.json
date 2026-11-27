@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-package-graph-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "packages", "variants", "negative_cases", "randomized_repetitions", "nondeterministic_outputs", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-package-graph-v1"},
+    "packages": {"const": 4},
+    "variants": {"const": 3},
+    "negative_cases": {"const": 6},
+    "randomized_repetitions": {"const": 10},
+    "nondeterministic_outputs": {"const": 0},
+    "gating_passed": {"const": true}
+  },
+  "additionalProperties": false
+}

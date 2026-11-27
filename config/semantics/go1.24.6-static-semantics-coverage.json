@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "id": "go1.24.6-static-semantics-coverage-v1",
+  "baseline": {
+    "go_version": "go1.24.6",
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "spec_path": "doc/go_spec.html",
+    "spec_sha256": "f4b4b40aec7d456e5026727e3d775f7b6c067ed5840c32689d6d07b2b7cb7925",
+    "heading_count": 128,
+    "static_semantic_section_count": 108
+  },
+  "coverage_policy": {
+    "statuses": ["planned", "partial", "implemented", "verified"],
+    "complete_status": "verified",
+    "required_evidence": ["implementation", "positive", "negative", "recovery"]
+  },
+  "static_semantic_sections": [
+    "Integer_literals",
+    "Floating-point_literals",
+    "Imaginary_literals",
+    "Rune_literals",
+    "String_literals",
+    "Constants",
+    "Variables",
+    "Types",
+    "Boolean_types",
+    "Numeric_types",
+    "String_types",
+    "Array_types",
+    "Slice_types",
+    "Struct_types",
+    "Pointer_types",
+    "Function_types",
+    "Interface_types",
+    "Map_types",
+    "Channel_types",
+    "Properties_of_types_and_values",
+    "Underlying_types",
+    "Core_types",
+    "Type_identity",
+    "Assignability",
+    "Representability",
+    "Method_sets",
+    "Blocks",
+    "Declarations_and_scope",
+    "Label_scopes",
+    "Blank_identifier",
+    "Predeclared_identifiers",
+    "Exported_identifiers",
+    "Uniqueness_of_identifiers",
+    "Constant_declarations",
+    "Iota",
+    "Type_declarations",
+    "Type_parameter_declarations",
+    "Variable_declarations",
+    "Short_variable_declarations",
+    "Function_declarations",
+    "Method_declarations",
+    "Expressions",
+    "Operands",
+    "Qualified_identifiers",
+    "Composite_literals",
+    "Function_literals",
+    "Primary_expressions",
+    "Selectors",
+    "Method_expressions",
+    "Method_values",
+    "Index_expressions",
+    "Slice_expressions",
+    "Type_assertions",
+    "Calls",
+    "Passing_arguments_to_..._parameters",
+    "Instantiations",
+    "Type_inference",
+    "Operators",
+    "Arithmetic_operators",
+    "Comparison_operators",
+    "Logical_operators",
+    "Address_operators",
+    "Receive_operator",
+    "Conversions",
+    "Constant_expressions",
+    "Statements",
+    "Terminating_statements",
+    "Empty_statements",
+    "Labeled_statements",
+    "Expression_statements",
+    "Send_statements",
+    "IncDec_statements",
+    "Assignment_statements",
+    "If_statements",
+    "Switch_statements",
+    "For_statements",
+    "Go_statements",
+    "Select_statements",
+    "Return_statements",
+    "Break_statements",
+    "Continue_statements",
+    "Goto_statements",
+    "Fallthrough_statements",
+    "Defer_statements",
+    "Built-in_functions",
+    "Appending_and_copying_slices",
+    "Clear",
+    "Close",
+    "Complex_numbers",
+    "Deletion_of_map_elements",
+    "Length_and_capacity",
+    "Making_slices_maps_and_channels",
+    "Min_and_max",
+    "Allocation",
+    "Handling_panics",
+    "Bootstrapping",
+    "Packages",
+    "Source_file_organization",
+    "Package_clause",
+    "Import_declarations",
+    "Program_initialization_and_execution",
+    "The_zero_value",
+    "Package_initialization",
+    "Program_initialization",
+    "Program_execution",
+    "Errors",
+    "Language_versions",
+    "Type_unification_rules"
+  ],
+  "outside_scope": [
+    {
+      "id": "informative-or-container",
+      "sections": ["Introduction", "Notation", "An_example_package", "Appendix"],
+      "owner": "documentation",
+      "reason": "说明性或目录容器标题，不单独形成 checker 语义条款。"
+    },
+    {
+      "id": "book02-lexical-surface",
+      "sections": [
+        "Source_code_representation",
+        "Characters",
+        "Letters_and_digits",
+        "Lexical_elements",
+        "Comments",
+        "Tokens",
+        "Semicolons",
+        "Identifiers",
+        "Keywords",
+        "Operators_and_punctuation"
+      ],
+      "owner": "book-02",
+      "reason": "源码字节、字符分类和 token 形成由第 2 卷 grammar/lexer gate 负责。"
+    },
+    {
+      "id": "book04-evaluation-order",
+      "sections": ["Order_of_evaluation"],
+      "owner": "book-04",
+      "reason": "求值顺序需要 HIR/MIR effect 与控制流表达；第 3 卷只检查 operand 和 arity。"
+    },
+    {
+      "id": "book06-runtime-behavior",
+      "sections": ["Representation_of_values", "Run_time_panics"],
+      "owner": "book-06",
+      "reason": "值的运行时表示与 panic 行为属于对象模型和核心 runtime。"
+    },
+    {
+      "id": "later-system-contracts",
+      "sections": ["System_considerations", "Package_unsafe", "Size_and_alignment_guarantees"],
+      "owner": "book-05/book-06/book-11",
+      "reason": "layout、unsafe 与 foreign boundary 要在后端、对象模型和 FFI 卷冻结。"
+    }
+  ],
+  "coverage_records": [
+    {
+      "id": "semantic-query-contract",
+      "chapter": "00",
+      "status": "verified",
+      "spec_sections": ["Errors"],
+      "requirements": [
+        "package query key records package path and ordered session-local source identity",
+        "localized dependency failure returns explicit recovery values",
+        "query identity corruption remains a hard failure",
+        "dependency cycles retain a closed deterministic chain",
+        "recovered artifacts cannot enter lowering"
+      ],
+      "planned": {
+        "components": ["Sema", "Frontend"],
+        "entry_points": ["PackageSemanticsQuery", "recoverPackageSemantics"],
+        "test_categories": ["positive complete artifact", "negative key/registry contract", "recovery import cycle"]
+      },
+      "evidence": {
+        "implementation": [
+          "PackageQueryKey::create",
+          "PackageSemanticsQuery",
+          "PackageSemanticArtifact",
+          "PackageSemanticArtifact::hadErrors",
+          "recoverPackageSemantics",
+          "printPackageSemanticArtifact"
+        ],
+        "positive": ["book03.semantic-query-contract"],
+        "negative": ["book03.semantic-query-contract"],
+        "recovery": ["book03.semantic-query-contract"]
+      }
+    },
+    {
+      "id": "scope-and-object-identity",
+      "chapter": "01",
+      "status": "verified",
+      "spec_sections": [
+        "Blocks", "Declarations_and_scope", "Label_scopes", "Blank_identifier",
+        "Predeclared_identifiers", "Exported_identifiers", "Uniqueness_of_identifiers"
+      ],
+      "requirements": ["universe/package/file/function/block scopes", "declaration point, shadowing and duplicate rules"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["Scope", "ObjectTable", "collectFileObjects"],
+        "test_categories": ["scope positive", "duplicate/shadow negative", "invalid-object recovery"]
+      },
+      "evidence": {
+        "implementation": ["ScopeGraph", "collectFileObjects"],
+        "positive": ["book03.chapter-01"],
+        "negative": ["book03.chapter-01"],
+        "recovery": ["book03.chapter-01"]
+      }
+    },
+    {
+      "id": "source-package-loader-importer",
+      "chapter": "02",
+      "status": "verified",
+      "spec_sections": ["Packages", "Source_file_organization", "Package_clause", "Import_declarations", "Qualified_identifiers"],
+      "requirements": ["canonical package identity", "source import DAG", "dependency package-name binding and exported qualified lookup", "import cycle and failed import recovery"],
+      "planned": {
+        "components": ["Frontend", "Sema"],
+        "entry_points": ["SourcePackageLoader", "Importer", "PackageSemanticsQuery"],
+        "test_categories": ["diamond import", "duplicate identity", "missing/internal/cycle recovery"]
+      },
+      "evidence": {
+        "implementation": ["SourcePackageLoader", "FileSystemPackageSourceProvider", "SemanticPackageModel::bindDefaultImport", "LoadedSourcePackage::lookupImportedObject"],
+        "positive": ["book03.chapter-02"],
+        "negative": ["book03.chapter-02"],
+        "recovery": ["book03.chapter-02"]
+      }
+    },
+    {
+      "id": "type-representation-and-identity",
+      "chapter": "03",
+      "status": "verified",
+      "spec_sections": [
+        "Types", "Boolean_types", "Numeric_types", "String_types", "Array_types", "Slice_types",
+        "Struct_types", "Pointer_types", "Function_types", "Map_types", "Channel_types",
+        "Properties_of_types_and_values", "Underlying_types", "Type_identity"
+      ],
+      "requirements": ["non-generic type representations required through Chapter 10 plus explicit interface/type-parameter placeholders", "identity versus structural equality", "session-local type interning and invalid type"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["TypeContext", "Type", "Identical", "Underlying"],
+        "test_categories": ["identity positive", "distinct named type negative", "invalid-type recovery"]
+      },
+      "evidence": {
+        "implementation": ["TypeContext", "TypeContext::underlying", "TypeContext::identical", "TypeContext::identicalIgnoringTags"],
+        "positive": ["book03.chapter-03"],
+        "negative": ["book03.chapter-03"],
+        "recovery": ["book03.chapter-03"]
+      }
+    },
+    {
+      "id": "declaration-dependencies-and-cycles",
+      "chapter": "04",
+      "status": "verified",
+      "spec_sections": ["Constant_declarations", "Type_declarations", "Variable_declarations", "Function_declarations", "Method_declarations"],
+      "requirements": ["collection before body checking", "legal recursive types", "illegal value/type initialization cycles"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["DeclarationGraph", "collectDeclarations", "checkDeclarationCycle"],
+        "test_categories": ["forward/recursive declaration", "illegal cycle", "cycle recovery isolation"]
+      },
+      "evidence": {
+        "implementation": ["DeclarationGraph", "DeclarationGraph::checkCycles"],
+        "positive": ["book03.chapter-04"],
+        "negative": ["book03.chapter-04"],
+        "recovery": ["book03.chapter-04"]
+      }
+    },
+    {
+      "id": "untyped-constants-and-representability",
+      "chapter": "05",
+      "status": "verified",
+      "spec_sections": [
+        "Integer_literals", "Floating-point_literals", "Imaginary_literals", "Rune_literals", "String_literals",
+        "Constants", "Representability", "Constant_declarations", "Iota", "Constant_expressions"
+      ],
+      "requirements": ["arbitrary-precision constant values", "untyped kind and default type", "representability, shift and overflow"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["ConstantValue", "evaluateConstant", "representable"],
+        "test_categories": ["exact constant folding", "overflow/invalid shift", "invalid-constant recovery"]
+      },
+      "evidence": {
+        "implementation": ["ConstantValue", "evaluateBinaryConstant", "convertConstantValue", "representable", "iotaConstant"],
+        "positive": ["book03.chapter-05"],
+        "negative": ["book03.chapter-05"],
+        "recovery": ["book03.chapter-05"]
+      }
+    },
+    {
+      "id": "operand-and-expression-context",
+      "chapter": "06",
+      "status": "verified",
+      "spec_sections": [
+        "Expressions", "Operands", "Composite_literals", "Function_literals",
+        "Primary_expressions", "Index_expressions", "Slice_expressions"
+      ],
+      "requirements": ["value/type/builtin/no-value/comma-ok modes", "context-sensitive expression classification", "typed expression side table"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["Operand", "ExpressionContext", "checkExpression"],
+        "test_categories": ["operand mode positive", "wrong-context negative", "invalid-operand recovery"]
+      },
+      "evidence": {
+        "implementation": [
+          "Operand", "ExpressionTable::record", "checkExpressionContext", "checkFunctionLiteral",
+          "checkIndex", "checkSlice"
+        ],
+        "positive": ["book03.chapter-06"],
+        "negative": ["book03.chapter-06"],
+        "recovery": ["book03.chapter-06"]
+      }
+    },
+    {
+      "id": "operators-comparison-and-folding",
+      "chapter": "07",
+      "status": "verified",
+      "spec_sections": [
+        "Operators", "Arithmetic_operators", "Comparison_operators", "Logical_operators",
+        "Address_operators", "Receive_operator", "Constant_expressions"
+      ],
+      "requirements": ["operator applicability", "ordered/comparable rules", "constant operator folding"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["checkUnary", "checkBinary", "isComparable"],
+        "test_categories": ["operator positive", "invalid operands", "dependent error suppression"]
+      },
+      "evidence": {
+        "implementation": ["checkUnary", "checkBinary", "TypeContext::isComparable"],
+        "positive": ["book03.chapter-07"],
+        "negative": ["book03.chapter-07"],
+        "recovery": ["book03.chapter-07"]
+      }
+    },
+    {
+      "id": "assignment-conversion-and-arity",
+      "chapter": "08",
+      "status": "verified",
+      "spec_sections": ["Assignability", "Short_variable_declarations", "Conversions", "Assignment_statements"],
+      "requirements": ["assignability and convertibility", "tuple/multi-value arity", "short declaration and blank assignment"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["assignableTo", "convertibleTo", "checkAssignment"],
+        "test_categories": ["assignment/conversion positive", "arity/type mismatch", "invalid lhs/rhs recovery"]
+      },
+      "evidence": {
+        "implementation": ["assignableTo", "convertibleTo", "checkAssignment", "checkShortDeclaration"],
+        "positive": ["book03.chapter-08"],
+        "negative": ["book03.chapter-08"],
+        "recovery": ["book03.chapter-08"]
+      }
+    },
+    {
+      "id": "functions-calls-and-builtins",
+      "chapter": "09",
+      "status": "verified",
+      "spec_sections": [
+        "Calls", "Passing_arguments_to_..._parameters", "Go_statements", "Defer_statements",
+        "Built-in_functions", "Appending_and_copying_slices", "Clear", "Close", "Complex_numbers",
+        "Deletion_of_map_elements", "Length_and_capacity", "Making_slices_maps_and_channels",
+        "Min_and_max", "Allocation", "Handling_panics", "Bootstrapping"
+      ],
+      "requirements": ["signature and variadic calls", "go/defer call restrictions", "all predeclared builtins"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["checkCall", "checkBuiltin", "checkGoDeferCall"],
+        "test_categories": ["call/builtin positive", "arity/type/context negative", "invalid-call recovery"]
+      },
+      "evidence": {
+        "implementation": ["checkCall", "checkBuiltin", "checkGoDeferCall"],
+        "positive": ["book03.chapter-09"],
+        "negative": ["book03.chapter-09"],
+        "recovery": ["book03.chapter-09"]
+      }
+    },
+    {
+      "id": "struct-embedding-and-selector",
+      "chapter": "10",
+      "status": "verified",
+      "spec_sections": ["Struct_types", "Composite_literals", "Selectors", "Method_expressions", "Method_values"],
+      "requirements": ["embedded field rules", "promotion depth and ambiguity", "method expression/value selection"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["lookupFieldOrMethod", "checkSelector", "Selection"],
+        "test_categories": ["promotion positive", "ambiguous selector", "selection recovery"]
+      },
+      "evidence": {
+        "implementation": [
+          "TypeContext::structure", "checkCompositeLiteral", "lookupFieldOrMethod", "Selection"
+        ],
+        "positive": ["book03.chapter-10"],
+        "negative": ["book03.chapter-10"],
+        "recovery": ["book03.chapter-10"]
+      }
+    },
+    {
+      "id": "method-set-and-interface-satisfaction",
+      "chapter": "11",
+      "status": "verified",
+      "spec_sections": ["Interface_types", "Method_sets"],
+      "requirements": ["T, pointer and interface method sets", "implements and missing method", "implicit address/dereference selection"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["MethodSet", "implements", "missingMethod"],
+        "test_categories": ["implements positive", "missing/wrong method", "invalid interface recovery"]
+      },
+      "evidence": {
+        "implementation": ["MethodSet", "buildMethodSet", "implements", "missingMethod"],
+        "positive": ["book03.chapter-11"],
+        "negative": ["book03.chapter-11"],
+        "recovery": ["book03.chapter-11"]
+      }
+    },
+    {
+      "id": "assertion-switch-and-dynamic-type",
+      "chapter": "12",
+      "status": "verified",
+      "spec_sections": ["Type_assertions", "Switch_statements"],
+      "requirements": ["assertion possibility and comma-ok", "type switch duplicate cases", "case variable type"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["checkTypeAssertion", "checkTypeSwitch"],
+        "test_categories": ["assertion/switch positive", "impossible/duplicate case", "invalid dynamic type recovery"]
+      },
+      "evidence": {
+        "implementation": ["checkTypeAssertion", "checkTypeSwitch"],
+        "positive": ["book03.chapter-12"],
+        "negative": ["book03.chapter-12"],
+        "recovery": ["book03.chapter-12"]
+      }
+    },
+    {
+      "id": "generic-declarations-and-type-sets",
+      "chapter": "13",
+      "status": "verified",
+      "spec_sections": ["Interface_types", "Core_types", "Type_parameter_declarations", "Type_unification_rules"],
+      "requirements": ["type parameter scopes", "union/approximation/comparable terms", "normalized constraint type sets"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["TypeSet", "normalizeConstraint", "checkTypeParameters"],
+        "test_categories": ["constraint positive", "overlap/invalid term", "invalid-type-set recovery"]
+      },
+      "evidence": {
+        "implementation": ["TypeSet", "normalizeConstraint", "coreType", "checkTypeParameterScope"],
+        "positive": ["book03.chapter-13"],
+        "negative": ["book03.chapter-13"],
+        "recovery": ["book03.chapter-13"]
+      }
+    },
+    {
+      "id": "type-inference-and-instantiation",
+      "chapter": "14",
+      "status": "verified",
+      "spec_sections": ["Instantiations", "Type_inference", "Type_unification_rules"],
+      "requirements": ["explicit and inferred type arguments", "constraint solving and unification", "recursive instance protection"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["infer", "unify", "instantiate"],
+        "test_categories": ["inference positive", "constraint/inference failure", "recursive instance recovery"]
+      },
+      "evidence": {
+        "implementation": ["GenericInstanceCache", "GenericInstanceCache::instantiate"],
+        "positive": ["book03.chapter-14"],
+        "negative": ["book03.chapter-14"],
+        "recovery": ["book03.chapter-14"]
+      }
+    },
+    {
+      "id": "range-channel-and-control-rules",
+      "chapter": "15",
+      "status": "verified",
+      "spec_sections": [
+        "Channel_types", "Receive_operator", "Statements", "Terminating_statements", "Empty_statements",
+        "Labeled_statements", "Expression_statements", "Send_statements", "IncDec_statements",
+        "Assignment_statements", "If_statements", "Switch_statements", "For_statements", "Go_statements",
+        "Select_statements", "Return_statements", "Break_statements", "Continue_statements",
+        "Goto_statements", "Fallthrough_statements", "Defer_statements"
+      ],
+      "requirements": ["range key/value types", "channel direction and communication", "branch/goto/fallthrough static legality"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["checkRange", "checkCommunication", "checkBranchTargets"],
+        "test_categories": ["statement positive", "illegal branch/channel", "statement recovery"]
+      },
+      "evidence": {
+        "implementation": ["checkRange", "checkSend", "checkReceive", "checkBranchTargets"],
+        "positive": ["book03.chapter-15"],
+        "negative": ["book03.chapter-15"],
+        "recovery": ["book03.chapter-15"]
+      }
+    },
+    {
+      "id": "package-initialization-and-entry",
+      "chapter": "16",
+      "status": "verified",
+      "spec_sections": [
+        "Variables", "Variable_declarations", "Function_declarations", "Program_initialization_and_execution",
+        "The_zero_value", "Package_initialization", "Program_initialization", "Program_execution", "Language_versions"
+      ],
+      "requirements": ["package initializer dependency order", "init/main signature constraints", "effective per-file language version"],
+      "planned": {
+        "components": ["Sema"],
+        "entry_points": ["InitializationGraph", "checkEntryFunctions", "effectiveLanguageVersion"],
+        "test_categories": ["initialization positive", "cycle/entry/version negative", "independent initializer recovery"]
+      },
+      "evidence": {
+        "implementation": ["InitializationGraph", "InitializationGraph::compute", "checkEntryFunctions", "effectiveLanguageVersion"],
+        "positive": ["book03.chapter-16"],
+        "negative": ["book03.chapter-16"],
+        "recovery": ["book03.chapter-16"]
+      }
+    },
+    {
+      "id": "diagnostic-recovery-and-candidates",
+      "chapter": "17",
+      "status": "verified",
+      "spec_sections": ["Errors"],
+      "requirements": ["invalid value propagation", "candidate/missing-method/inference notes", "bounded cascade diagnostics"],
+      "planned": {
+        "components": ["Sema", "Basic"],
+        "entry_points": ["SemanticInvalidValue", "diagnoseCandidates", "DiagnosticEngine"],
+        "test_categories": ["stable diagnostic category", "candidate/note negative", "cascade recovery"]
+      },
+      "evidence": {
+        "implementation": ["SemanticInvalidValue", "SemanticDiagnosticBuffer::report", "diagnoseCandidates", "diagnoseMissingMethod", "diagnoseInferenceFailure"],
+        "positive": ["book03.chapter-17"],
+        "negative": ["book03.chapter-17"],
+        "recovery": ["book03.chapter-17"]
+      }
+    },
+    {
+      "id": "go-types-differential-and-acceptance",
+      "chapter": "18",
+      "status": "verified",
+      "spec_sections": [
+        "Constants", "Types", "Properties_of_types_and_values", "Declarations_and_scope",
+        "Expressions", "Statements", "Built-in_functions", "Packages",
+        "Program_initialization_and_execution", "Errors", "Language_versions", "Type_unification_rules"
+      ],
+      "requirements": ["fixed types2/go-types/compile corpus", "type/value/selection/instance differential", "zero unclassified static-semantic differences"],
+      "planned": {
+        "components": ["Sema", "Quality"],
+        "entry_points": ["types2 semantic oracle", "run_semantic_differential.py", "run_book03.py"],
+        "test_categories": ["accept/reject differential", "semantic fact differential", "error/recovery differential"]
+      },
+      "evidence": {
+        "implementation": [
+          "go_semantic_oracle",
+          "go_compile_semantic_oracle",
+          "run_semantic_differential.py",
+          "book-03-full-semantic-corpus-report-v2"
+        ],
+        "positive": ["book03.chapter-18"],
+        "negative": ["book03.chapter-18"],
+        "recovery": ["book03.chapter-18"]
+      }
+    }
+  ]
+}

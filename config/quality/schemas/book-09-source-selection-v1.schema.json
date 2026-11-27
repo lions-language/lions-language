@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-source-selection-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "go_version", "cases", "case_count", "invalid_mutations", "differences", "unclassified_differences", "nondeterministic_outputs", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-source-selection-v1"},
+    "go_version": {"const": "go1.24.6"},
+    "cases": {"type": "array", "minItems": 4, "maxItems": 4},
+    "case_count": {"const": 4},
+    "invalid_mutations": {"const": 10},
+    "differences": {"const": 0},
+    "unclassified_differences": {"const": 0},
+    "nondeterministic_outputs": {"const": 0},
+    "gating_passed": {"const": true}
+  },
+  "additionalProperties": false
+}

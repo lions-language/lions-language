@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "book-08-corpus-v2",
+  "book": 8,
+  "primary_target": "x86_64-unknown-linux-gnu",
+  "profiles": ["debug", "release", "sanitize"],
+  "go_baseline": "go1.24.6",
+  "contracts": {
+    "scheduler_abi": "docs/abi/scheduler-runtime-abi-v0.md",
+    "context": "docs/runtime-contract/scheduler-context-candidate-v0.md",
+    "memory_model": "docs/spec/memory-model.md",
+    "park_adr": "docs/adr/0025-unified-park-wakeup-and-cooperative-preemption.md",
+    "performance_adr": "docs/adr/0026-book08-scheduler-delta-and-book10-same-source-checkpoint.md"
+  },
+  "report_schemas": {
+    "conformance": "config/quality/schemas/book-08-conformance-v1.schema.json",
+    "stress": "config/quality/schemas/book-08-stress-v1.schema.json",
+    "performance": "config/quality/schemas/book-08-performance-v1.schema.json",
+    "stability": "config/quality/schemas/book-08-stability-v2.schema.json",
+    "gate": "config/quality/schemas/book-08-gate-report-v2.schema.json"
+  },
+  "required_tests": [
+    "book08.slice-01a-scheduler-abi", "book08.slice-01b-scheduler-registry", "book08.slice-01c-run-queues",
+    "book08.slice-02a-context-roundtrip", "book08.slice-02b-goroutine-execution", "book08.slice-02c-worker-tls",
+    "book08.slice-02d-mn-stress", "book08.slice-03-park-sync", "book08.slice-04-channel-select",
+    "book08.slice-05-os-runtime", "book08.slice-05b-tcp-echo", "book08.slice-06-preemption-diagnostics",
+    "book08.chapter-00", "book08.chapter-01", "book08.chapter-02", "book08.chapter-03", "book08.chapter-04",
+    "book08.chapter-05", "book08.chapter-06", "book08.chapter-07", "book08.chapter-08", "book08.chapter-09",
+    "book08.chapter-10", "book08.chapter-11", "book08.chapter-12", "book08.chapter-13", "book08.chapter-14",
+    "book08.chapter-15", "book08.chapter-16", "book08.chapter-17", "book08.chapter-18",
+    "book08.conformance", "book08.stress", "book08.performance", "book08.soak-smoke", "book08.manifest", "book08.manifest-selftest"
+  ],
+  "policy": {
+    "chapter_cases": 19, "slice_tests": 12, "required_tests": 37,
+    "deterministic_goroutines": 128, "pipeline_values": 200, "forced_stack_relocations": 1,
+    "performance_kernels": 6, "valid_samples_per_implementation": 30,
+    "performance_checkpoint_status": "approved-scheduler-runtime-delta-v1",
+    "development_smoke_seconds": 1, "stage_stability_seconds": 300,
+    "prerelease_soak_seconds": 14400, "prerelease_soak_required_for_book_gate": false,
+    "prerelease_soak_closing_book": 14, "async_preemption_level": "cooperative-only",
+    "allowed_correctness_failures": 0, "allowed_lost_wakeups": 0, "allowed_data_mismatches": 0,
+    "allowed_sanitizer_errors": 0, "allowed_crashes_or_timeouts": 0,
+    "allowed_unclassified_samples": 0, "allowed_missing_workloads": 0
+  },
+  "cases": [
+    {"id":"state-machine","chapter":"00","test":"book08.chapter-00","features":["gmp-owner","fail-closed"],"sources":["tests/Runtime/Book08SchedulerStateTest.cpp","docs/books/08-concurrency-os-runtime/00-concurrency-runtime-state-machine.md"]},
+    {"id":"thread-tls","chapter":"01","test":"book08.chapter-01","features":["attach-detach","tls"],"sources":["tests/Runtime/Book08WorkerTLSTest.cpp","docs/books/08-concurrency-os-runtime/01-os-thread-tls-bootstrap.md"]},
+    {"id":"context","chapter":"02","test":"book08.chapter-02","features":["callee-saved","fiber-hook"],"sources":["tests/Runtime/Book08ContextTest.cpp","docs/books/08-concurrency-os-runtime/02-context-switch.md"]},
+    {"id":"goroutine","chapter":"03","test":"book08.chapter-03","features":["trampoline","exit"],"sources":["tests/Runtime/Book08GoroutineExecutionTest.cpp","docs/books/08-concurrency-os-runtime/03-goroutine-lifecycle.md"]},
+    {"id":"run-queue","chapter":"04","test":"book08.chapter-04","features":["overflow","runnext"],"sources":["tests/Runtime/Book08RunQueueTest.cpp","docs/books/08-concurrency-os-runtime/04-run-queues.md"]},
+    {"id":"mn-scheduler","chapter":"05","test":"book08.chapter-05","features":["steal","fixed-seed"],"sources":["tests/Runtime/Book08MNStressTest.cpp","docs/books/08-concurrency-os-runtime/05-scheduler-work-stealing.md"]},
+    {"id":"park-ready","chapter":"06","test":"book08.chapter-06","features":["commit","double-wake"],"sources":["tests/Runtime/Book08ParkSyncTest.cpp","docs/books/08-concurrency-os-runtime/06-park-ready-wait-node.md"]},
+    {"id":"sync","chapter":"07","test":"book08.chapter-07","features":["cross-g-unlock","happens-before"],"sources":["lib/Runtime/Sync.cpp","docs/books/08-concurrency-os-runtime/07-semaphore-mutex-note.md"]},
+    {"id":"channel-send","chapter":"08","test":"book08.chapter-08","features":["buffer","stack-payload"],"sources":["lib/Runtime/Channel.cpp","docs/books/08-concurrency-os-runtime/08-channel-send.md"]},
+    {"id":"channel-close","chapter":"09","test":"book08.chapter-09","features":["zero-false","closed-send"],"sources":["tests/Runtime/Book08ChannelSelectTest.cpp","docs/books/08-concurrency-os-runtime/09-channel-receive-close.md"]},
+    {"id":"select","chapter":"10","test":"book08.chapter-10","features":["uniform-pseudorandom","lock-order","loser-cleanup"],"sources":["lib/Runtime/Channel.cpp","docs/books/08-concurrency-os-runtime/10-select.md"]},
+    {"id":"timer","chapter":"11","test":"book08.chapter-11","features":["monotonic","cancel-race"],"sources":["lib/Runtime/OSRuntime.cpp","docs/books/08-concurrency-os-runtime/11-timer.md"]},
+    {"id":"netpoll","chapter":"12","test":"book08.chapter-12","features":["epoll","generation","256-client-tcp-echo"],"sources":["tests/Runtime/Book08OSRuntimeTest.cpp","tests/Runtime/Book08TCPEchoTest.cpp","docs/books/08-concurrency-os-runtime/12-netpoll.md"]},
+    {"id":"syscall","chapter":"13","test":"book08.chapter-13","features":["root-publication","p-handoff"],"sources":["lib/Runtime/Scheduler.cpp","docs/books/08-concurrency-os-runtime/13-blocking-syscall.md"]},
+    {"id":"cooperative-preemption","chapter":"14","test":"book08.chapter-14","features":["safe-poll","critical-defer"],"sources":["tests/Runtime/Book08PreemptionDiagnosticsTest.cpp","docs/books/08-concurrency-os-runtime/14-cooperative-preemption-sysmon.md"]},
+    {"id":"async-level","chapter":"15","test":"book08.chapter-15","features":["cooperative-only","unsafe-point"],"sources":["include/lions/Runtime/Scheduler.h","docs/books/08-concurrency-os-runtime/15-signal-async-preemption.md"]},
+    {"id":"diagnostics","chapter":"16","test":"book08.chapter-16","features":["deadlock","trace"],"sources":["tests/Runtime/Book08PreemptionDiagnosticsTest.cpp","docs/books/08-concurrency-os-runtime/16-deadlock-trace-metrics.md"]},
+    {"id":"stress","chapter":"17","test":"book08.chapter-17","features":["stack-copy-wait","soak"],"sources":["utils/runtime/run_book08_stress.py","docs/books/08-concurrency-os-runtime/17-stress-acceptance.md"]},
+    {"id":"performance","chapter":"18","test":"book08.chapter-18","features":["inherited-book05-07","six-kernel-delta","paired-bootstrap"],"sources":["utils/runtime/run_book08_performance.py","docs/adr/0026-book08-scheduler-delta-and-book10-same-source-checkpoint.md","docs/books/08-concurrency-os-runtime/18-core-runtime-performance.md"]}
+  ],
+  "coverage": {
+    "positive": ["mn-execution","channel-select","timer-netpoll-syscall"],
+    "negative": ["double-wake","double-close","unsafe-preemption"],
+    "integration": ["parked-stack-copy-channel","syscall-p-handoff","trace-deadlock"],
+    "regression": ["book07-safepoint","book07-stack-integration"]
+  }
+}

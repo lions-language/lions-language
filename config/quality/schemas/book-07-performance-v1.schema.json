@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-07-performance-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "classification", "performance_conclusion", "go_baseline",
+    "kernels", "iterations", "valid_samples_per_implementation", "checksum_differences",
+    "summaries", "raw_samples"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-07-memory-performance-v1"},
+    "classification": {"const": "trend-only"},
+    "performance_conclusion": {"const": false},
+    "go_baseline": {"const": "go1.24.6"},
+    "kernels": {"const": ["allocation", "collection", "stack"]},
+    "iterations": {"type": "integer", "minimum": 1},
+    "valid_samples_per_implementation": {"const": 8},
+    "checksum_differences": {"const": 0},
+    "summaries": {"type": "array", "minItems": 6, "maxItems": 6},
+    "raw_samples": {"type": "array", "minItems": 48, "maxItems": 48}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-final-report-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "generated_at", "manifest", "profiles", "historical_regressions", "stage_stability", "consumer_manifest", "planned_tests", "active_tests", "production_integrated_capabilities", "book_tag", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-09-final-report-v2"},
+    "generated_at": {"type": "string"},
+    "manifest": {"type": "object"},
+    "profiles": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "object"}},
+    "historical_regressions": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "object"}},
+    "stage_stability": {"type": "object"},
+    "consumer_manifest": {"type": "object"},
+    "planned_tests": {"const": 39},
+    "active_tests": {"const": 39},
+    "production_integrated_capabilities": {"const": 7},
+    "book_tag": {"const": "book-09-final"},
+    "gating_passed": {"const": true}
+  }
+}

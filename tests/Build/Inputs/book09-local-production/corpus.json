@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "book09-local-production-input-v1",
+  "status": "locked-input-contract",
+  "module": "example.com/book09/local",
+  "root": "cmd/app",
+  "packages": ["base", "left", "right", "cmd/app"],
+  "graph": {
+    "base": [],
+    "left": ["base"],
+    "right": ["base"],
+    "cmd/app": ["left", "right"]
+  },
+  "mutations": ["missing-import", "import-cycle", "stable-abi", "abi-change", "archive-corruption"]
+}

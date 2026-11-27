@@ -1,0 +1,135 @@
+token-buffer file=1 complete=true errors=0
+  token 0 package [105,112) leading=[0,4) text="package"
+  token 1 identifier [113,117) leading=[4,5) text="main" value="main"
+  token 2 ; [117,117) leading=[0,0) inserted text=""
+  token 3 func [119,123) leading=[5,6) text="func"
+  token 4 identifier [124,127) leading=[6,7) text="add" value="add"
+  token 5 ( [127,128) leading=[7,7) text="("
+  token 6 identifier [128,129) leading=[7,7) text="a" value="a"
+  token 7 identifier [130,133) leading=[7,8) text="int" value="int"
+  token 8 , [133,134) leading=[8,8) text=","
+  token 9 identifier [135,136) leading=[8,9) text="b" value="b"
+  token 10 identifier [137,140) leading=[9,10) text="int" value="int"
+  token 11 ) [140,141) leading=[10,10) text=")"
+  token 12 identifier [142,145) leading=[10,11) text="int" value="int"
+  token 13 { [146,147) leading=[11,12) text="{"
+  token 14 return [149,155) leading=[12,14) text="return"
+  token 15 identifier [156,157) leading=[14,15) text="a" value="a"
+  token 16 + [158,159) leading=[15,16) text="+"
+  token 17 identifier [160,161) leading=[16,17) text="b" value="b"
+  token 18 ; [161,161) leading=[0,0) inserted text=""
+  token 19 } [162,163) leading=[17,18) text="}"
+  token 20 ; [163,163) leading=[0,0) inserted text=""
+  token 21 func [165,169) leading=[18,19) text="func"
+  token 22 identifier [170,174) leading=[19,20) text="main" value="main"
+  token 23 ( [174,175) leading=[20,20) text="("
+  token 24 ) [175,176) leading=[20,20) text=")"
+  token 25 { [177,178) leading=[20,21) text="{"
+  token 26 identifier [180,183) leading=[21,23) text="add" value="add"
+  token 27 ( [183,184) leading=[23,23) text="("
+  token 28 integer [184,186) leading=[23,23) text="20" value="20"
+  token 29 , [186,187) leading=[23,23) text=","
+  token 30 integer [188,190) leading=[23,24) text="22" value="22"
+  token 31 ) [190,191) leading=[24,24) text=")"
+  token 32 ; [191,191) leading=[0,0) inserted text=""
+  token 33 } [192,193) leading=[24,25) text="}"
+  token 34 ; [193,193) leading=[0,0) inserted text=""
+  token 35 eof [194,194) leading=[25,26) text=""
+  trivia 0 line-comment [0,50) text="// SPDX-FileCopyrightText: 2026 Lions contributors"
+  trivia 1 newline [50,51) contains-newline text="\n"
+  trivia 2 line-comment [51,103) text="// SPDX-License-Identifier: LicenseRef-Lions-Project"
+  trivia 3 newline [103,105) contains-newline text="\n\n"
+  trivia 4 whitespace [112,113) text=" "
+  trivia 5 newline [117,119) contains-newline text="\n\n"
+  trivia 6 whitespace [123,124) text=" "
+  trivia 7 whitespace [129,130) text=" "
+  trivia 8 whitespace [134,135) text=" "
+  trivia 9 whitespace [136,137) text=" "
+  trivia 10 whitespace [141,142) text=" "
+  trivia 11 whitespace [145,146) text=" "
+  trivia 12 newline [147,148) contains-newline text="\n"
+  trivia 13 whitespace [148,149) text="\t"
+  trivia 14 whitespace [155,156) text=" "
+  trivia 15 whitespace [157,158) text=" "
+  trivia 16 whitespace [159,160) text=" "
+  trivia 17 newline [161,162) contains-newline text="\n"
+  trivia 18 newline [163,165) contains-newline text="\n\n"
+  trivia 19 whitespace [169,170) text=" "
+  trivia 20 whitespace [176,177) text=" "
+  trivia 21 newline [178,179) contains-newline text="\n"
+  trivia 22 whitespace [179,180) text="\t"
+  trivia 23 whitespace [187,188) text=" "
+  trivia 24 newline [191,192) contains-newline text="\n"
+  trivia 25 newline [193,194) contains-newline text="\n"
+parse-output complete=true errors=0 had-errors=false consumed=35
+file #19 file=1 [0,194) package="main"
+  function-decl #11 file=1 [119,163) name="add"
+    parameter-decl #2 file=1 [128,133) name="a"
+      identifier-expr #1 file=1 [130,133) name="int"
+    parameter-decl #4 file=1 [135,140) name="b"
+      identifier-expr #3 file=1 [137,140) name="int"
+    identifier-expr #5 file=1 [142,145) name="int"
+    block-stmt #10 file=1 [146,163)
+      return-stmt #9 file=1 [149,161)
+        binary-expr #8 file=1 [156,161) op=+
+          identifier-expr #6 file=1 [156,157) name="a"
+          identifier-expr #7 file=1 [160,161) name="b"
+  function-decl #18 file=1 [165,193) name="main"
+    block-stmt #17 file=1 [177,193)
+      expr-stmt #16 file=1 [180,191)
+        call-expr #15 file=1 [180,191)
+          identifier-expr #12 file=1 [180,183) name="add"
+          integer-literal-expr #13 file=1 [184,186) value="20"
+          integer-literal-expr #14 file=1 [188,190) value="22"
+hir-module package="main" functions=2
+function @1 "add" (%1:int, %2:int) -> int
+  local %1 "a" : int parameter
+  local %2 "b" : int parameter
+  expr %1 local : int local=%1
+  expr %2 local : int local=%2
+  expr %3 binary : int op=+ operands=%1,%2
+  block
+    return expr=%3
+function @2 "main" () -> void
+  expr %1 integer : int value=20
+  expr %2 integer : int value=22
+  expr %3 call : int callee=@1 operands=%1,%2
+  block
+    evaluate expr=%3
+mir-module package="main" functions=2
+function @1 "add" (int,int)->int {
+  bb1:
+    %1 = parameter : int index=0
+    %2 = parameter : int index=1
+    %3 = add : int %1 %2
+    return %3
+}
+function @2 "main" ()->void {
+  bb1:
+    %1 = const-int : int 20
+    %2 = const-int : int 22
+    %3 = call : int @1 %1 %2
+    return
+}
+; ModuleID = 'lions.main'
+source_filename = "main"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+define i64 @lions.main.add(i64 %arg0, i64 %arg1) {
+entry:
+  %add = add i64 %arg0, %arg1
+  ret i64 %add
+}
+
+define void @lions.main.main() {
+entry:
+  %call = call i64 @lions.main.add(i64 20, i64 22)
+  ret void
+}
+
+define i32 @main() {
+entry:
+  call void @lions.main.main()
+  ret i32 0
+}

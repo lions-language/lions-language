@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-05-quality-v1.schema.json",
+  "title": "Lions Book 5 quality manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "book", "primary_target", "cross_targets", "profiles",
+    "llvm_baseline", "regression_manifests", "contracts", "conformance_schema",
+    "allocation_free_performance_schema",
+    "required_tests", "policy", "cases", "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-05-corpus-v1"},
+    "book": {"const": 5},
+    "primary_target": {"const": "x86_64-unknown-linux-gnu"},
+    "cross_targets": {
+      "type": "array", "prefixItems": [{"const": "aarch64-unknown-linux-gnu"}],
+      "minItems": 1, "maxItems": 1
+    },
+    "profiles": {
+      "type": "array",
+      "prefixItems": [{"const": "debug"}, {"const": "release"}, {"const": "sanitize"}],
+      "minItems": 3, "maxItems": 3
+    },
+    "llvm_baseline": {"type": "object"},
+    "regression_manifests": {"type": "object"},
+    "contracts": {"type": "object"},
+    "conformance_schema": {"type": "string", "minLength": 1},
+    "allocation_free_performance_schema": {"type": "string", "minLength": 1},
+    "required_tests": {
+      "type": "array", "minItems": 23, "maxItems": 23,
+      "uniqueItems": true, "items": {"type": "string", "pattern": "^book05\\."}
+    },
+    "policy": {"type": "object"},
+    "cases": {
+      "type": "array", "minItems": 20, "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "chapter", "test", "features", "sources"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "chapter": {"type": "string", "pattern": "^[01][0-9]$"},
+          "test": {"type": "string", "pattern": "^book05\\.chapter-[01][0-9]$"},
+          "features": {"type": "array", "minItems": 2, "uniqueItems": true},
+          "sources": {"type": "array", "minItems": 2, "uniqueItems": true}
+        }
+      }
+    },
+    "coverage": {"type": "object"}
+  }
+}

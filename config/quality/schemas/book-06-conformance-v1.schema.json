@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-06-conformance-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "object_abi_version", "helper_abi_version",
+    "layout_differences", "abi_measurements", "runtime_symbols", "invalid_frame_rejections",
+    "producer", "consumer", "gating_passed"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-06-conformance-v1"},
+    "object_abi_version": {"const": 0},
+    "helper_abi_version": {"const": 0},
+    "layout_differences": {"const": 0},
+    "abi_measurements": {"const": 230},
+    "runtime_symbols": {"const": 27},
+    "invalid_frame_rejections": {"const": 5},
+    "producer": {"type": "object"},
+    "consumer": {"type": "object"},
+    "gating_passed": {"const": true}
+  },
+  "additionalProperties": false
+}

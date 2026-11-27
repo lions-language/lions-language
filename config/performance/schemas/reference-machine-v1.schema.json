@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/performance/reference-machine-v1.schema.json",
+  "title": "Lions authoritative reference machine registration v1",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "machine_id", "authority_enabled", "hostname", "exclusive_cpuset", "numa_policy", "owner", "expected_governor", "expected_turbo", "hardware", "software", "maintenance"],
+  "properties": {
+    "schema_id": {"const": "lions.performance.reference-machine.v1"},
+    "schema_version": {"const": 1},
+    "machine_id": {"type": "string", "minLength": 1},
+    "authority_enabled": {"type": "boolean"},
+    "hostname": {"type": "string"},
+    "exclusive_cpuset": {"type": "string", "pattern": "^[0-9,-]+$"},
+    "numa_policy": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "minLength": 1},
+    "expected_governor": {"type": "string", "minLength": 1},
+    "expected_turbo": {"type": "boolean"},
+    "hardware": {
+      "type": "object",
+      "required": ["cpu_model", "microcode", "sockets", "logical_cpu_count", "smt", "ram_bytes", "numa_nodes", "storage", "thermal_frequency_qualification", "load_generator_placement"],
+      "additionalProperties": true
+    },
+    "software": {
+      "type": "object",
+      "required": ["kernel", "glibc", "container_image_digest"],
+      "additionalProperties": true
+    },
+    "maintenance": {
+      "type": "object",
+      "required": ["environment_version", "last_noise_qualification", "overlap_series"],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

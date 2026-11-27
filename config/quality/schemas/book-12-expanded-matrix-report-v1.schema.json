@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/quality/book-12-expanded-matrix-report-v1.schema.json",
+  "title": "Lions Book 12 expanded benchmark matrix report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "report_id",
+    "plan",
+    "target",
+    "go_baseline",
+    "host",
+    "authority",
+    "seed_evidence",
+    "families",
+    "cases",
+    "summary",
+    "coverage_complete",
+    "performance_conclusion",
+    "summary_sha256"
+  ],
+  "properties": {
+    "schema_id": {"const": "lions.performance.book-12-expanded-matrix-report.v1"},
+    "schema_version": {"const": 1},
+    "report_id": {"const": "book-12-expanded-matrix-v1"},
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "artifact_root", "status"],
+      "properties": {
+        "id": {"const": "book-12-expanded-matrix-v1"},
+        "path": {"const": "config/performance/book-12-expanded-matrix-v1.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "artifact_root": {"const": "out/book-12-optimization/matrix-expansion-20260909"},
+        "status": {"enum": ["in-progress", "completed"]}
+      }
+    },
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "go_baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "revision", "detected_version"],
+      "properties": {
+        "version": {"const": "go1.24.6"},
+        "revision": {"const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"},
+        "detected_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["machine", "system", "release", "logical_cpus", "numa_nodes", "perf_path", "perf_event_paranoid"],
+      "properties": {
+        "machine": {"type": "string", "minLength": 1},
+        "system": {"type": "string", "minLength": 1},
+        "release": {"type": "string", "minLength": 1},
+        "logical_cpus": {"type": "integer", "minimum": 1},
+        "numa_nodes": {"type": "integer", "minimum": 0},
+        "perf_path": {"type": "string"},
+        "perf_event_paranoid": {"type": "string", "minLength": 1}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "book24_replay_required", "performance_conclusion_allowed"],
+      "properties": {
+        "classification": {"const": "shared-host-trend"},
+        "book24_replay_required": {"const": true},
+        "performance_conclusion_allowed": {"const": false}
+      }
+    },
+    "seed_evidence": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "families": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {"$ref": "#/$defs/family"}
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/case"}
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work_packages", "families", "cases", "planned", "pass", "measured_fail", "diagnostic", "deferred", "invalid", "missing_runners", "seed_evidence_missing"],
+      "properties": {
+        "work_packages": {"const": 8},
+        "families": {"const": 30},
+        "cases": {"type": "integer", "minimum": 1},
+        "planned": {"type": "integer", "minimum": 0},
+        "pass": {"type": "integer", "minimum": 0},
+        "measured_fail": {"type": "integer", "minimum": 0},
+        "diagnostic": {"type": "integer", "minimum": 0},
+        "deferred": {"type": "integer", "minimum": 0},
+        "invalid": {"type": "integer", "minimum": 0},
+        "missing_runners": {"type": "integer", "minimum": 0},
+        "seed_evidence_missing": {"const": 0}
+      }
+    },
+    "coverage_complete": {"type": "boolean"},
+    "performance_conclusion": {"const": false},
+    "summary_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "schema_id", "role", "present"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "schema_id": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "present": {"const": true}
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "work_package", "equivalence", "initial_status", "min_samples", "case_count", "runner", "runner_present", "primary_metrics"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "work_package": {"enum": ["MX01", "MX02", "MX03", "MX04", "MX05", "MX06", "MX07", "MX08"]},
+        "equivalence": {"type": "string", "minLength": 1},
+        "initial_status": {"enum": ["planned", "deferred"]},
+        "min_samples": {"type": "integer", "minimum": 1},
+        "case_count": {"type": "integer", "minimum": 1},
+        "runner": {"type": "string", "minLength": 1},
+        "runner_present": {"type": "boolean"},
+        "primary_metrics": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "family", "work_package", "dimensions", "equivalence", "min_samples", "primary_metrics", "status", "reason", "result_sha256"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "family": {"type": "string", "minLength": 1},
+        "work_package": {"enum": ["MX01", "MX02", "MX03", "MX04", "MX05", "MX06", "MX07", "MX08"]},
+        "dimensions": {"type": "object"},
+        "equivalence": {"type": "string", "minLength": 1},
+        "min_samples": {"type": "integer", "minimum": 1},
+        "primary_metrics": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "status": {"enum": ["planned", "pass", "measured-fail", "diagnostic", "deferred", "invalid"]},
+        "reason": {"type": "string"},
+        "result_sha256": {"type": "string", "pattern": "^(|[0-9a-f]{64})$"}
+      }
+    }
+  }
+}

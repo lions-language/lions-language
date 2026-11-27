@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "go-1.24.6",
+      "environment": "LIONS_GO_SOURCE",
+      "default_path": "../go-compiler-research/workspace/go",
+      "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+      "version_file": "VERSION",
+      "version_first_line": "go1.24.6",
+      "role": "reference_only",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "spdx": "BSD-3-Clause",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        }
+      ]
+    },
+    {
+      "id": "llvm-clang-23",
+      "environment": "LIONS_LLVM_SOURCE",
+      "default_path": "../llvm/llvm-project",
+      "revision": "dad32c83e5248803030a8600d6f3e822f58fbdd3",
+      "version_file": "cmake/Modules/LLVMVersion.cmake",
+      "version_contains": [
+        "set(LLVM_VERSION_MAJOR 23)",
+        "set(LLVM_VERSION_MINOR 0)",
+        "set(LLVM_VERSION_PATCH 0)",
+        "set(LLVM_VERSION_SUFFIX git)"
+      ],
+      "role": "build_dependency",
+      "licenses": [
+        {
+          "path": "llvm/LICENSE.TXT",
+          "spdx": "Apache-2.0 WITH LLVM-exception",
+          "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+        },
+        {
+          "path": "clang/LICENSE.TXT",
+          "spdx": "Apache-2.0 WITH LLVM-exception",
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+        }
+      ]
+    },
+    {
+      "id": "rustc-1.98.0-nightly",
+      "environment": "LIONS_RUST_SOURCE",
+      "default_path": "../rust-compiler-research/workspace/rust",
+      "revision": "3179a47d67719a92b4d3c3689aca391c40ff1a04",
+      "version_file": "src/version",
+      "version_first_line": "1.98.0",
+      "additional_files": {
+        "src/ci/channel": "nightly"
+      },
+      "role": "reference_only",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "spdx": "Apache-2.0",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "spdx": "MIT",
+          "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+        }
+      ]
+    }
+  ]
+}
+

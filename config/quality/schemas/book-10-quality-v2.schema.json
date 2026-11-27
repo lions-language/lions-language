@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-quality-v2.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "book", "primary_target", "profiles", "go_baseline", "report_schemas", "planned_tests", "active_tests", "final_tests", "policy", "locked_inputs", "chapter_cases"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-10-corpus-v2"},
+    "book": {"const": 10},
+    "primary_target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {"const": ["debug", "release", "sanitize"]},
+    "go_baseline": {"const": "go1.24.6"},
+    "report_schemas": {"type": "object"},
+    "planned_tests": {"type": "array", "minItems": 26, "maxItems": 26},
+    "active_tests": {"type": "array", "minItems": 26, "maxItems": 26},
+    "final_tests": {"type": "array", "minItems": 72, "maxItems": 72},
+    "policy": {"type": "object"},
+    "locked_inputs": {"type": "array", "minItems": 6, "maxItems": 6},
+    "chapter_cases": {"type": "array", "minItems": 9, "maxItems": 9}
+  },
+  "additionalProperties": false
+}

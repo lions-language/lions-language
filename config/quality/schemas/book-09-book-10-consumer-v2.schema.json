@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-book-10-consumer-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "producer_gate",
+    "required_report_schema_version",
+    "gate_status",
+    "consumer_book",
+    "stable_component_capabilities",
+    "production_integrated_capabilities",
+    "required_before_book_10",
+    "deferred_capabilities",
+    "schema_versions"
+  ],
+  "allOf": [
+    {
+      "if": {"properties": {"gate_status": {"const": "ready/book-10"}}},
+      "then": {
+        "properties": {
+          "production_integrated_capabilities": {
+            "allOf": [
+              {"contains": {"const": "production-local-package-import-dag-v0"}},
+              {"contains": {"const": "production-dependency-export-archive-consumption-v0"}},
+              {"contains": {"const": "production-serial-dependency-order-build-v0"}},
+              {"contains": {"const": "production-dependency-abi-invalidation-v0"}},
+              {"contains": {"const": "production-deterministic-local-link-unit-v0"}}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-09-book-10-consumer-v2"},
+    "producer_gate": {"const": "book-09-final"},
+    "required_report_schema_version": {"const": 2},
+    "gate_status": {"enum": ["pending/book-09-remediation", "ready/book-10"]},
+    "consumer_book": {"const": 10},
+    "stable_component_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "production_integrated_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "required_before_book_10": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "allOf": [
+        {"contains": {"const": "production-local-package-import-dag-v0"}},
+        {"contains": {"const": "production-dependency-export-archive-consumption-v0"}},
+        {"contains": {"const": "production-serial-dependency-order-build-v0"}},
+        {"contains": {"const": "production-dependency-abi-invalidation-v0"}},
+        {"contains": {"const": "production-deterministic-local-link-unit-v0"}}
+      ]
+    },
+    "deferred_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "capability", "owner"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R09-G[0-9]{2}$"},
+          "capability": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "pattern": "^book-[0-9]{2}(\\+[0-9]{2})*$"}
+        }
+      }
+    },
+    "schema_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  }
+}

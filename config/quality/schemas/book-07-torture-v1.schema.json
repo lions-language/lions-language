@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-07-torture-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "stress_allocations", "forced_gc_cycles", "host_threads",
+    "deep_recursion_frames", "stack_growths", "copied_bytes", "stack_adjustments",
+    "external_adjustments", "correctness_failures", "commands", "gating_passed"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-07-torture-v1"},
+    "stress_allocations": {"const": 8192},
+    "forced_gc_cycles": {"const": 32},
+    "host_threads": {"const": 4},
+    "deep_recursion_frames": {"const": 80},
+    "stack_growths": {"const": 7},
+    "copied_bytes": {"const": 4288},
+    "stack_adjustments": {"const": 127},
+    "external_adjustments": {"const": 7},
+    "correctness_failures": {"const": 0},
+    "commands": {"type": "array", "minItems": 1},
+    "gating_passed": {"const": true}
+  },
+  "additionalProperties": false
+}

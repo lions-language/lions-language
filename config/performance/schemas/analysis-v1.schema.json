@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/performance/analysis-v1.schema.json",
+  "title": "Lions performance analysis v1",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "analysis_version", "harness_version", "plan_id", "series_id", "result_classification", "performance_conclusion_allowed", "evidence_digests", "raw_sample_digests", "raw_sample_set_sha256", "summary", "summary_sha256"],
+  "properties": {
+    "schema_id": {"const": "lions.performance.analysis.v1"},
+    "schema_version": {"const": 1},
+    "analysis_version": {"type": "string"},
+    "harness_version": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "series_id": {"type": "string"},
+    "result_classification": {"enum": ["trend-only", "authoritative"]},
+    "performance_conclusion_allowed": {"type": "boolean"},
+    "evidence_digests": {
+      "type": "object",
+      "required": ["plan_sha256", "environment_sha256", "commands_sha256", "build_sha256", "correctness_sha256", "schedule_sha256", "workload_source_sha256"],
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "raw_sample_digests": {"type": "array", "items": {"type": "object"}},
+    "raw_sample_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "summary": {
+      "type": "object",
+      "required": ["workload", "sampling", "correctness", "workload_source_sha256", "variants", "comparisons", "claim"],
+      "properties": {
+        "workload": {
+          "type": "object",
+          "required": ["id", "benchmark_name", "primary_metric"],
+          "properties": {
+            "id": {"type": "string"},
+            "benchmark_name": {"type": "string"},
+            "primary_metric": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "sampling": {
+          "type": "object",
+          "required": ["measurement_count", "warmup_count", "valid_count", "invalid_count", "excluded_count", "seed", "schedule_algorithm"],
+          "properties": {
+            "measurement_count": {"type": "integer", "minimum": 1},
+            "warmup_count": {"type": "integer", "minimum": 0},
+            "valid_count": {"type": "integer", "minimum": 0},
+            "invalid_count": {"type": "integer", "minimum": 0},
+            "excluded_count": {"type": "integer", "minimum": 0},
+            "seed": {"type": "integer", "minimum": 0},
+            "schedule_algorithm": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "correctness": {
+          "type": "object",
+          "required": ["all_ok", "record_sha256"],
+          "properties": {
+            "all_ok": {"const": true},
+            "record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "additionalProperties": false
+        },
+        "workload_source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "variants": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/variantSummary"}
+        },
+        "comparisons": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/comparisonSummary"}
+        },
+        "claim": {
+          "type": "object",
+          "required": ["allowed", "classification", "statement"],
+          "properties": {
+            "allowed": {"type": "boolean"},
+            "classification": {"enum": ["trend-only", "authoritative"]},
+            "statement": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "statistics": {
+      "type": "object",
+      "required": ["count", "minimum", "maximum", "mean", "median", "sample_standard_deviation", "median_absolute_deviation", "p50", "p95", "p99", "median_confidence_interval"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 1},
+        "minimum": {"type": "number"},
+        "maximum": {"type": "number"},
+        "mean": {"type": "number"},
+        "median": {"type": "number"},
+        "sample_standard_deviation": {"type": "number", "minimum": 0},
+        "median_absolute_deviation": {"type": "number", "minimum": 0},
+        "p50": {"type": "number"},
+        "p95": {"type": "number"},
+        "p99": {"type": "number"},
+        "median_confidence_interval": {"$ref": "#/$defs/confidenceInterval"}
+      },
+      "additionalProperties": false
+    },
+    "confidenceInterval": {
+      "type": "object",
+      "required": ["level", "lower", "upper", "method", "resamples", "prng", "seed"],
+      "properties": {
+        "level": {"const": 0.95},
+        "lower": {"type": "number"},
+        "upper": {"type": "number"},
+        "method": {"const": "percentile-bootstrap-of-median"},
+        "resamples": {"type": "integer", "minimum": 100},
+        "prng": {"const": "xorshift64star-v1"},
+        "seed": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "variantSummary": {
+      "type": "object",
+      "required": ["role", "binary_sha256", "primary_metric", "primary_metric_direction", "metrics"],
+      "properties": {
+        "role": {"enum": ["baseline", "candidate", "control"]},
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "primary_metric": {"type": "string"},
+        "primary_metric_direction": {"enum": ["lower-is-better", "higher-is-better"]},
+        "metrics": {"type": "object", "additionalProperties": {"$ref": "#/$defs/statistics"}}
+      },
+      "additionalProperties": false
+    },
+    "comparisonSummary": {
+      "type": "object",
+      "required": ["numerator_variant", "denominator_variant", "metric", "ratio", "paired", "statistics"],
+      "properties": {
+        "numerator_variant": {"type": "string"},
+        "denominator_variant": {"type": "string"},
+        "metric": {"type": "string"},
+        "ratio": {"const": "numerator-over-denominator"},
+        "paired": {"const": true},
+        "statistics": {"$ref": "#/$defs/statistics"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "id": "book-09-book-10-consumer-v2",
+  "producer_gate": "book-09-final",
+  "required_report_schema_version": 2,
+  "gate_status": "ready/book-10",
+  "consumer_book": 10,
+  "stable_component_capabilities": [
+    "persistent-module-package-source-action-identity-v0",
+    "canonical-build-context-source-selection-v0",
+    "package-variant-init-graph-v0",
+    "production-multi-file-single-package-compilation-v0",
+    "lions-export-metadata-v0",
+    "lions-archive-link-unit-v0",
+    "local-content-cache-bounded-action-executor-v0",
+    "canonical-manifest-module-graph-v0",
+    "controlled-module-resolution-supply-chain-v0",
+    "single-package-command-workflow-provider-boundary-v0"
+  ],
+  "production_integrated_capabilities": [
+    "production-multi-file-single-package-compilation-v0",
+    "single-package-object-cache-link-workflow-v0",
+    "production-local-package-import-dag-v0",
+    "production-dependency-export-archive-consumption-v0",
+    "production-serial-dependency-order-build-v0",
+    "production-dependency-abi-invalidation-v0",
+    "production-deterministic-local-link-unit-v0"
+  ],
+  "required_before_book_10": [
+    "production-local-package-import-dag-v0",
+    "production-dependency-export-archive-consumption-v0",
+    "production-serial-dependency-order-build-v0",
+    "production-dependency-abi-invalidation-v0",
+    "production-deterministic-local-link-unit-v0"
+  ],
+  "deferred_capabilities": [
+    {
+      "id": "R09-G06",
+      "capability": "go-embed-production-and-project-cache-integration",
+      "owner": "book-10+13"
+    },
+    {
+      "id": "R09-G07",
+      "capability": "public-testing-and-real-project-test-workflow",
+      "owner": "book-10+13"
+    },
+    {
+      "id": "R09-G08",
+      "capability": "production-workspace-mvs-module-to-package-mapping",
+      "owner": "book-13"
+    },
+    {
+      "id": "R09-G09",
+      "capability": "production-module-transport-checksum-private-content-cache",
+      "owner": "book-13"
+    },
+    {
+      "id": "R09-G10",
+      "capability": "production-vendor-offline-airgapped-build",
+      "owner": "book-13"
+    },
+    {
+      "id": "R09-G11",
+      "capability": "production-parallel-action-graph-persistent-incremental-cache",
+      "owner": "book-13"
+    },
+    {
+      "id": "R09-G12",
+      "capability": "complete-package-pattern-and-command-workflows",
+      "owner": "book-13"
+    },
+    {
+      "id": "R09-G13",
+      "capability": "real-project-supply-chain-tool-failure-recovery",
+      "owner": "book-13"
+    }
+  ],
+  "schema_versions": {
+    "persistent_identity": 0,
+    "package_compilation": 0,
+    "export_metadata": 0,
+    "archive": 0,
+    "action_cache": 0,
+    "module_graph": 0,
+    "module_resolution": 0,
+    "command_workflow": 0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-quality-v1.schema.json",
+  "title": "Lions book quality corpus manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "book",
+    "target",
+    "profiles",
+    "vertical_source",
+    "vertical_golden",
+    "result_probe",
+    "result_harness",
+    "required_tests",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-01-corpus-v1"},
+    "book": {"const": 1},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "profiles": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "debug"},
+        {"const": "release"},
+        {"const": "sanitize"}
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "vertical_source": {"type": "string", "minLength": 1},
+    "vertical_golden": {"type": "string", "minLength": 1},
+    "result_probe": {"type": "string", "minLength": 1},
+    "result_harness": {"type": "string", "minLength": 1},
+    "required_tests": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^book01\\."},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["positive", "negative", "recovery", "failure_containment"],
+      "properties": {
+        "positive": {"$ref": "#/$defs/coverageCases"},
+        "negative": {"$ref": "#/$defs/coverageCases"},
+        "recovery": {"$ref": "#/$defs/coverageCases"},
+        "failure_containment": {"$ref": "#/$defs/coverageCases"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "coverageCases": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

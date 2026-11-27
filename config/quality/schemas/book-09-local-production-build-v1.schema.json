@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-local-production-build-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "packages", "dependency_first_order", "diamond_graph_exact",
+    "validated_dependency_archives", "clean_executed", "warm_cache_hits",
+    "archive_cache_payloads", "non_main_archive", "link_unit_consumed",
+    "executable_byte_exact", "missing_rejected", "cycle_rejected",
+    "corrupt_archive_recovered", "tool_digest_memo_entries",
+    "corrupt_tool_digest_memos_recovered", "tool_content_change_invalidated_link",
+    "tool_content_change_package_rebuilds", "accepted_corruptions", "unexpected_network_connections",
+    "system_go_compile_fallbacks"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-local-production-build-v1"},
+    "packages": {"const": 4},
+    "dependency_first_order": {
+      "const": [
+        "example.com/book09/local/base", "example.com/book09/local/left",
+        "example.com/book09/local/right", "example.com/book09/local/cmd/app"
+      ]
+    },
+    "diamond_graph_exact": {"const": true},
+    "validated_dependency_archives": {"const": 3},
+    "clean_executed": {"const": 4},
+    "warm_cache_hits": {"const": 4},
+    "archive_cache_payloads": {"const": 4},
+    "non_main_archive": {"const": true},
+    "link_unit_consumed": {"const": true},
+    "executable_byte_exact": {"const": true},
+    "missing_rejected": {"const": true},
+    "cycle_rejected": {"const": true},
+    "corrupt_archive_recovered": {"const": true},
+    "tool_digest_memo_entries": {"const": 2},
+    "corrupt_tool_digest_memos_recovered": {"const": true},
+    "tool_content_change_invalidated_link": {"const": true},
+    "tool_content_change_package_rebuilds": {"const": 0},
+    "accepted_corruptions": {"const": 0},
+    "unexpected_network_connections": {"const": 0},
+    "system_go_compile_fallbacks": {"const": 0}
+  }
+}

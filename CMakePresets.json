@@ -1,0 +1,983 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "book-01-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "${sourceDir}/out/toolchains/llvm23/bin/clang++",
+        "LLVM_DIR": "${sourceDir}/out/toolchains/llvm23/lib/cmake/llvm",
+        "LIONS_STRICT_TOOLCHAIN": "ON",
+        "LIONS_ENABLE_WERROR": "ON"
+      }
+    },
+    {
+      "name": "book-01-debug",
+      "displayName": "Book 1 debug reference build",
+      "inherits": "book-01-base",
+      "binaryDir": "${sourceDir}/out/book-01-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-01-release",
+      "displayName": "Book 1 release reference build",
+      "inherits": "book-01-base",
+      "binaryDir": "${sourceDir}/out/book-01-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-01-sanitize",
+      "displayName": "Book 1 ASan and UBSan reference build",
+      "inherits": "book-01-base",
+      "binaryDir": "${sourceDir}/out/book-01-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-02-base",
+      "hidden": true,
+      "inherits": "book-01-base"
+    },
+    {
+      "name": "book-02-debug",
+      "displayName": "Book 2 debug development build",
+      "inherits": "book-02-base",
+      "binaryDir": "${sourceDir}/out/book-02-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-02-release",
+      "displayName": "Book 2 release development build",
+      "inherits": "book-02-base",
+      "binaryDir": "${sourceDir}/out/book-02-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-02-sanitize",
+      "displayName": "Book 2 ASan and UBSan development build",
+      "inherits": "book-02-base",
+      "binaryDir": "${sourceDir}/out/book-02-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-03-base",
+      "hidden": true,
+      "inherits": "book-02-base"
+    },
+    {
+      "name": "book-03-debug",
+      "displayName": "Book 3 debug development build",
+      "inherits": "book-03-base",
+      "binaryDir": "${sourceDir}/out/book-03-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-03-release",
+      "displayName": "Book 3 release development build",
+      "inherits": "book-03-base",
+      "binaryDir": "${sourceDir}/out/book-03-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-03-sanitize",
+      "displayName": "Book 3 ASan and UBSan development build",
+      "inherits": "book-03-base",
+      "binaryDir": "${sourceDir}/out/book-03-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-04-base",
+      "hidden": true,
+      "inherits": "book-03-base"
+    },
+    {
+      "name": "book-04-debug",
+      "displayName": "Book 4 HIR/MIR debug gate build",
+      "inherits": "book-04-base",
+      "binaryDir": "${sourceDir}/out/book-04-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-04-release",
+      "displayName": "Book 4 HIR/MIR release gate build",
+      "inherits": "book-04-base",
+      "binaryDir": "${sourceDir}/out/book-04-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-04-sanitize",
+      "displayName": "Book 4 HIR/MIR ASan and UBSan gate build",
+      "inherits": "book-04-base",
+      "binaryDir": "${sourceDir}/out/book-04-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-05-base",
+      "hidden": true,
+      "inherits": "book-04-base"
+    },
+    {
+      "name": "book-05-debug",
+      "displayName": "Book 5 LLVM/backend debug gate build",
+      "inherits": "book-05-base",
+      "binaryDir": "${sourceDir}/out/book-05-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-05-release",
+      "displayName": "Book 5 LLVM/backend release gate build",
+      "inherits": "book-05-base",
+      "binaryDir": "${sourceDir}/out/book-05-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-05-sanitize",
+      "displayName": "Book 5 LLVM/backend ASan and UBSan gate build",
+      "inherits": "book-05-base",
+      "binaryDir": "${sourceDir}/out/book-05-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-06-base",
+      "hidden": true,
+      "inherits": "book-05-base"
+    },
+    {
+      "name": "book-06-debug",
+      "displayName": "Book 6 object/runtime debug gate build",
+      "inherits": "book-06-base",
+      "binaryDir": "${sourceDir}/out/book-06-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-06-release",
+      "displayName": "Book 6 object/runtime release gate build",
+      "inherits": "book-06-base",
+      "binaryDir": "${sourceDir}/out/book-06-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-06-sanitize",
+      "displayName": "Book 6 object/runtime ASan and UBSan gate build",
+      "inherits": "book-06-base",
+      "binaryDir": "${sourceDir}/out/book-06-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-07-base",
+      "hidden": true,
+      "inherits": "book-06-base"
+    },
+    {
+      "name": "book-07-debug",
+      "displayName": "Book 7 GC/stack debug slice build",
+      "inherits": "book-07-base",
+      "binaryDir": "${sourceDir}/out/book-07-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-07-release",
+      "displayName": "Book 7 GC/stack release slice build",
+      "inherits": "book-07-base",
+      "binaryDir": "${sourceDir}/out/book-07-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-07-sanitize",
+      "displayName": "Book 7 GC/stack ASan and UBSan slice build",
+      "inherits": "book-07-base",
+      "binaryDir": "${sourceDir}/out/book-07-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-08-base",
+      "hidden": true,
+      "inherits": "book-07-base"
+    },
+    {
+      "name": "book-08-debug",
+      "displayName": "Book 8 scheduler/runtime debug slice build",
+      "inherits": "book-08-base",
+      "binaryDir": "${sourceDir}/out/book-08-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-08-release",
+      "displayName": "Book 8 scheduler/runtime release slice build",
+      "inherits": "book-08-base",
+      "binaryDir": "${sourceDir}/out/book-08-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-08-sanitize",
+      "displayName": "Book 8 scheduler/runtime ASan and UBSan slice build",
+      "inherits": "book-08-base",
+      "binaryDir": "${sourceDir}/out/book-08-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-09-base",
+      "hidden": true,
+      "inherits": "book-08-base"
+    },
+    {
+      "name": "book-09-debug",
+      "displayName": "Book 9 package/build debug slice build",
+      "inherits": "book-09-base",
+      "binaryDir": "${sourceDir}/out/book-09-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-09-release",
+      "displayName": "Book 9 package/build release slice build",
+      "inherits": "book-09-base",
+      "binaryDir": "${sourceDir}/out/book-09-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-09-sanitize",
+      "displayName": "Book 9 package/build ASan and UBSan slice build",
+      "inherits": "book-09-base",
+      "binaryDir": "${sourceDir}/out/book-09-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-10-base",
+      "hidden": true,
+      "inherits": "book-09-base"
+    },
+    {
+      "name": "book-10-debug",
+      "displayName": "Book 10 builtin/core-runtime debug build",
+      "inherits": "book-10-base",
+      "binaryDir": "${sourceDir}/out/book-10-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-10-release",
+      "displayName": "Book 10 builtin/core-runtime release build",
+      "inherits": "book-10-base",
+      "binaryDir": "${sourceDir}/out/book-10-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-10-sanitize",
+      "displayName": "Book 10 builtin/core-runtime ASan and UBSan build",
+      "inherits": "book-10-base",
+      "binaryDir": "${sourceDir}/out/book-10-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "book-11-base",
+      "hidden": true,
+      "inherits": "book-10-base"
+    },
+    {
+      "name": "book-11-debug",
+      "displayName": "Book 11 core-performance debug contract build",
+      "inherits": "book-11-base",
+      "binaryDir": "${sourceDir}/out/book-11-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "book-11-release",
+      "displayName": "Book 11 core-performance release build",
+      "inherits": "book-11-base",
+      "binaryDir": "${sourceDir}/out/book-11-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "book-11-sanitize",
+      "displayName": "Book 11 core-performance ASan and UBSan contract build",
+      "inherits": "book-11-base",
+      "binaryDir": "${sourceDir}/out/book-11-sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "book-01-debug",
+      "configurePreset": "book-01-debug"
+    },
+    {
+      "name": "book-01-release",
+      "configurePreset": "book-01-release"
+    },
+    {
+      "name": "book-01-sanitize",
+      "configurePreset": "book-01-sanitize"
+    },
+    {
+      "name": "book-02-debug",
+      "configurePreset": "book-02-debug"
+    },
+    {
+      "name": "book-02-release",
+      "configurePreset": "book-02-release"
+    },
+    {
+      "name": "book-02-sanitize",
+      "configurePreset": "book-02-sanitize"
+    },
+    {
+      "name": "book-03-debug",
+      "configurePreset": "book-03-debug"
+    },
+    {
+      "name": "book-03-release",
+      "configurePreset": "book-03-release"
+    },
+    {
+      "name": "book-03-sanitize",
+      "configurePreset": "book-03-sanitize"
+    },
+    {
+      "name": "book-04-debug",
+      "configurePreset": "book-04-debug"
+    },
+    {
+      "name": "book-04-release",
+      "configurePreset": "book-04-release"
+    },
+    {
+      "name": "book-04-sanitize",
+      "configurePreset": "book-04-sanitize"
+    },
+    {
+      "name": "book-05-debug",
+      "configurePreset": "book-05-debug"
+    },
+    {
+      "name": "book-05-release",
+      "configurePreset": "book-05-release"
+    },
+    {
+      "name": "book-05-sanitize",
+      "configurePreset": "book-05-sanitize"
+    },
+    {
+      "name": "book-06-debug",
+      "configurePreset": "book-06-debug"
+    },
+    {
+      "name": "book-06-release",
+      "configurePreset": "book-06-release"
+    },
+    {
+      "name": "book-06-sanitize",
+      "configurePreset": "book-06-sanitize"
+    },
+    {
+      "name": "book-07-debug",
+      "configurePreset": "book-07-debug"
+    },
+    {
+      "name": "book-07-release",
+      "configurePreset": "book-07-release"
+    },
+    {
+      "name": "book-07-sanitize",
+      "configurePreset": "book-07-sanitize"
+    },
+    {
+      "name": "book-08-debug",
+      "configurePreset": "book-08-debug"
+    },
+    {
+      "name": "book-08-release",
+      "configurePreset": "book-08-release"
+    },
+    {
+      "name": "book-08-sanitize",
+      "configurePreset": "book-08-sanitize"
+    },
+    {
+      "name": "book-09-debug",
+      "configurePreset": "book-09-debug"
+    },
+    {
+      "name": "book-09-release",
+      "configurePreset": "book-09-release"
+    },
+    {
+      "name": "book-09-sanitize",
+      "configurePreset": "book-09-sanitize"
+    },
+    {
+      "name": "book-10-debug",
+      "configurePreset": "book-10-debug"
+    },
+    {
+      "name": "book-10-release",
+      "configurePreset": "book-10-release"
+    },
+    {
+      "name": "book-10-sanitize",
+      "configurePreset": "book-10-sanitize"
+    },
+    {
+      "name": "book-11-debug",
+      "configurePreset": "book-11-debug"
+    },
+    {
+      "name": "book-11-release",
+      "configurePreset": "book-11-release"
+    },
+    {
+      "name": "book-11-sanitize",
+      "configurePreset": "book-11-sanitize"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "book-01-debug",
+      "configurePreset": "book-01-debug",
+      "filter": {
+        "include": {
+          "name": "^book01\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-01-release",
+      "configurePreset": "book-01-release",
+      "filter": {
+        "include": {
+          "name": "^book01\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-01-sanitize",
+      "configurePreset": "book-01-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book01\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-01-sanitize-lsan",
+      "displayName": "Optional Book 1 ASan/UBSan plus LSan run",
+      "configurePreset": "book-01-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book01\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-02-debug",
+      "configurePreset": "book-02-debug",
+      "filter": {
+        "include": {
+          "name": "^book02\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-02-release",
+      "configurePreset": "book-02-release",
+      "filter": {
+        "include": {
+          "name": "^book02\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-02-sanitize",
+      "configurePreset": "book-02-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book02\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-03-debug",
+      "configurePreset": "book-03-debug",
+      "filter": {
+        "include": {
+          "name": "^book03\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-03-release",
+      "configurePreset": "book-03-release",
+      "filter": {
+        "include": {
+          "name": "^book03\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-03-sanitize",
+      "configurePreset": "book-03-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book03\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-04-debug",
+      "configurePreset": "book-04-debug",
+      "filter": {
+        "include": {
+          "name": "^book04\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-04-release",
+      "configurePreset": "book-04-release",
+      "filter": {
+        "include": {
+          "name": "^book04\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-04-sanitize",
+      "configurePreset": "book-04-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book04\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-05-debug",
+      "configurePreset": "book-05-debug",
+      "filter": {
+        "include": {
+          "name": "^book05\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-05-release",
+      "configurePreset": "book-05-release",
+      "filter": {
+        "include": {
+          "name": "^book05\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-05-sanitize",
+      "configurePreset": "book-05-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book05\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-06-debug",
+      "configurePreset": "book-06-debug",
+      "filter": {
+        "include": {
+          "name": "^book06\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-06-release",
+      "configurePreset": "book-06-release",
+      "filter": {
+        "include": {
+          "name": "^book06\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-06-sanitize",
+      "configurePreset": "book-06-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book06\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-07-debug",
+      "configurePreset": "book-07-debug",
+      "filter": {
+        "include": {
+          "name": "^book07\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-07-release",
+      "configurePreset": "book-07-release",
+      "filter": {
+        "include": {
+          "name": "^book07\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-07-sanitize",
+      "configurePreset": "book-07-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book07\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-08-debug",
+      "configurePreset": "book-08-debug",
+      "filter": {
+        "include": {
+          "name": "^book08\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-08-release",
+      "configurePreset": "book-08-release",
+      "filter": {
+        "include": {
+          "name": "^book08\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-08-sanitize",
+      "configurePreset": "book-08-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book08\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-09-debug",
+      "configurePreset": "book-09-debug",
+      "filter": {
+        "include": {
+          "name": "^book09\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-09-release",
+      "configurePreset": "book-09-release",
+      "filter": {
+        "include": {
+          "name": "^book09\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-09-sanitize",
+      "configurePreset": "book-09-sanitize",
+      "filter": {
+        "include": {
+          "name": "^book09\\."
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-10-debug",
+      "configurePreset": "book-10-debug",
+      "filter": {
+        "include": {
+          "label": "^book10-final$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-10-release",
+      "configurePreset": "book-10-release",
+      "filter": {
+        "include": {
+          "label": "^book10-final$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-10-sanitize",
+      "configurePreset": "book-10-sanitize",
+      "filter": {
+        "include": {
+          "label": "^book10-final$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "book-11-debug",
+      "configurePreset": "book-11-debug",
+      "filter": {
+        "include": {
+          "label": "^book11-active$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-11-release",
+      "configurePreset": "book-11-release",
+      "filter": {
+        "include": {
+          "label": "^book11-active$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "book-11-sanitize",
+      "configurePreset": "book-11-sanitize",
+      "filter": {
+        "include": {
+          "label": "^book11-active$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1:check_initialization_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    }
+  ]
+}

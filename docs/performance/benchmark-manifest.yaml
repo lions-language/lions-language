@@ -1,0 +1,173 @@
+schema_version: 5
+status: book-08-scheduler-runtime-delta-v1
+baseline:
+  implementation: official-go
+  version: go1.24.6
+  commit: 7f36edc26d4e3becb6d9c9008ff00f260bb19055
+  target: x86_64-unknown-linux-gnu
+profiles:
+  default:
+    go: official-default-production-build
+    lions: lions-default-production-build
+  optimized:
+    go: pgo
+    lions: pgo-and-thinlto
+    training_workload: identical
+    training_budget: identical
+runner:
+  registry: docs/performance/reference-machines
+  exclusive_cpu: book24-release-required
+  fixed_numa_policy: book24-release-required
+  governor_and_turbo_record: book24-release-required
+  randomized_ab_order: required
+  shared_host_results: trend-only-stage-checkpoint-eligible
+  authoritative_performance_claim_owner: book24
+harness:
+  book01_plan: config/performance/book-01-go-baseline.json
+  schemas: config/performance/schemas
+  subprocess_environment: recorded-whitelist-only
+  shell_commands: forbidden
+  correctness_before_warmup: required
+  statistics_version: lions-descriptive-bootstrap-v1
+  percentile_method: r7-linear
+  confidence_interval: percentile-bootstrap-of-median
+  prng: xorshift64star-v1
+  replay_must_match_summary_digest: true
+sampling:
+  micro_min_valid_samples: 30
+  compiler_min_valid_samples_per_cache_state: 20
+  service_min_independent_runs: 10
+  confidence_level: 0.95
+  raw_samples_required: true
+correctness:
+  mismatch_invalidates_performance_result: true
+  unclassified_failure_budget: 0
+checkpoints:
+  book05_codegen:
+    kind: subsystem-trend
+    comparison: lions-verified-mir-versus-official-go1.24.6-same-semantics
+    required_report: true
+    production_claim: false
+    classification: trend-only
+    performance_conclusion: false
+    mandatory_kernels: [integer, branch, direct-call-multiple-return]
+    variants: [lions, official-go1.24.6]
+    warmups_per_variant: 2
+    valid_samples_per_variant: 30
+    iterations_per_sample: 5000000
+    independent_checksum_oracle: required
+    randomized_paired_order: required
+    allowed_kernel_heap_or_runtime_paths: 0
+    same_source: not-yet-required
+    report: "artifacts/quality/book-05/<profile>/book05-allocation-free.json"
+  book07_memory:
+    kind: subsystem-baseline
+    required_report: true
+    production_claim: false
+  book06_object:
+    kind: subsystem-baseline
+    required_report: true
+    production_claim: false
+  book08_core_runtime:
+    kind: scheduler-runtime-delta
+    contract: scheduler-runtime-delta-v1
+    migration_adr: docs/adr/0026-book08-scheduler-delta-and-book10-same-source-checkpoint.md
+    profile: core-default
+    comparison: lions-versus-official-go1.24.6
+    required_report: true
+    production_claim: false
+    same_kernel_source: deferred-to-book10
+    same_semantics: required
+    inherited_evidence: [book05_codegen, book06_object, book07_memory]
+    mandatory_delta_kernels: [spawn, yield, channel, mutex, select, timer]
+    valid_samples_per_implementation: 30
+    sampling_order: randomized-paired
+    ratio_ci: paired-median-percentile-bootstrap-10000
+    optional_families: [syscall-handoff, raw-netpoll, tcp-echo]
+    correctness_failure_budget: 0
+    missing_mandatory_workload_budget: 0
+    performance_win_required: false
+    blocker_regression_requires_owner_and_approved-disposition: true
+    report: artifacts/performance/book-08-core-runtime/report.md
+  book10_same_source_core:
+    kind: formal-engineering-checkpoint
+    profile: core-default
+    comparison: lions-versus-official-go1.24.6
+    required_report: true
+    production_claim: false
+    same_kernel_source: required
+    standard_library_dependency: forbidden-except-benchabi-adapter
+    benchabi_overhead_max: 0.01
+    mandatory_families:
+      - language-codegen
+      - object-model
+      - allocation-gc-stack
+      - goroutine-channel-select-synchronization-timer
+      - compiler-and-artifact
+    migration_adr: docs/adr/0026-book08-scheduler-delta-and-book10-same-source-checkpoint.md
+  book10_stdlib:
+    kind: stage-preview
+    required_report: true
+    production_claim: false
+  book23_ecosystem:
+    kind: prerelease-preview-and-workload-freeze
+    required_report: true
+    production_claim: false
+  book24_release_candidate:
+    kind: production-release-gate
+    required_report: true
+    production_claim: true
+layers:
+  language_codegen:
+    owner: books-05-12-and-24
+    role: diagnostic-and-regression
+    families: [scalar, aggregate, bounds, call, generic, interface, map, defer]
+  memory_gc_stack:
+    owner: books-06-07-12-and-24
+    role: subsystem-gate
+    families: [allocation, scan, barrier, pause, assist, heap-overhead, stack-growth]
+  concurrency_os:
+    owner: books-08-12-and-24
+    role: subsystem-gate
+    families: [goroutine, channel, select, mutex, timer, syscall, netpoll]
+  compatibility_paths:
+    owner: books-17-through-20-and-24
+    role: zero-additional-compatibility-tax-gate
+    families: [cgo-call, cgo-callback, go-assembly, directives, plugin-and-buildmode]
+  real_applications:
+    owner: books-23-and-24
+    role: primary-release-composite
+    corpus: to-be-frozen-in-book-23-before-final-measurement
+    families: [cli-batch, concurrent-file, network-service, database-service, native-ffi-service]
+  compiler_toolchain:
+    owner: books-09-12-23-and-24
+    role: mandatory-report-and-regression-review
+    families: [clean-build, warm-build, parallel-scale, peak-rss, cache-size, binary-size, startup]
+release_thresholds:
+  real_app_throughput:
+    ratio: lions-over-go
+    ci95_lower_bound_min: 1.10
+  matched_throughput_p99_latency:
+    ratio: lions-over-go
+    max: 1.05
+    one_primary_service_max: 0.90
+  peak_rss:
+    ratio: lions-over-go
+    max: 1.10
+  tier1_regression:
+    statistically_significant_regression_max: 0.05
+  zero_compatibility_tax:
+    structural_alternative: identical-canonical-ir-or-machine-call-path
+    ratio: compatible-path-over-native-path
+    ci95_lower_bound_min: 0.99
+  startup_or_binary_size:
+    regression_triggering_blocker_review: 0.15
+aggregation:
+  method: to-be-frozen-by-book-22-adr
+  weights: to-be-frozen-by-book-22-adr
+  missing_correctness_invalid_workload: release-blocker
+artifacts:
+  raw_root: artifacts/performance
+  final_report: artifacts/performance/release-candidate/report.md
+  environment_manifest_required: true
+  command_manifest_required: true

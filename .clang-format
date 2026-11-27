@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Lions contributors
+# SPDX-License-Identifier: LicenseRef-Lions-Project
+
+BasedOnStyle: LLVM
+Language: Cpp
+ColumnLimit: 100
+IndentWidth: 2
+SortIncludes: CaseSensitive
+

@@ -1,0 +1,58 @@
+{
+  "schema_id": "lions.performance.benchmark-plan.v1",
+  "schema_version": 1,
+  "plan_id": "book-01-go1.24.6-harness-baseline-v1",
+  "purpose": "Correctness-qualified self-test of pinned Go baseline capture; not a Lions-versus-Go comparison.",
+  "target": "x86_64-unknown-linux-gnu",
+  "claims": {
+    "performance_conclusion": false,
+    "required_classification": "trend-only"
+  },
+  "go_baseline": {
+    "version": "go1.24.6",
+    "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "source_id": "go-1.24.6"
+  },
+  "workload": {
+    "id": "book-01-integer-mix-v1",
+    "root": "benchmarks/book-01/go-baseline",
+    "benchmark_name": "BenchmarkIntegerMix",
+    "primary_metric": "ns/op",
+    "metric_direction": "lower-is-better"
+  },
+  "commands": {
+    "build": {
+      "argv": ["{go}", "test", "-c", "-trimpath", "-o", "{binary}", "."],
+      "cwd": "{workload_root}",
+      "timeout_seconds": 120
+    },
+    "correctness": {
+      "argv": ["{binary}", "-test.run=^TestIntegerMixOracle$", "-test.count=1", "-test.v"],
+      "cwd": "{workload_root}",
+      "timeout_seconds": 30
+    },
+    "benchmark": {
+      "argv": ["{binary}", "-test.run=^$", "-test.bench=^BenchmarkIntegerMix$", "-test.benchtime=20ms", "-test.count=1", "-test.cpu=1", "-test.benchmem"],
+      "cwd": "{workload_root}",
+      "timeout_seconds": 30
+    }
+  },
+  "sampling": {
+    "warmups_per_variant": 2,
+    "valid_samples_per_variant": 30,
+    "seed": 20260821,
+    "bootstrap_resamples": 10000
+  },
+  "variants": [
+    {
+      "id": "official-go1.24.6-default-control",
+      "role": "baseline",
+      "environment": {
+        "CGO_ENABLED": "0",
+        "GOMAXPROCS": "1",
+        "GOFLAGS": ""
+      }
+    }
+  ],
+  "comparisons": []
+}

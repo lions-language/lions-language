@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-08-stability-v2.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "classification", "required_seconds", "requested_seconds", "elapsed_seconds", "started_at", "finished_at", "iterations", "workload_runs", "correctness_failures", "lost_wakeups", "crashes_or_timeouts", "sanitizer_errors", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "id": {"const": "book-08-stability-v2"},
+    "classification": {"enum": ["smoke", "stage", "prerelease"]},
+    "required_seconds": {"enum": [300, 14400]},
+    "gating_passed": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

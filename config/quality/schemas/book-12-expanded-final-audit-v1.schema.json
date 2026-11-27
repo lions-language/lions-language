@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/quality/book-12-expanded-final-audit-v1.schema.json",
+  "title": "Lions Book 12 expanded matrix final audit v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "report_id",
+    "status",
+    "execution_manifest",
+    "aggregate",
+    "ledgers",
+    "seed_evidence",
+    "runners",
+    "verification",
+    "replay",
+    "authority",
+    "performance_conclusion",
+    "summary_sha256"
+  ],
+  "properties": {
+    "schema_id": {"const": "lions.performance.book-12-expanded-final-audit.v1"},
+    "schema_version": {"const": 1},
+    "report_id": {"const": "book-12-expanded-matrix-v1-completion"},
+    "status": {"const": "completed"},
+    "execution_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "recorded_status", "immutable", "completion_status_owner"],
+      "properties": {
+        "path": {"const": "config/performance/book-12-expanded-matrix-v1.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "recorded_status": {"const": "in-progress"},
+        "immutable": {"const": true},
+        "completion_status_owner": {"const": "book-12-expanded-matrix-v1-completion"}
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "summary_sha256", "reconstructed_equal", "coverage_complete", "summary"],
+      "properties": {
+        "path": {"const": "out/book-12-optimization/matrix-expansion-20260909/MX08/report.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "summary_sha256": {"$ref": "#/$defs/sha256"},
+        "reconstructed_equal": {"const": true},
+        "coverage_complete": {"const": true},
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["work_packages", "families", "cases", "planned", "pass", "measured_fail", "diagnostic", "deferred", "invalid", "missing_runners", "seed_evidence_missing"],
+          "properties": {
+            "work_packages": {"const": 8},
+            "families": {"const": 30},
+            "cases": {"const": 586},
+            "planned": {"const": 0},
+            "pass": {"const": 22},
+            "measured_fail": {"const": 172},
+            "diagnostic": {"const": 293},
+            "deferred": {"const": 99},
+            "invalid": {"const": 0},
+            "missing_runners": {"const": 0},
+            "seed_evidence_missing": {"const": 0}
+          }
+        }
+      }
+    },
+    "ledgers": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "results", "manifest_sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "results": {"type": "integer", "minimum": 1},
+          "manifest_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "seed_evidence": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "sha256", "schema_id", "role"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "schema_id": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "runners": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "path", "sha256", "describe_supported"],
+        "properties": {
+          "family": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "describe_supported": {"const": true}
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected_test_count", "profiles", "total_tests", "total_failures", "total_errors", "total_skipped", "passed"],
+      "properties": {
+        "selected_test_count": {"const": 41},
+        "profiles": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["profile", "junit_path", "junit_sha256", "tests", "failures", "errors", "skipped", "test_names", "sanitizer_policy"],
+            "properties": {
+              "profile": {"enum": ["debug", "release", "sanitize"]},
+              "junit_path": {"type": "string", "minLength": 1},
+              "junit_sha256": {"$ref": "#/$defs/sha256"},
+              "tests": {"const": 41},
+              "failures": {"const": 0},
+              "errors": {"const": 0},
+              "skipped": {"const": 0},
+              "test_names": {"type": "array", "minItems": 41, "maxItems": 41, "items": {"type": "string", "minLength": 1}},
+              "sanitizer_policy": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "total_tests": {"const": 123},
+        "total_failures": {"const": 0},
+        "total_errors": {"const": 0},
+        "total_skipped": {"const": 0},
+        "passed": {"const": true}
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aggregate_reconstructed", "result_digests_verified", "runner_descriptions_verified", "seed_digests_verified", "platform_replay_path", "platform_replay_sha256"],
+      "properties": {
+        "aggregate_reconstructed": {"const": true},
+        "result_digests_verified": {"const": 586},
+        "runner_descriptions_verified": {"const": 30},
+        "seed_digests_verified": {"const": 5},
+        "platform_replay_path": {"const": "out/book-12-optimization/matrix-expansion-20260909/MX08/final-v1/platform-replay.json"},
+        "platform_replay_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "book24_authoritative_replay_required", "performance_failures_preserved", "deferred_rows_preserved"],
+      "properties": {
+        "classification": {"const": "shared-host-trend"},
+        "book24_authoritative_replay_required": {"const": true},
+        "performance_failures_preserved": {"const": 172},
+        "deferred_rows_preserved": {"const": 99}
+      }
+    },
+    "performance_conclusion": {"const": false},
+    "summary_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

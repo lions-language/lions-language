@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-inventory-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "baseline", "environment", "frozen_inventory", "standard_library", "public_api", "provider_summary", "packages_digest", "packages"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-go1.24.6-linux-amd64-inventory-v1"},
+    "baseline": {"type": "object"},
+    "environment": {"type": "object"},
+    "frozen_inventory": {"type": "object"},
+    "standard_library": {"type": "object"},
+    "public_api": {"type": "object"},
+    "provider_summary": {"type": "object"},
+    "packages_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "packages": {"type": "array", "minItems": 345, "maxItems": 345}
+  },
+  "additionalProperties": false
+}
+

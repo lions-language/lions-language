@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-priority-scope-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "target", "go_version", "inventory_digest", "bootstrap_digest", "policy", "summary", "root_groups", "required_packages", "deferred_packages", "progress_snapshot", "scope_digest"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-priority-scope-v1"},
+    "status": {"const": "superseded-planning-input/adr-0039"},
+    "target": {"const": "linux/amd64"},
+    "go_version": {"const": "go1.24.6"},
+    "inventory_digest": {"const": "32195b9389b3c4cbe7456d69c8f205add557bffb180cb3fd4799692cb12198b3"},
+    "bootstrap_digest": {"type": "string"},
+    "policy": {"type": "object"},
+    "summary": {"type": "object"},
+    "root_groups": {"type": "array", "minItems": 6, "maxItems": 6},
+    "required_packages": {"type": "array", "minItems": 92, "maxItems": 92},
+    "deferred_packages": {"type": "array", "minItems": 253, "maxItems": 253},
+    "progress_snapshot": {"type": "object"},
+    "scope_digest": {"const": "63dd720a3519528d04149f431ee190937c9939aae1f1772239be9f03d893dd23"}
+  },
+  "additionalProperties": false
+}

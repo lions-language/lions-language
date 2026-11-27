@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-final-report-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "generated_at", "manifest", "environment", "profiles", "historical_regressions", "stage_stability", "capability_summary", "workload_summary", "planned_tests", "active_tests", "final_tests", "correctness_mismatches", "sanitizer_errors", "unclassified_capabilities", "missing_workloads", "performance_conclusion", "book_tag", "gating_passed"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-final-report-v1"},
+    "generated_at": {"type": "string"},
+    "manifest": {"type": "object"},
+    "environment": {"type": "object"},
+    "profiles": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "object"}},
+    "historical_regressions": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "object"}},
+    "stage_stability": {"type": "object"},
+    "capability_summary": {"type": "object"},
+    "workload_summary": {"type": "object"},
+    "planned_tests": {"const": 26},
+    "active_tests": {"const": 26},
+    "final_tests": {"const": 72},
+    "correctness_mismatches": {"const": 0},
+    "sanitizer_errors": {"const": 0},
+    "unclassified_capabilities": {"const": 0},
+    "missing_workloads": {"const": 0},
+    "performance_conclusion": {"const": false},
+    "book_tag": {"const": "book-10-final"},
+    "gating_passed": {"const": true}
+  }
+}

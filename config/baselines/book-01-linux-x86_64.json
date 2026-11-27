@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "baseline_id": "book-01-linux-x86_64-v1",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "libc": "glibc",
+    "tested_kernel": "5.4.143.bsk.8-amd64",
+    "tested_libc_version": "2.28"
+  },
+  "build_tools": {
+    "cmake": {
+      "minimum": "3.25.0",
+      "tested": "3.30.3"
+    },
+    "ninja": {
+      "minimum": "1.8.2",
+      "tested": "1.8.2",
+      "purpose": "Lions project builds; not accepted for the LLVM 23 bootstrap"
+    },
+    "make": {
+      "minimum": "4.2.0",
+      "tested": "4.2.1",
+      "purpose": "LLVM 23 bootstrap generator on the tested host"
+    },
+    "python": {
+      "minimum": "3.7.0",
+      "tested": "3.7.3"
+    }
+  },
+  "bootstrap_compiler": {
+    "tested_family": "GNU",
+    "tested_version": "8.3.0",
+    "minimum_by_family": {
+      "GNU": "7.4.0",
+      "Clang": "5.0.0"
+    },
+    "purpose": "build the fixed LLVM/Clang source tree only",
+    "tested_generator": "Unix Makefiles"
+  },
+  "lions_compiler": {
+    "family": "Clang",
+    "required_major": 23,
+    "cxx_standard": 20,
+    "source_revision": "dad32c83e5248803030a8600d6f3e822f58fbdd3"
+  },
+  "llvm_sdk": {
+    "package_major": 23,
+    "package_version": "23.0.0git",
+    "projects": ["clang", "lld"],
+    "runtimes": ["compiler-rt:asan", "compiler-rt:ubsan_minimal"],
+    "targets": ["X86"],
+    "build_type": "Release",
+    "assertions": true,
+    "exceptions": false,
+    "rtti": false,
+    "build_llvm_dylib": true,
+    "link_llvm_dylib": true
+  }
+}

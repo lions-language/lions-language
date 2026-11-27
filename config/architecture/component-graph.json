@@ -1,0 +1,207 @@
+{
+  "$schema": "schemas/component-graph-v1.schema.json",
+  "schema_version": 1,
+  "edge_semantics": "consumer-to-direct-dependency",
+  "components": [
+    {
+      "name": "Basic",
+      "target": "lionsBasic",
+      "alias": "Lions::Basic",
+      "layer": 0,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Basic",
+      "private_source": "lib/Basic",
+      "allowed_direct_dependencies": [],
+      "role": "Cross-stage source, diagnostic, target, support, and stable scalar infrastructure."
+    },
+    {
+      "name": "Runtime",
+      "target": "lionsRuntime",
+      "alias": "Lions::Runtime",
+      "layer": 1,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Runtime",
+      "private_source": "lib/Runtime",
+      "allowed_direct_dependencies": [
+        "Basic"
+      ],
+      "role": "Standalone object-model and runtime implementation; consumes only Basic-owned cross-stage ABI records and is never linked into a compiler component."
+    },
+    {
+      "name": "Lex",
+      "target": "lionsLex",
+      "alias": "Lions::Lex",
+      "layer": 10,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Lex",
+      "private_source": "lib/Lex",
+      "allowed_direct_dependencies": [
+        "Basic"
+      ],
+      "role": "Tokens, trivia, semicolon insertion, directives, and lexical recovery."
+    },
+    {
+      "name": "AST",
+      "target": "lionsAST",
+      "alias": "Lions::AST",
+      "layer": 10,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/AST",
+      "private_source": "lib/AST",
+      "allowed_direct_dependencies": [
+        "Basic"
+      ],
+      "role": "Recoverable Go-compatible syntax model without semantic execution policy."
+    },
+    {
+      "name": "Parse",
+      "target": "lionsParse",
+      "alias": "Lions::Parse",
+      "layer": 20,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Parse",
+      "private_source": "lib/Parse",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "Lex",
+        "AST"
+      ],
+      "role": "Consumes lexical input and produces recoverable AST and lossless syntax models; it cannot invoke Sema."
+    },
+    {
+      "name": "Sema",
+      "target": "lionsSema",
+      "alias": "Lions::Sema",
+      "layer": 30,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Sema",
+      "private_source": "lib/Sema",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "AST",
+        "Lex",
+        "Parse"
+      ],
+      "role": "Consumes authoritative syntax for name resolution, type checking, constants, semantic side tables, and recovery."
+    },
+    {
+      "name": "HIR",
+      "target": "lionsHIR",
+      "alias": "Lions::HIR",
+      "layer": 40,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/HIR",
+      "private_source": "lib/HIR",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "AST",
+        "Parse",
+        "Sema"
+      ],
+      "role": "Typed high-level representation; consumes authoritative syntax plus semantic artifacts while preserving the legacy AST regression path."
+    },
+    {
+      "name": "MIR",
+      "target": "lionsMIR",
+      "alias": "Lions::MIR",
+      "layer": 50,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/MIR",
+      "private_source": "lib/MIR",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "HIR"
+      ],
+      "role": "Control-flow, effect, verifier, and language-independent optimization boundary."
+    },
+    {
+      "name": "CodeGen",
+      "target": "lionsCodeGen",
+      "alias": "Lions::CodeGen",
+      "layer": 60,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/CodeGen",
+      "private_source": "lib/CodeGen",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "MIR"
+      ],
+      "role": "Lowers verified MIR to LLVM IR and target artifacts."
+    },
+    {
+      "name": "Frontend",
+      "target": "lionsFrontend",
+      "alias": "Lions::Frontend",
+      "layer": 70,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Frontend",
+      "private_source": "lib/Frontend",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "Lex",
+        "Parse",
+        "Sema",
+        "HIR",
+        "MIR",
+        "CodeGen"
+      ],
+      "role": "Owns one compilation action and composes front-end, IR, and code-generation stages."
+    },
+    {
+      "name": "Build",
+      "target": "lionsBuild",
+      "alias": "Lions::Build",
+      "layer": 80,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Build",
+      "private_source": "lib/Build",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "Frontend"
+      ],
+      "role": "Owns persistent package, module, action, artifact, cache, archive, and link planning policy above package compilation."
+    },
+    {
+      "name": "Stdlib",
+      "target": "lionsStdlib",
+      "alias": "Lions::Stdlib",
+      "layer": 85,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Stdlib",
+      "private_source": "lib/Stdlib",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "Build"
+      ],
+      "role": "Owns the versioned Go standard-library inventory, SDK, bootstrap, provider, hook, and descriptor contracts above package building."
+    },
+    {
+      "name": "Driver",
+      "target": "lionsDriver",
+      "alias": "Lions::Driver",
+      "layer": 90,
+      "implementation": "compiled-static",
+      "public_include": "include/lions/Driver",
+      "private_source": "lib/Driver",
+      "allowed_direct_dependencies": [
+        "Basic",
+        "Frontend",
+        "Build",
+        "Stdlib"
+      ],
+      "role": "Translates user commands into immutable invocations, actions, jobs, and exit status."
+    }
+  ],
+  "consumer_roots": [
+    {
+      "name": "Tools",
+      "path": "tools",
+      "role": "Executable composition roots; reusable compiler logic belongs in a component."
+    },
+    {
+      "name": "Tests",
+      "path": "tests",
+      "role": "Test-only consumers; production components never depend on tests or fixtures."
+    }
+  ]
+}

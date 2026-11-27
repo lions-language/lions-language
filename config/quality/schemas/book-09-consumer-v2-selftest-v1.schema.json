@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-consumer-v2-selftest-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "gate_status", "required_capabilities",
+    "production_integrated_capabilities", "missing_required_capabilities",
+    "deferred_capabilities", "schema_valid"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-consumer-v2-selftest-v1"},
+    "gate_status": {"const": "ready/book-10"},
+    "required_capabilities": {"const": 5},
+    "production_integrated_capabilities": {"type": "integer", "minimum": 7},
+    "missing_required_capabilities": {"const": 0},
+    "deferred_capabilities": {"const": 8},
+    "schema_valid": {"const": true}
+  }
+}

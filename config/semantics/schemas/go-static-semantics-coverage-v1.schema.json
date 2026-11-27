@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/go-static-semantics-coverage-v1.schema.json",
+  "title": "Lions Go static semantics coverage manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "baseline",
+    "coverage_policy",
+    "static_semantic_sections",
+    "outside_scope",
+    "coverage_records"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "go1.24.6-static-semantics-coverage-v1"},
+    "baseline": {
+      "type": "object",
+      "required": [
+        "go_version",
+        "go_revision",
+        "spec_path",
+        "spec_sha256",
+        "heading_count",
+        "static_semantic_section_count"
+      ],
+      "properties": {
+        "go_version": {"const": "go1.24.6"},
+        "go_revision": {"const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"},
+        "spec_path": {"const": "doc/go_spec.html"},
+        "spec_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "heading_count": {"const": 128},
+        "static_semantic_section_count": {"const": 108}
+      },
+      "additionalProperties": false
+    },
+    "coverage_policy": {
+      "type": "object",
+      "required": ["statuses", "complete_status", "required_evidence"],
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "planned"},
+            {"const": "partial"},
+            {"const": "implemented"},
+            {"const": "verified"}
+          ],
+          "items": false
+        },
+        "complete_status": {"const": "verified"},
+        "required_evidence": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "implementation"},
+            {"const": "positive"},
+            {"const": "negative"},
+            {"const": "recovery"}
+          ],
+          "items": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "static_semantic_sections": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.]*$"},
+      "minItems": 108,
+      "maxItems": 108,
+      "uniqueItems": true
+    },
+    "outside_scope": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/outsideRecord"},
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "coverage_records": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/coverageRecord"},
+      "minItems": 19,
+      "maxItems": 19
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "outsideRecord": {
+      "type": "object",
+      "required": ["id", "sections", "owner", "reason"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "sections": {"$ref": "#/$defs/stringList"},
+        "owner": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "plannedEvidence": {
+      "type": "object",
+      "required": ["components", "entry_points", "test_categories"],
+      "properties": {
+        "components": {"$ref": "#/$defs/stringList"},
+        "entry_points": {"$ref": "#/$defs/stringList"},
+        "test_categories": {"$ref": "#/$defs/stringList"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["implementation", "positive", "negative", "recovery"],
+      "properties": {
+        "implementation": {"$ref": "#/$defs/stringList"},
+        "positive": {"$ref": "#/$defs/stringList"},
+        "negative": {"$ref": "#/$defs/stringList"},
+        "recovery": {"$ref": "#/$defs/stringList"}
+      },
+      "additionalProperties": false
+    },
+    "coverageRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter",
+        "status",
+        "spec_sections",
+        "requirements",
+        "planned",
+        "evidence"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "chapter": {"type": "string", "pattern": "^(0[0-9]|1[0-8])$"},
+        "status": {"enum": ["planned", "partial", "implemented", "verified"]},
+        "spec_sections": {"$ref": "#/$defs/stringList"},
+        "requirements": {"$ref": "#/$defs/stringList"},
+        "planned": {"$ref": "#/$defs/plannedEvidence"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

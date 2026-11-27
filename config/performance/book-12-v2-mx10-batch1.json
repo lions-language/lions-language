@@ -1,0 +1,83 @@
+{
+  "schema_id": "lions.performance.book-12-v2-mx10-batch-contract.v1",
+  "schema_version": 1,
+  "contract_id": "book-12-v2-mx10-production-generality-batch1",
+  "status": "frozen",
+  "frozen_at": "2026-09-10",
+  "baseline": {
+    "expanded_matrix_v1": "config/performance/book-12-expanded-matrix-v1.json",
+    "expanded_matrix_v1_sha256": "524749fac213530d757d0fd152e4d5306e1f6651e64bde4349c06c6a8e79c49d",
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "go_version": "go1.24.6"
+  },
+  "classification": "correctness-gate",
+  "performance_conclusion": false,
+  "production_bodies": [
+    "book12/coverage-matrix.V2MapUpdateExisting",
+    "book12/coverage-matrix.V2MapDelete",
+    "book12/coverage-matrix.V2MapClear",
+    "book12/coverage-matrix.V2MapIterDense",
+    "book12/coverage-matrix.V2MapIterSparse",
+    "book12/coverage-matrix.V2SliceAppendInPlace",
+    "book12/coverage-matrix.V2SliceGrowOnce",
+    "book12/coverage-matrix.V2SliceAppendVariadic",
+    "book12/coverage-matrix.V2SliceSelfAppend",
+    "book12/coverage-matrix.V2SlicePartialClear",
+    "book12/coverage-matrix.V2SliceLenCap"
+  ],
+  "axes": {
+    "map": {
+      "kernels": [
+        "map-update-existing",
+        "map-delete",
+        "map-clear",
+        "map-iter-dense",
+        "map-iter-sparse"
+      ],
+      "sizes": [0, 1, 8, 9, 64, 513]
+    },
+    "slice": {
+      "kernels": [
+        "slice-append-in-place",
+        "slice-grow-once",
+        "slice-append-variadic",
+        "slice-self-append",
+        "slice-partial-clear",
+        "slice-len-cap"
+      ],
+      "sizes": [4, 255, 256, 257, 512, 513]
+    }
+  },
+  "expected_case_count": 66,
+  "oracle": {
+    "implementations": ["lions-production", "go1.24.6", "independent-mathematical"],
+    "iterations_per_correctness_case": 1,
+    "post_growth_exact_capacity": "excluded-language-unspecified",
+    "explicit_capacity_semantics": [
+      "slice-append-in-place",
+      "slice-append-variadic",
+      "slice-self-append",
+      "slice-len-cap"
+    ]
+  },
+  "provider_relocations": {
+    "lions.rt.v1.map_clear": 1,
+    "lions.rt.v1.map_destroy_stack": 5,
+    "lions.rt.v2.map_length": 5,
+    "lions.rt.v2.map_make_stack": 5,
+    "lions.rt.v2.slice_make_pointer_free": 10,
+    "lions.rt.v3.map_range_next": 4,
+    "lions.rt.v6.map_assign_fast64_trusted": 6,
+    "lions.rt.v6.map_delete_fast64_trusted": 2,
+    "lions.rt.v6.map_lookup_fast64_trusted": 3,
+    "memmove": 3
+  },
+  "capability_probes": [
+    {
+      "id": "map-capacity-hint",
+      "status": "deferred-language-capability",
+      "expected_diagnostic": "executable HIR checked map make requires a scalar map type and no hint"
+    }
+  ],
+  "required_profiles": ["book-11-debug", "book-11-release", "book-11-sanitize"]
+}

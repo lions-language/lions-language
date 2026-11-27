@@ -1,0 +1,257 @@
+schema_version: 3
+status: source-compatibility-inventory-baseline
+
+baseline:
+  go_version: go1.24.6
+  go_commit: 7f36edc26d4e
+  primary_target: x86_64-unknown-linux-gnu
+  host_os: linux
+  source_compatibility_quantifier: >-
+    Every project that the pinned official go build or go test can process from
+    source for the primary target, given the same external native dependencies.
+
+generated_inventory:
+  summary: docs/compatibility/inventory/go1.24.6-linux-amd64.json
+  policy: config/compatibility/go1.24.6-linux-amd64-policy.json
+  generator: utils/compatibility/generate_go_inventory.py
+  inventory_sha256: bdc2ea3db5d89de4746adf735d99ee38b0b4f3501d323c65d4d5bda3957098bb
+  detailed_artifact: artifacts/quality/book-01/go1.24.6-linux-amd64-inventory.detail.json
+  regeneration_rule: fixed-source-clean-and-byte-identical
+
+status_vocabulary:
+  v1-required: release-blocking source or tool behavior
+  binary-incompatible: source rebuild supported but official Go binary rejected
+  target-inapplicable: not selected for the pinned target
+  post-v1-target: required only when that platform becomes a production target
+
+source_identity:
+  primary_extension: {value: .go, status: v1-required}
+  recommended_module_file: {value: lion.mod, status: v1-required, owner: book-09}
+  compatible_module_files:
+    go.mod: {status: v1-required, owner: book-09}
+    go.sum: {status: v1-required, owner: book-09}
+    go.work: {status: v1-required, owner: book-09}
+    vendor: {status: v1-required, owner: book-09}
+  module_precedence:
+    rule: lion.mod-is-authoritative-when-present
+    conflict_behavior: stable-diagnostic
+    mutation_of_go_manifests: forbidden
+  language_baseline: {value: go1.24, status: v1-required}
+  experiments: {value: disabled-by-default, status: v1-required}
+
+language_features:
+  lexical_elements: {scope: all-go1.24-spec-productions, status: v1-required, owner: book-02}
+  grammar: {scope: all-go1.24-spec-productions, status: v1-required, owner: book-02}
+  declarations_and_scope: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-03}
+  types_and_constants: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-03}
+  expressions_and_statements: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-03-and-book-04}
+  generics_and_type_sets: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-03-and-book-09}
+  defer_panic_recover: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-04-and-book-06}
+  goroutine_channel_select: {scope: all-go1.24-spec-rules, status: v1-required, owner: book-04-and-book-08}
+  unsafe: {scope: all-go1.24-public-api-and-specified-behavior, status: v1-required, owner: book-06-and-book-11}
+  unspecified_behavior:
+    scope: go1.24-spec-explicitly-unspecified
+    status: v1-required
+    owner: docs-spec
+    equivalence: any-result-permitted-by-go-spec
+
+source_kinds:
+  go_source: {status: v1-required, owner: book-02-through-book-21}
+  generated_go_source: {status: v1-required, owner: book-09}
+  go_assembly:
+    status: v1-required
+    owner: book-18
+    forms: [plan9-syntax, textflag.h, go_asm.h, abi-annotations]
+  cgo_source:
+    status: v1-required
+    owner: book-16
+    forms:
+      - import-C
+      - c-preamble
+      - c-source
+      - cxx-source
+      - objective-c-source
+      - native-header
+      - fortran-source
+      - preprocessed-assembly
+      - swig-source
+      - swig-cxx-source
+      - build-constrained-cgo-flags
+      - CFLAGS
+      - CPPFLAGS
+      - CXXFLAGS
+      - FFLAGS
+      - LDFLAGS
+      - pkg-config
+      - SRCDIR-expansion
+      - noescape
+      - nocallback
+  syso:
+    status: v1-required
+    owner: book-18
+    constraint: target-compatible-system-object
+
+compile_time_translation:
+  rule: converge-to-lions-native-contract-before-code-generation
+  forbidden_runtime_mechanisms:
+    - compatibility-interpreter
+    - compatibility-only-dynamic-dispatch
+    - persistent-go-runtime-adapter
+    - compatibility-only-wrapper-when-eliminable
+  allowed_semantic_costs:
+    - c-abi-marshalling
+    - pinning-and-root-registration
+    - scheduler-foreign-transition
+    - callback-thread-attachment
+  zero_compatibility_tax_evidence:
+    - identical-canonical-mir-or-lowered-ir
+    - performance-ratio-ci95-lower-bound-at-least-0.99
+  owner: book-16-through-book-23
+
+directives:
+  source_and_build:
+    go_build: {status: v1-required, owner: book-02-and-book-09}
+    legacy_plus_build: {status: v1-required, owner: book-02-and-book-09}
+    line: {status: v1-required, owner: book-02}
+    go_embed: {status: v1-required, owner: book-09-and-book-21}
+    go_generate: {status: v1-required, owner: book-09-and-book-22, note: lion-generate-accepts-go-generate-form}
+    go_debug: {status: v1-required, owner: book-09}
+    go_binary_only_package:
+      status: binary-incompatible
+      owner: book-09
+      note: removed-go-build-workflow-requires-rejected-go-binary-artifact
+    go_wasmimport: {status: target-inapplicable, owner: post-v1-wasm-target}
+    go_wasmexport: {status: target-inapplicable, owner: post-v1-wasm-target}
+  symbol_and_codegen:
+    go_linkname: {status: v1-required, owner: book-18, mapping: lions-symbol-alias-and-visibility-contract}
+    go_noescape: {status: v1-required, owner: book-18, mapping: verified-escape-effect-contract}
+    go_nosplit: {status: v1-required, owner: book-18, mapping: verified-stack-check-policy}
+    go_noinline: {status: v1-required, owner: book-18}
+    go_norace: {status: v1-required, owner: book-18}
+    go_nocheckptr: {status: v1-required, owner: book-18}
+    go_registerparams: {status: v1-required, owner: book-18}
+    go_nointerface: {status: v1-required, owner: book-18}
+    go_notinheap_legacy:
+      status: v1-required
+      owner: book-22
+      mapping: gccgo-importer-test-fixture-not-current-gc-pragma
+  runtime_and_gc:
+    go_systemstack: {status: v1-required, owner: book-18}
+    go_nowritebarrier: {status: v1-required, owner: book-18}
+    go_nowritebarrierrec: {status: v1-required, owner: book-18}
+    go_yeswritebarrierrec: {status: v1-required, owner: book-18}
+    go_uintptrescapes: {status: v1-required, owner: book-18}
+    go_uintptrkeepalive: {status: v1-required, owner: book-18}
+  ffi:
+    go_cgo_unsafe_args: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_import_dynamic: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_import_static: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_export_dynamic: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_export_static: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_dynamic_linker: {status: v1-required, owner: book-16-and-book-18}
+    go_cgo_ldflag: {status: v1-required, owner: book-16-and-book-18}
+  inventory_rule:
+    status: v1-required
+    source: go1.24.6-cmd-compile-internal-noder
+    unknown_directive_behavior: match-pinned-go-context; ignore-as-comment-where-go-accepts-and-diagnose-where-go-rejects
+    validation: every-known-go1.24.6-directive-must-have-a-manifest-entry
+
+stdlib_policy:
+  default_status: v1-required
+  owner: books-10-through-21
+  public_api_reference:
+    directory: go-compiler-research/workspace/go/api
+    files: go1.txt-through-go1.24.txt
+    rule: frozen-api-ledger-for-linux-amd64-cgo-0-and-1; except-records-reported-separately
+    actual_exported_api_owner: book-10-cmd-api-walker-equivalent
+  source_inventory:
+    directory: go-compiler-research/workspace/go/src
+    inclusion: every-standard-library-package-selected-by-go-list-std-for-primary-target
+    internal_packages: required-when-needed-to-build-public-stdlib-and-tools
+    command_packages: classified-separately-under-toolchain
+    environment:
+      GOROOT: pinned-go1.24.6-source-tree
+      GO111MODULE: off-for-goroot-inventory
+      GOOS: linux
+      GOARCH: amd64
+      CGO_ENABLED: [0, 1]
+      GOEXPERIMENT: default
+  exceptions:
+    platform_specific_non_linux_packages: {status: target-inapplicable}
+    packages_requiring_other_production_targets: {status: post-v1-target}
+  special_packages:
+    reflect: {status: v1-required}
+    runtime: {status: v1-required}
+    unsafe: {status: v1-required}
+    syscall: {status: v1-required}
+    plugin:
+      status: v1-required
+      owner: book-21
+      artifact_abi: lions-plugin-abi
+      go_plugin_binary: binary-incompatible
+
+module_and_workspace:
+  module_graph: {status: v1-required, owner: book-09}
+  minimal_version_selection: {status: v1-required, owner: book-09}
+  replace_exclude_retract: {status: v1-required, owner: book-09}
+  checksum_database: {status: v1-required, owner: book-09}
+  proxy_direct_goproxy_compatible_fetch: {status: v1-required, owner: book-09}
+  vendor_and_offline: {status: v1-required, owner: book-09}
+  private_module_auth_inputs: {status: v1-required, owner: book-09}
+
+toolchain_source_compatibility:
+  go_source_distribution:
+    standard_library_packages: {status: v1-required, owner: books-10-through-21}
+    buildable_cmd_packages: {status: v1-required, owner: book-22}
+    buildable_internal_packages: {status: v1-required, owner: books-10-through-22}
+    rule: every-package-the-pinned-go-tool-can-build-from-the-pinned-source-tree-for-primary-target
+  commands:
+    build: {status: v1-required}
+    test: {status: v1-required}
+    run: {status: v1-required}
+    install: {status: v1-required}
+    generate: {status: v1-required}
+    list: {status: v1-required}
+    env: {status: v1-required}
+    mod: {status: v1-required}
+    work: {status: v1-required}
+    vet: {status: v1-required, owner: book-22}
+  generate_command_compatibility:
+    leading_go_command:
+      status: v1-required
+      mapping: rewrite-to-lion-in-generated-action-plan-without-mutating-source
+    source_built_generators: {status: v1-required, owner: book-09-and-book-22}
+  build_modes:
+    default: {status: v1-required, owner: book-09}
+    exe: {status: v1-required, owner: book-09}
+    archive: {status: v1-required, owner: book-09}
+    c_archive: {status: v1-required, owner: book-16-and-book-18}
+    c_shared: {status: v1-required, owner: book-16-and-book-18}
+    shared: {status: v1-required, owner: book-18}
+    plugin: {status: v1-required, owner: book-18, artifact_abi: lions-plugin-abi}
+    pie: {status: v1-required, owner: book-18}
+  behavior_equivalence:
+    rule: source-level-workflow-and-observable-result
+    exact-go-cache-layout: not-required
+    exact-go-diagnostic-text: not-required
+    exact-go-build-id: not-required
+
+toolchain_binary_compatibility:
+  go_compiler_object:
+    status: binary-incompatible
+    diagnostic: LION-E-GO-BINARY-INCOMPATIBLE
+    excludes: target-compatible-syso-external-native-object
+  go_archive: {status: binary-incompatible, diagnostic: LION-E-GO-BINARY-INCOMPATIBLE}
+  go_export_data: {status: binary-incompatible, diagnostic: LION-E-GO-BINARY-INCOMPATIBLE}
+  go_build_cache: {status: binary-incompatible, diagnostic: LION-E-GO-BINARY-INCOMPATIBLE}
+  go_runtime_abi: {status: binary-incompatible, diagnostic: LION-E-GO-BINARY-INCOMPATIBLE}
+  go_plugin_binary: {status: binary-incompatible, diagnostic: LION-E-GO-BINARY-INCOMPATIBLE}
+
+validation:
+  unclassified_difference_budget: 0
+  missing_required_test_budget: 0
+  unclassified_skip_budget: 0
+  silent_go_toolchain_fallback: forbidden
+  compatibility_report_owner: book-22-and-book-23
+  performance_gate: docs/performance/benchmark-manifest.yaml
+  scope_reduction_requires_charter_approval: true

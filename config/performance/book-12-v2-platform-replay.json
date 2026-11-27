@@ -1,0 +1,33 @@
+{
+  "schema_id": "lions.performance.book-12-v2-platform-replay.v1",
+  "schema_version": 1,
+  "plan_id": "book-12-expanded-matrix-v2",
+  "classification": "registered-exclusive-and-hardware-replay",
+  "shared_host_results_accepted": false,
+  "long_run": {
+    "durations_seconds": [60, 600],
+    "families": ["scheduler", "channel", "map", "slice", "gc", "build", "startup"],
+    "phases": ["steady", "burst", "idle"],
+    "processor_counts": [1, 2, 4, 8],
+    "independent_process_repetitions": 15,
+    "minimum_raw_windows": 1000,
+    "required_oracles": ["checksum", "wake-loss", "deadlock", "rss-drift", "live-heap-drift", "p99.9", "max"]
+  },
+  "platforms": {
+    "x86_64": {
+      "required_events": ["cycles", "instructions", "branches", "cache-misses", "context-switches", "page-faults"],
+      "partial_event_group_accepted": false
+    },
+    "arm64": {
+      "native_runner_required": true,
+      "simulation_accepted": false
+    },
+    "numa": {
+      "minimum_nodes": 2,
+      "cpu_and_memory_binding_required": true,
+      "unbound_data_accepted": false
+    }
+  },
+  "runner": "utils/performance/run_book12_steady_platform_matrix.py",
+  "authority": "Book 24 registered performance runner"
+}

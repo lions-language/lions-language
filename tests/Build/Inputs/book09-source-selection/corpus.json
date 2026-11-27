@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "book09-source-selection-input-v1",
+  "status": "locked-input-contract",
+  "activation_slice": "S1",
+  "oracle": "go1.24.6 go/build and go list -json",
+  "planned_dimensions": [
+    "goos-goarch-suffix",
+    "go-build-expression",
+    "legacy-plus-build",
+    "normal-internal-external-test",
+    "embed-and-provider-inputs",
+    "path-and-case-security"
+  ],
+  "generated_evidence": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-07-soak-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "classification", "required_seconds", "requested_seconds",
+    "elapsed_seconds", "started_at", "finished_at", "iterations", "workload_runs",
+    "correctness_failures", "crashes_or_timeouts", "gating_passed"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-07-soak-v1"},
+    "classification": {"type": "string"},
+    "required_seconds": {"const": 7200},
+    "requested_seconds": {"type": "integer", "minimum": 1},
+    "elapsed_seconds": {"type": "number", "minimum": 0},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "iterations": {"type": "integer", "minimum": 1},
+    "workload_runs": {"type": "integer", "minimum": 1},
+    "correctness_failures": {"const": 0},
+    "crashes_or_timeouts": {"const": 0},
+    "gating_passed": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

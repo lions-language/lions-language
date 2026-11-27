@@ -1,0 +1,468 @@
+{
+  "schema_id": "lions.performance.book-12-expanded-matrix-plan.v1",
+  "schema_version": 1,
+  "plan_id": "book-12-expanded-matrix-v1",
+  "status": "in-progress",
+  "artifact_root": "out/book-12-optimization/matrix-expansion-20260909",
+  "go_baseline": {
+    "version": "go1.24.6",
+    "revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"
+  },
+  "protocol": {
+    "classification": "shared-host-trend",
+    "micro_samples": 15,
+    "process_samples": 20,
+    "bootstrap_resamples": 10000,
+    "confidence_level": 0.95,
+    "lower_is_better_ci_upper": 0.7692307692307692,
+    "higher_is_better_ci_lower": 1.3,
+    "performance_conclusion": false
+  },
+  "allowed_result_statuses": [
+    "planned",
+    "pass",
+    "measured-fail",
+    "diagnostic",
+    "deferred",
+    "invalid"
+  ],
+  "seed_evidence": [
+    {
+      "id": "m01-fresh-process-final",
+      "path": "out/book-12-optimization/m01-blocking-20260908/matrix-final/report.json",
+      "expected_schema_id": "lions.performance.book-12-scheduler-coverage-matrix.v1",
+      "role": "historical-diagnostic"
+    },
+    {
+      "id": "m02-m04-production-final",
+      "path": "out/book-12-optimization/m04-managed-fallback-20260908/production-matrix-final/report.json",
+      "expected_schema_id": "lions.performance.book-12-production-coverage-matrix.v1",
+      "role": "historical-diagnostic"
+    },
+    {
+      "id": "m03-incremental-paired-final",
+      "path": "out/book-12-optimization/m03-incremental-20260909/paired-matrix-final/report.json",
+      "expected_schema_id": "lions.performance.book-12-incremental-build-paired.v1",
+      "role": "historical-diagnostic"
+    },
+    {
+      "id": "m05-startup-phase-final",
+      "path": "out/book-12-optimization/m05-startup-20260909/phase-profile-final-v2/report.json",
+      "expected_schema_id": "lions.performance.book-12-startup-phase-profile.v1",
+      "role": "historical-diagnostic"
+    },
+    {
+      "id": "book12-frozen-final",
+      "path": "artifacts/performance/book-12-core-runtime-optimization/report.json",
+      "expected_schema_id": "lions.performance.book-12-final-report.v1",
+      "role": "frozen-prerequisite"
+    }
+  ],
+  "families": [
+    {
+      "id": "scheduler-scaling",
+      "work_package": "MX01",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "throughput-op-s", "fairness", "wake-loss"],
+      "axes": {
+        "p": ["1", "2", "4", "8"],
+        "g": ["256", "4096"],
+        "mode": ["yield", "runnext-yield", "short-compute", "local-spawn", "global-overflow", "cross-p-ready", "steal-heavy"]
+      },
+      "runner": "utils/performance/run_book12_scheduler_scaling_matrix.py"
+    },
+    {
+      "id": "channel-topology",
+      "work_package": "MX01",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "throughput-op-s", "wake-loss"],
+      "axes": {
+        "topology": ["1x1", "4x4", "8x8"],
+        "capacity": ["0", "1", "16", "64"],
+        "payload": ["scalar-8", "struct-64", "pointer"]
+      },
+      "runner": "utils/performance/run_book12_channel_topology_matrix.py"
+    },
+    {
+      "id": "channel-blocked-queues",
+      "work_package": "MX01",
+      "equivalence": "diagnostic-until-go-blocked-depth-observable",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "wake-loss", "deadlock"],
+      "axes": {
+        "waiter": ["sender", "receiver"],
+        "count": ["4", "8"],
+        "event": ["wake", "close"]
+      },
+      "runner": "utils/performance/run_book12_channel_blocked_matrix.py"
+    },
+    {
+      "id": "channel-close-race",
+      "work_package": "MX01",
+      "equivalence": "diagnostic-status-vs-go-panic",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "panic-oracle", "deadlock"],
+      "axes": {
+        "race": ["send-close", "receive-close", "send-receive-close"],
+        "capacity": ["0", "16"]
+      },
+      "runner": "utils/performance/run_book12_channel_close_race_matrix.py"
+    },
+    {
+      "id": "select-width-readiness",
+      "work_package": "MX01",
+      "equivalence": "strict-ready-diagnostic-blocked-controller",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "selection-fairness", "wake-loss"],
+      "axes": {
+        "cases": ["2", "4", "8", "16"],
+        "readiness": ["one-ready", "all-ready", "mostly-blocked"]
+      },
+      "runner": "utils/performance/run_book12_select_width_matrix.py"
+    },
+    {
+      "id": "timer-lifecycle",
+      "work_package": "MX01",
+      "equivalence": "diagnostic-until-topology-audited",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "deadline-error", "wake-loss"],
+      "axes": {
+        "p": ["1", "4"],
+        "operation": ["due", "cancel", "reset", "select-timeout"]
+      },
+      "runner": "utils/performance/run_book12_timer_lifecycle_matrix.py"
+    },
+    {
+      "id": "pointer-map-active-gc",
+      "work_package": "MX02",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "root-oracle", "finalizer-oracle"],
+      "axes": {
+        "key": ["pointer", "interface-pointer"],
+        "value": ["pointer", "interface-pointer"],
+        "gc": ["idle", "mark-active"]
+      },
+      "runner": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "pointer-slice-active-gc",
+      "work_package": "MX02",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "root-oracle", "alias-oracle"],
+      "axes": {
+        "operation": ["append", "copy-forward", "copy-backward", "copy-self", "clear"],
+        "gc": ["idle", "mark-active"]
+      },
+      "runner": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "automatic-gc",
+      "work_package": "MX03",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["mutator-wall-ns", "throughput-op-s", "pause-p99-ns", "collection-count"],
+      "axes": {
+        "allocators": ["1", "4", "8"],
+        "live_set": ["small", "medium", "large"]
+      },
+      "runner": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "concurrent-gc-mutation",
+      "work_package": "MX03",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["mutator-wall-ns", "pause-p99-ns", "assist-count", "root-oracle"],
+      "axes": {
+        "allocators": ["1", "4"],
+        "live_set": ["small", "medium", "large"],
+        "mutation": ["pointer-replace", "map-write", "slice-write"]
+      },
+      "runner": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "gc-assist-pressure",
+      "work_package": "MX03",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["mutator-wall-ns", "assist-time-ns", "pause-p99-ns"],
+      "axes": {
+        "allocators": ["1", "4"],
+        "pressure": ["medium", "high"]
+      },
+      "runner": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "map-int-cardinality",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "grow-count"],
+      "axes": {
+        "size": ["0", "1", "8", "9", "64", "1024"],
+        "operation": ["hit", "miss", "churn"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-grow-threshold",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "grow-count"],
+      "axes": {
+        "transition": ["7-to-8", "8-to-9", "15-to-16", "16-to-17", "63-to-64", "64-to-65"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-string-shape",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "hash-bytes"],
+      "axes": {
+        "size": ["8", "64", "1024"],
+        "key": ["short", "long", "shared-prefix"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-float-semantics",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "lookup-oracle", "delete-oracle"],
+      "axes": {
+        "key": ["positive-zero", "negative-zero", "nan"],
+        "operation": ["lookup", "delete"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-wide-key-value",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "bytes-copied"],
+      "axes": {
+        "shape": ["padded-key", "wide-key", "wide-value", "wide-key-value"],
+        "size": ["8", "64"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-interface-polymorphism",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "lookup-oracle"],
+      "axes": {
+        "shape": ["monomorphic", "polymorphic"],
+        "size": ["64", "1024"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "map-collision-corpus",
+      "work_package": "MX04",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "probe-count", "lookup-oracle"],
+      "axes": {
+        "collision": ["low", "high"],
+        "size": ["64", "1024"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "slice-size-class",
+      "work_package": "MX05",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "allocations-op", "capacity-oracle"],
+      "axes": {
+        "operation": ["prealloc", "grow", "multiappend"],
+        "bytes": ["4095", "4096", "4097", "16384", "32768", "32769", "65536"],
+        "element": ["scalar", "pointer", "struct"],
+        "escape": ["no", "yes"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "slice-copy-overlap",
+      "work_package": "MX05",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "bytes-copied", "alias-oracle"],
+      "axes": {
+        "overlap": ["none", "source-before-destination", "destination-before-source", "full"],
+        "bytes": ["4096", "32768", "65536"],
+        "element": ["scalar", "pointer", "struct"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "slice-clear-shape",
+      "work_package": "MX05",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["latency-ns-op", "bytes-cleared", "root-oracle"],
+      "axes": {
+        "bytes": ["4096", "16384", "32768", "65536"],
+        "element": ["scalar", "pointer", "struct"],
+        "escape": ["no", "yes"]
+      },
+      "runner": "utils/performance/run_book12_map_slice_shape_matrix.py"
+    },
+    {
+      "id": "build-graph-scale",
+      "work_package": "MX06",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 20,
+      "primary_metrics": ["wall-ns", "cpu-ns", "max-rss-bytes", "rebuild-closure", "output-digest"],
+      "axes": {
+        "packages": ["50", "500"],
+        "topology": ["wide", "deep"],
+        "generic": ["no", "yes"],
+        "jobs": ["1", "host"],
+        "edit": ["clean", "exact", "leaf", "stable-abi", "abi-breaking"]
+      },
+      "runner": "utils/performance/run_book12_build_scale_matrix.py"
+    },
+    {
+      "id": "build-concurrent-processes",
+      "work_package": "MX06",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 20,
+      "primary_metrics": ["wall-ns", "cpu-ns", "max-rss-bytes", "cache-integrity"],
+      "axes": {
+        "packages": ["50", "500"],
+        "topology": ["wide", "deep"],
+        "processes": ["2"]
+      },
+      "runner": "utils/performance/run_book12_build_scale_matrix.py"
+    },
+    {
+      "id": "build-cache-safety",
+      "work_package": "MX06",
+      "equivalence": "correctness-guard",
+      "initial_status": "planned",
+      "min_samples": 1,
+      "primary_metrics": ["fail-closed", "output-digest", "rebuild-closure"],
+      "axes": {
+        "event": ["eviction", "tool-metadata-change", "tool-content-change", "cache-corruption", "tag-change", "test-mode", "target-change"]
+      },
+      "runner": "utils/performance/run_book12_build_scale_matrix.py"
+    },
+    {
+      "id": "startup-scale-warm",
+      "work_package": "MX07",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 20,
+      "primary_metrics": ["wall-ns", "cpu-ns", "max-rss-bytes", "phase-breakdown"],
+      "axes": {
+        "workload": ["minimal", "correctness"],
+        "metadata": ["small", "medium", "large"],
+        "modules": ["1", "16", "128"],
+        "mode": ["embedded", "external"]
+      },
+      "runner": "utils/performance/run_book12_startup_scale_matrix.py"
+    },
+    {
+      "id": "startup-scale-cold-cache",
+      "work_package": "MX07",
+      "equivalence": "strict-exclusive-runner",
+      "initial_status": "deferred",
+      "defer_reason": "requires exclusive/root runner with controlled page-cache reset",
+      "min_samples": 20,
+      "primary_metrics": ["wall-ns", "major-faults", "phase-breakdown"],
+      "axes": {
+        "workload": ["minimal", "correctness"],
+        "metadata": ["small", "medium", "large"],
+        "mode": ["embedded", "external"]
+      },
+      "runner": "utils/performance/run_book12_startup_scale_matrix.py"
+    },
+    {
+      "id": "steady-state-tail",
+      "work_package": "MX08",
+      "equivalence": "strict",
+      "initial_status": "planned",
+      "min_samples": 15,
+      "primary_metrics": ["throughput-op-s", "p99.9-ns", "max-ns", "rss-drift", "live-heap-drift"],
+      "axes": {
+        "family": ["scheduler", "channel", "map", "slice", "gc", "build", "startup"],
+        "duration_seconds": ["60"]
+      },
+      "runner": "utils/performance/run_book12_steady_platform_matrix.py"
+    },
+    {
+      "id": "x86-perf-counters",
+      "work_package": "MX08",
+      "equivalence": "diagnostic",
+      "initial_status": "planned",
+      "min_samples": 5,
+      "primary_metrics": ["cycles", "instructions", "branches", "cache-misses", "context-switches", "page-faults"],
+      "axes": {
+        "family": ["scheduler", "channel", "map", "slice", "gc", "build", "startup"]
+      },
+      "runner": "utils/performance/run_book12_steady_platform_matrix.py"
+    },
+    {
+      "id": "arm64-replay",
+      "work_package": "MX08",
+      "equivalence": "strict-exclusive-runner",
+      "initial_status": "deferred",
+      "defer_reason": "current host is x86_64; requires native ARM64 reference runner",
+      "min_samples": 20,
+      "primary_metrics": ["latency-ns-op", "throughput-op-s", "cpu-ns", "max-rss-bytes"],
+      "axes": {
+        "family": ["scheduler", "channel", "map", "slice", "gc", "build", "startup"]
+      },
+      "runner": "utils/performance/run_book12_steady_platform_matrix.py"
+    },
+    {
+      "id": "numa-local-remote",
+      "work_package": "MX08",
+      "equivalence": "strict-exclusive-runner",
+      "initial_status": "deferred",
+      "defer_reason": "requires a registered multi-node NUMA reference runner and binding policy",
+      "min_samples": 20,
+      "primary_metrics": ["latency-ns-op", "throughput-op-s", "remote-accesses", "numa-migrations"],
+      "axes": {
+        "family": ["scheduler", "channel", "map", "slice", "gc"],
+        "placement": ["local", "remote"]
+      },
+      "runner": "utils/performance/run_book12_steady_platform_matrix.py"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/quality/book-11-checkpoint-report-v1.schema.json",
+  "title": "Lions Book 11 final trend checkpoint report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id", "schema_version", "report_id", "generated_from_completed_at_utc",
+    "target", "go_baseline", "book10_prerequisite", "input", "result_classification",
+    "authority", "series", "family_summary", "dispositions", "open_dispositions",
+    "correctness_mismatches", "invalid_samples", "excluded_samples",
+    "performance_conclusion", "book_tag", "gating_passed", "trend_checkpoint_passed",
+    "summary_sha256"
+  ],
+  "properties": {
+    "schema_id": {"const": "lions.performance.book-11-checkpoint-report.v1"},
+    "schema_version": {"const": 1},
+    "report_id": {"const": "book-11-final-report-v1"},
+    "generated_from_completed_at_utc": {"type": "string", "minLength": 1},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "go_baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "revision"],
+      "properties": {
+        "version": {"const": "go1.24.6"},
+        "revision": {"const": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"}
+      }
+    },
+    "book10_prerequisite": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "report_id", "book_tag", "gating_passed"],
+      "properties": {
+        "path": {"const": "artifacts/quality/book-10/report.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "report_id": {"const": "book-10-final-report-v2"},
+        "book_tag": {"const": "book-10-final"},
+        "gating_passed": {"const": true}
+      }
+    },
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "id", "source_path", "source_sha256", "operation_contract", "checksums"],
+      "properties": {
+        "path": {"const": "config/performance/book-11-core-input.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "id": {"const": "book-11-core-input-v1"},
+        "source_path": {"const": "tests/Stdlib/Inputs/book10_core_capsules.go"},
+        "source_sha256": {"const": "6f7dd50d4b8220c2fec04c309e68274285d5c7d0125959a8a6e6fe6ab65efd65"},
+        "operation_contract": {"const": "book10-core-operations-v2"},
+        "checksums": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": {"type": "integer"}
+        }
+      }
+    },
+    "result_classification": {"const": "trend-only"},
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authoritative_release_replay_required", "reference_machine_registered", "qualification_reasons", "deferred_gap", "deferred_to_book"],
+      "properties": {
+        "authoritative_release_replay_required": {"const": true},
+        "reference_machine_registered": {"const": false},
+        "qualification_reasons": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "deferred_gap": {"const": "G11-006"},
+        "deferred_to_book": {"const": 24}
+      }
+    },
+    "series": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {"$ref": "#/$defs/series"}
+    },
+    "family_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["required", "captured", "families"],
+      "properties": {
+        "required": {"const": 5},
+        "captured": {"const": 5},
+        "families": {
+          "type": "array", "minItems": 5, "maxItems": 5,
+          "items": {"enum": ["slice", "map", "gc", "scheduler", "compiler-artifact"]}
+        }
+      }
+    },
+    "dispositions": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "items": {"$ref": "#/$defs/disposition"}
+    },
+    "open_dispositions": {"const": 5},
+    "correctness_mismatches": {"const": 0},
+    "invalid_samples": {"const": 0},
+    "excluded_samples": {"const": 0},
+    "performance_conclusion": {"const": false},
+    "book_tag": {"const": "book-11-final"},
+    "gating_passed": {"const": true},
+    "trend_checkpoint_passed": {"const": true},
+    "summary_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "confidence_interval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["level", "lower", "upper", "method", "resamples", "prng", "seed"],
+      "properties": {
+        "level": {"const": 0.95},
+        "lower": {"type": "number"},
+        "upper": {"type": "number"},
+        "method": {"const": "percentile-bootstrap-of-median"},
+        "resamples": {"const": 10000},
+        "prng": {"const": "xorshift64star-v1"},
+        "seed": {"type": "integer", "minimum": 0}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": ["id", "metric", "numerator_variant", "denominator_variant", "median", "p95", "median_confidence_interval"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "metric": {"type": "string", "minLength": 1},
+        "numerator_variant": {"const": "lions-production-o2"},
+        "denominator_variant": {"const": "official-go1.24.6"},
+        "median": {"type": "number"},
+        "p95": {"type": "number"},
+        "median_confidence_interval": {"$ref": "#/$defs/confidence_interval"}
+      }
+    },
+    "observation": {
+      "allOf": [
+        {"$ref": "#/$defs/comparison"},
+        {
+          "type": "object",
+          "required": ["series"],
+          "properties": {"series": {"type": "string", "minLength": 1}}
+        }
+      ]
+    },
+    "series": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "id", "family", "path", "plan_id", "result_classification",
+        "performance_conclusion_allowed", "valid_samples_per_variant", "warmups_per_variant",
+        "invalid_samples", "excluded_samples", "analysis_sha256", "summary_sha256",
+        "raw_sample_set_sha256", "comparisons"
+      ],
+      "properties": {
+        "id": {"enum": ["slice", "map", "gc", "scheduler", "compiler-clean", "compiler-warm", "startup"]},
+        "family": {"enum": ["slice", "map", "gc", "scheduler", "compiler-artifact"]},
+        "path": {"type": "string", "minLength": 1},
+        "plan_id": {"type": "string", "minLength": 1},
+        "result_classification": {"const": "trend-only"},
+        "performance_conclusion_allowed": {"const": false},
+        "valid_samples_per_variant": {"enum": [20, 30]},
+        "warmups_per_variant": {"enum": [0, 2]},
+        "invalid_samples": {"const": 0},
+        "excluded_samples": {"const": 0},
+        "analysis_sha256": {"$ref": "#/$defs/sha256"},
+        "summary_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_sample_set_sha256": {"$ref": "#/$defs/sha256"},
+        "comparisons": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/comparison"}}
+      }
+    },
+    "disposition": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "id", "family", "category", "evidence", "trigger", "profile_kind",
+        "profile_evidence", "hypothesis", "owner", "optimization_book", "rerun_set", "latest_closure_book",
+        "status", "observations"
+      ],
+      "properties": {
+        "id": {"enum": ["G11-P001", "G11-P002", "G11-P003", "G11-P004", "G11-P005"]},
+        "family": {"enum": ["slice", "map", "scheduler", "compiler-artifact"]},
+        "category": {"enum": ["architecture-regression", "threshold-review"]},
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "trigger": {"type": "string", "minLength": 1},
+        "profile_kind": {"type": "string", "minLength": 1},
+        "profile_evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "hypothesis": {"type": "string", "minLength": 1},
+        "owner": {"type": "string", "minLength": 1},
+        "optimization_book": {"const": 12},
+        "rerun_set": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "latest_closure_book": {"const": 24},
+        "status": {"const": "open-book12-optimization-book24-authoritative-rerun-required"},
+        "observations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/observation"}}
+      }
+    }
+  }
+}

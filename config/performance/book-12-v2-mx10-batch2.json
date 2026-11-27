@@ -1,0 +1,86 @@
+{
+  "schema_id": "lions.performance.book-12-v2-mx10-batch-contract.v1",
+  "schema_version": 1,
+  "contract_id": "book-12-v2-mx10-type-escape-batch2",
+  "status": "frozen",
+  "frozen_at": "2026-09-10",
+  "baseline": {
+    "batch1": "config/performance/book-12-v2-mx10-batch1.json",
+    "batch1_sha256": "ff87d612d0fa5fa4502cf01d68629905e2b53f548417d97637157b8a4f2a9803",
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "go_version": "go1.24.6"
+  },
+  "classification": "correctness-gate",
+  "performance_conclusion": false,
+  "axes": {
+    "production_map_types": {
+      "kernels": [
+        "map-string-mixed",
+        "map-pair-mixed",
+        "map-interface-mixed",
+        "map-pointer-local"
+      ],
+      "sizes": [0, 1, 8, 9, 64, 513],
+      "expected_cases": 24
+    },
+    "production_pointer_slice": {
+      "operations": ["store", "copy-overlap", "partial-clear"],
+      "gc_phase": "black-destination-active-mark",
+      "expected_cases": 3
+    },
+    "production_map_escape": {
+      "shape": "map[interface{}]int-with-pointer-key",
+      "escape": "returned-and-module-rooted",
+      "operations": ["lookup", "delete", "clear"],
+      "expected_cases": 1
+    }
+  },
+  "expected_pass_cases": 28,
+  "type_provider_relocations": {
+    "lions.rt.v0.allocate": 1,
+    "lions.rt.v1.map_delete": 4,
+    "lions.rt.v1.map_destroy_stack": 4,
+    "lions.rt.v2.map_length": 4,
+    "lions.rt.v2.map_make_stack": 4,
+    "lions.rt.v3.map_assign": 1,
+    "lions.rt.v3.map_range_next": 8,
+    "lions.rt.v4.map_assign_interface": 2,
+    "lions.rt.v4.map_assign_regular": 2,
+    "lions.rt.v4.map_lookup_interface": 1,
+    "lions.rt.v4.map_lookup_regular": 1,
+    "lions.rt.v6.map_assign_faststr_trusted": 3,
+    "lions.rt.v6.map_lookup_faststr_trusted": 3
+  },
+  "pointer_slice_provider_relocations": {
+    "lions.rt.v0.typed_copy": 1,
+    "lions.rt.v1.slice_clear": 1,
+    "lions.rt.v1.slice_copy": 1
+  },
+  "capability_probes": [
+    {
+      "id": "pointer-slice-make",
+      "status": "deferred-language-capability",
+      "expected_diagnostic": "executable HIR make only supports checked scalar slices, scalar maps, and channels"
+    },
+    {
+      "id": "interface-slice-make",
+      "status": "deferred-language-capability",
+      "expected_diagnostic": "executable HIR scalar backend cannot represent signature for V2InterfaceSliceMake"
+    },
+    {
+      "id": "nested-map-container",
+      "status": "deferred-language-capability",
+      "expected_diagnostic": "executable HIR scalar backend cannot represent local outer"
+    },
+    {
+      "id": "nested-slice-container",
+      "status": "deferred-language-capability",
+      "expected_diagnostic": "executable HIR scalar backend cannot represent local outer"
+    }
+  ],
+  "required_regressions": [
+    "pointer-slice-index-store-active-mark-write-barrier",
+    "pointer-value-map-delete-provider-layout-consistency"
+  ],
+  "required_profiles": ["book-11-debug", "book-11-release", "book-11-sanitize"]
+}

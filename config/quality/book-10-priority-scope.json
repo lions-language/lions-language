@@ -1,0 +1,3462 @@
+{
+  "bootstrap_digest": "f897667175bae6f93c604775f4625d5f4b59040c4fe92a6027e251bb9ee8db57",
+  "deferred_packages": [
+    {
+      "class": "archive-media-template-format",
+      "import_path": "archive/tar",
+      "provider_count": 0,
+      "required_api_records": 85
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "archive/zip",
+      "provider_count": 0,
+      "required_api_records": 78
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "compress/bzip2",
+      "provider_count": 0,
+      "required_api_records": 3
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "compress/flate",
+      "provider_count": 0,
+      "required_api_records": 38
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "compress/gzip",
+      "provider_count": 0,
+      "required_api_records": 33
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "compress/lzw",
+      "provider_count": 0,
+      "required_api_records": 15
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "compress/zlib",
+      "provider_count": 0,
+      "required_api_records": 25
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "container/ring",
+      "provider_count": 0,
+      "required_api_records": 10
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto",
+      "provider_count": 0,
+      "required_api_records": 56
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/aes",
+      "provider_count": 0,
+      "required_api_records": 5
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/cipher",
+      "provider_count": 0,
+      "required_api_records": 37
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/des",
+      "provider_count": 0,
+      "required_api_records": 6
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/dsa",
+      "provider_count": 0,
+      "required_api_records": 24
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/ecdh",
+      "provider_count": 0,
+      "required_api_records": 19
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/ecdsa",
+      "provider_count": 0,
+      "required_api_records": 30
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/ed25519",
+      "provider_count": 0,
+      "required_api_records": 24
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/elliptic",
+      "provider_count": 0,
+      "required_api_records": 43
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/fips140",
+      "provider_count": 0,
+      "required_api_records": 1
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/hkdf",
+      "provider_count": 0,
+      "required_api_records": 3
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/hmac",
+      "provider_count": 0,
+      "required_api_records": 2
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/boring",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/boring/bbig",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/boring/bcache",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/boring/sig",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/cryptotest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/entropy",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/aes",
+      "provider_count": 5,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/aes/gcm",
+      "provider_count": 3,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/alias",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/bigmod",
+      "provider_count": 3,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/check",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/check/checktest",
+      "provider_count": 3,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/drbg",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/ecdh",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/ecdsa",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/ed25519",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/edwards25519",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/edwards25519/field",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/hkdf",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/hmac",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/mlkem",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/nistec",
+      "provider_count": 3,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/nistec/fiat",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/pbkdf2",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/rsa",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/sha256",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/sha3",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/sha512",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/ssh",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/subtle",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/tls12",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140/tls13",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140deps",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140deps/byteorder",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140deps/cpu",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140deps/godebug",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140hash",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140only",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/fips140test",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/hpke",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/impl",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/randutil",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/sysrand",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/internal/sysrand/internal/seccomp",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/md5",
+      "provider_count": 2,
+      "required_api_records": 6
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/mlkem",
+      "provider_count": 0,
+      "required_api_records": 32
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/pbkdf2",
+      "provider_count": 0,
+      "required_api_records": 1
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/rand",
+      "provider_count": 1,
+      "required_api_records": 5
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/rc4",
+      "provider_count": 0,
+      "required_api_records": 7
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/rsa",
+      "provider_count": 0,
+      "required_api_records": 56
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/sha1",
+      "provider_count": 2,
+      "required_api_records": 6
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/sha256",
+      "provider_count": 0,
+      "required_api_records": 10
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/sha3",
+      "provider_count": 1,
+      "required_api_records": 31
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/sha512",
+      "provider_count": 0,
+      "required_api_records": 18
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/subtle",
+      "provider_count": 1,
+      "required_api_records": 8
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/tls",
+      "provider_count": 3,
+      "required_api_records": 330
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/tls/internal/fips140tls",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/x509",
+      "provider_count": 1,
+      "required_api_records": 321
+    },
+    {
+      "class": "crypto-tls-security-long-tail",
+      "import_path": "crypto/x509/pkix",
+      "provider_count": 0,
+      "required_api_records": 51
+    },
+    {
+      "class": "database-integration-post-performance",
+      "import_path": "database/sql",
+      "provider_count": 2,
+      "required_api_records": 165
+    },
+    {
+      "class": "database-integration-post-performance",
+      "import_path": "database/sql/driver",
+      "provider_count": 0,
+      "required_api_records": 121
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/buildinfo",
+      "provider_count": 1,
+      "required_api_records": 3
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/dwarf",
+      "provider_count": 0,
+      "required_api_records": 637
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/elf",
+      "provider_count": 0,
+      "required_api_records": 3254
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/gosym",
+      "provider_count": 0,
+      "required_api_records": 55
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/macho",
+      "provider_count": 0,
+      "required_api_records": 458
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/pe",
+      "provider_count": 0,
+      "required_api_records": 347
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "debug/plan9obj",
+      "provider_count": 0,
+      "required_api_records": 38
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "embed",
+      "provider_count": 0,
+      "required_api_records": 4
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "embed/internal/embedtest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/ascii85",
+      "provider_count": 0,
+      "required_api_records": 7
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/asn1",
+      "provider_count": 0,
+      "required_api_records": 73
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/base32",
+      "provider_count": 0,
+      "required_api_records": 21
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/csv",
+      "provider_count": 0,
+      "required_api_records": 34
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/gob",
+      "provider_count": 0,
+      "required_api_records": 17
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/pem",
+      "provider_count": 0,
+      "required_api_records": 7
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "encoding/xml",
+      "provider_count": 0,
+      "required_api_records": 83
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "expvar",
+      "provider_count": 0,
+      "required_api_records": 39
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/ast",
+      "provider_count": 0,
+      "required_api_records": 464
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/ast/internal/tests",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/build",
+      "provider_count": 2,
+      "required_api_records": 105
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/build/constraint",
+      "provider_count": 0,
+      "required_api_records": 30
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/constant",
+      "provider_count": 0,
+      "required_api_records": 49
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/doc",
+      "provider_count": 0,
+      "required_api_records": 77
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/doc/comment",
+      "provider_count": 0,
+      "required_api_records": 55
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/format",
+      "provider_count": 0,
+      "required_api_records": 2
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/importer",
+      "provider_count": 0,
+      "required_api_records": 6
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/internal/gccgoimporter",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/internal/gcimporter",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/internal/srcimporter",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/parser",
+      "provider_count": 0,
+      "required_api_records": 21
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/printer",
+      "provider_count": 0,
+      "required_api_records": 18
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/scanner",
+      "provider_count": 0,
+      "required_api_records": 23
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/token",
+      "provider_count": 0,
+      "required_api_records": 220
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/types",
+      "provider_count": 2,
+      "required_api_records": 483
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "go/version",
+      "provider_count": 0,
+      "required_api_records": 3
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "hash/adler32",
+      "provider_count": 0,
+      "required_api_records": 4
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "hash/crc64",
+      "provider_count": 0,
+      "required_api_records": 11
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "hash/fnv",
+      "provider_count": 0,
+      "required_api_records": 6
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "hash/maphash",
+      "provider_count": 2,
+      "required_api_records": 17
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "html",
+      "provider_count": 0,
+      "required_api_records": 2
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "html/template",
+      "provider_count": 0,
+      "required_api_records": 76
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image",
+      "provider_count": 0,
+      "required_api_records": 281
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/color",
+      "provider_count": 0,
+      "required_api_records": 78
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/color/palette",
+      "provider_count": 0,
+      "required_api_records": 2
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/draw",
+      "provider_count": 0,
+      "required_api_records": 25
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/gif",
+      "provider_count": 0,
+      "required_api_records": 22
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/internal/imageutil",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/jpeg",
+      "provider_count": 0,
+      "required_api_records": 15
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "image/png",
+      "provider_count": 0,
+      "required_api_records": 24
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "index/suffixarray",
+      "provider_count": 0,
+      "required_api_records": 7
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/buildcfg",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/cfg",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/copyright",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/calloc",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/cfile",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/cformat",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/cmerge",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/decodecounter",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/decodemeta",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/encodecounter",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/encodemeta",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/pods",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/slicereader",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/slicewriter",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/stringtab",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/test",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/coverage/uleb128",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/dag",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/diff",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/exportdata",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/fuzz",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/goroot",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/gover",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/lazyregexp",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/lazytemplate",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/obscuretestdata",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/pkgbits",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/platform",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/profile",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/saferio",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/synctest",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/syslist",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/testenv",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/testpty",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/event",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/event/go122",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/internal/oldtrace",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/internal/testgen/go122",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/raw",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/testtrace",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/traceviewer",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/traceviewer/format",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/trace/version",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/txtar",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/types/errors",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/xcoff",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "internal/zstd",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "io/ioutil",
+      "provider_count": 0,
+      "required_api_records": 16
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/slog",
+      "provider_count": 0,
+      "required_api_records": 164
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/slog/internal",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/slog/internal/benchmarks",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/slog/internal/buffer",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/slog/internal/slogtest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "log/syslog",
+      "provider_count": 0,
+      "required_api_records": 71
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "math/big",
+      "provider_count": 3,
+      "required_api_records": 181
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "math/cmplx",
+      "provider_count": 0,
+      "required_api_records": 27
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "math/rand/v2",
+      "provider_count": 1,
+      "required_api_records": 59
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "mime",
+      "provider_count": 0,
+      "required_api_records": 16
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "mime/multipart",
+      "provider_count": 1,
+      "required_api_records": 36
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "mime/quotedprintable",
+      "provider_count": 0,
+      "required_api_records": 8
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http",
+      "provider_count": 5,
+      "required_api_records": 483
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/cgi",
+      "provider_count": 0,
+      "required_api_records": 14
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/cookiejar",
+      "provider_count": 0,
+      "required_api_records": 9
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/fcgi",
+      "provider_count": 0,
+      "required_api_records": 4
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/httptest",
+      "provider_count": 0,
+      "required_api_records": 32
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/httptrace",
+      "provider_count": 0,
+      "required_api_records": 32
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/httputil",
+      "provider_count": 0,
+      "required_api_records": 52
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/internal",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/internal/ascii",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/internal/testcert",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/http/pprof",
+      "provider_count": 0,
+      "required_api_records": 6
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/internal/cgotest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/internal/socktest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/mail",
+      "provider_count": 0,
+      "required_api_records": 20
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/rpc",
+      "provider_count": 0,
+      "required_api_records": 57
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/rpc/jsonrpc",
+      "provider_count": 0,
+      "required_api_records": 5
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/smtp",
+      "provider_count": 0,
+      "required_api_records": 27
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/textproto",
+      "provider_count": 1,
+      "required_api_records": 64
+    },
+    {
+      "class": "high-level-network-service",
+      "import_path": "net/url",
+      "provider_count": 1,
+      "required_api_records": 60
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "os/exec/internal/fdtest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "os/user",
+      "provider_count": 2,
+      "required_api_records": 23
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "plugin",
+      "provider_count": 2,
+      "required_api_records": 4
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "reflect/internal/example1",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "reflect/internal/example2",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "runtime/cgo",
+      "provider_count": 25,
+      "required_api_records": 5
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "runtime/coverage",
+      "provider_count": 0,
+      "required_api_records": 5
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "runtime/internal/startlinetest",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "runtime/internal/wasitest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "runtime/metrics",
+      "provider_count": 0,
+      "required_api_records": 27
+    },
+    {
+      "class": "tooling-debug-observability",
+      "import_path": "runtime/pprof",
+      "provider_count": 2,
+      "required_api_records": 19
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "runtime/race",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "runtime/race/internal/amd64v1",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "structs",
+      "provider_count": 0,
+      "required_api_records": 1
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "testing/fstest",
+      "provider_count": 0,
+      "required_api_records": 13
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "testing/internal/testdeps",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "testing/iotest",
+      "provider_count": 0,
+      "required_api_records": 10
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "testing/quick",
+      "provider_count": 0,
+      "required_api_records": 21
+    },
+    {
+      "class": "supplementary-format-test-helper",
+      "import_path": "testing/slogtest",
+      "provider_count": 0,
+      "required_api_records": 2
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "text/scanner",
+      "provider_count": 0,
+      "required_api_records": 59
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "text/tabwriter",
+      "provider_count": 0,
+      "required_api_records": 19
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "text/template",
+      "provider_count": 0,
+      "required_api_records": 39
+    },
+    {
+      "class": "archive-media-template-format",
+      "import_path": "text/template/parse",
+      "provider_count": 0,
+      "required_api_records": 262
+    },
+    {
+      "class": "niche-or-not-in-frozen-comparison-workloads",
+      "import_path": "time/tzdata",
+      "provider_count": 1,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/chacha20",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/chacha20poly1305",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/cryptobyte",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/cryptobyte/asn1",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/internal/alias",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/crypto/internal/poly1305",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/net/http/httpguts",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/net/http/httpproxy",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/net/http2/hpack",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/net/idna",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/net/nettest",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/sys/cpu",
+      "provider_count": 2,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/text/secure/bidirule",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/text/transform",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/text/unicode/bidi",
+      "provider_count": 0,
+      "required_api_records": 0
+    },
+    {
+      "class": "transitive-internal-for-deferred-root",
+      "import_path": "vendor/golang.org/x/text/unicode/norm",
+      "provider_count": 0,
+      "required_api_records": 0
+    }
+  ],
+  "go_version": "go1.24.6",
+  "id": "book-10-priority-scope-v1",
+  "inventory_digest": "32195b9389b3c4cbe7456d69c8f205add557bffb180cb3fd4799692cb12198b3",
+  "policy": {
+    "book_10_final_authority": false,
+    "deferred_resume_after": "first accepted Book 10 same-source Go/Lions comparison",
+    "pre_performance_scope": "dependency closure of frozen roots/workloads",
+    "provider_ownership": "Book 11 cgo and Book 12 assembly/directives remain unchanged",
+    "release_requires_deferred_reconciliation": true,
+    "same_source_core_stdlib_dependency": "forbidden-except-benchabi-adapter",
+    "unclassified_packages_allowed": 0
+  },
+  "progress_snapshot": {
+    "bootstrap_digest": "f897667175bae6f93c604775f4625d5f4b59040c4fe92a6027e251bb9ee8db57",
+    "published_outside_required": [
+      "internal/coverage",
+      "internal/coverage/calloc",
+      "internal/coverage/uleb128"
+    ],
+    "sdk_publishable_required_packages": 16
+  },
+  "required_packages": [
+    {
+      "dependencies": [
+        "bytes",
+        "errors",
+        "io",
+        "strings",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "bufio",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 80
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "io",
+        "iter",
+        "math/bits",
+        "unicode",
+        "unicode/utf8",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "bytes",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core",
+        "test-benchmark"
+      ],
+      "required_api_records": 100
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "cmp",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 4
+    },
+    {
+      "dependencies": [
+        "sort"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "container/heap",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 11
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "container/list",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 21
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/reflectlite",
+        "sync",
+        "sync/atomic",
+        "time"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "context",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 21
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "encoding",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 12
+    },
+    {
+      "dependencies": [
+        "encoding/binary",
+        "io",
+        "slices",
+        "strconv"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "encoding/base64",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 24
+    },
+    {
+      "dependencies": [
+        "errors",
+        "io",
+        "math",
+        "reflect",
+        "slices",
+        "sync"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "encoding/binary",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 36
+    },
+    {
+      "dependencies": [
+        "errors",
+        "fmt",
+        "io",
+        "slices",
+        "strings"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "encoding/hex",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 15
+    },
+    {
+      "dependencies": [
+        "bytes",
+        "cmp",
+        "encoding",
+        "encoding/base64",
+        "errors",
+        "fmt",
+        "io",
+        "math",
+        "reflect",
+        "slices",
+        "strconv",
+        "strings",
+        "sync",
+        "unicode",
+        "unicode/utf16",
+        "unicode/utf8",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "encoding/json",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 71
+    },
+    {
+      "dependencies": [
+        "internal/reflectlite",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "errors",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 6
+    },
+    {
+      "dependencies": [
+        "encoding",
+        "errors",
+        "fmt",
+        "io",
+        "os",
+        "reflect",
+        "runtime",
+        "slices",
+        "strconv",
+        "strings",
+        "time"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "flag",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 93
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/fmtsort",
+        "io",
+        "math",
+        "os",
+        "reflect",
+        "slices",
+        "strconv",
+        "sync",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "fmt",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 43
+    },
+    {
+      "dependencies": [
+        "io"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "hash",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 20
+    },
+    {
+      "dependencies": [
+        "errors",
+        "hash",
+        "internal/byteorder",
+        "internal/cpu",
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "hash/crc32",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 16
+    },
+    {
+      "dependencies": [
+        "internal/goarch",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/abi",
+      "provider_count": 5,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/asan",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "runtime",
+        "sync",
+        "sync/atomic"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/bisect",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/cpu",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/bytealg",
+      "provider_count": 11,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "internal/byteorder",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/byteorder",
+        "internal/goarch",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/chacha8rand",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/coverage/rtcov",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/cpu",
+      "provider_count": 3,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/stringslite",
+        "io/fs",
+        "slices"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/filepathlite",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "cmp",
+        "reflect",
+        "slices"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/fmtsort",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/goarch",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/bisect",
+        "internal/godebugs",
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/godebug",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "internal/godebugs",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/goexperiment",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/goos",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/goversion",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "internal/itoa",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/msan",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "internal/nettrace",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "errors"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/oserror",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/itoa",
+        "internal/syscall/unix",
+        "io",
+        "runtime",
+        "sync",
+        "sync/atomic",
+        "syscall",
+        "time",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/poll",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "internal/profilerecord",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/race",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "internal/goarch",
+        "internal/unsafeheader",
+        "runtime",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/reflectlite",
+      "provider_count": 3,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/atomic",
+      "provider_count": 9,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/runtime/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/exithook",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "internal/asan",
+        "internal/goarch",
+        "internal/msan",
+        "internal/race",
+        "internal/runtime/math",
+        "internal/runtime/sys",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/maps",
+      "provider_count": 5,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/goarch"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/math",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/goarch",
+        "internal/goos"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/sys",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/runtime/syscall",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "sync"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/singleflight",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/bytealg",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/stringslite",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "internal/goarch",
+        "internal/race",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/sync",
+      "provider_count": 3,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "syscall"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/syscall/execenv",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "runtime",
+        "sync/atomic",
+        "syscall",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/syscall/unix",
+      "provider_count": 5,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "bufio",
+        "bytes",
+        "internal/cpu",
+        "io",
+        "os",
+        "strings",
+        "sync"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/sysinfo",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "internal/testlog",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "internal/unsafeheader",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "errors",
+        "sync"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "io",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 107
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/oserror",
+        "io",
+        "path",
+        "slices",
+        "time",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "io/fs",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 99
+    },
+    {
+      "dependencies": [
+        "internal/race",
+        "runtime",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "iter",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 4
+    },
+    {
+      "dependencies": [
+        "fmt",
+        "io",
+        "log/internal",
+        "os",
+        "runtime",
+        "sync",
+        "sync/atomic",
+        "time"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "log",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 51
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [],
+      "import_path": "log/internal",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "iter",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "maps",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 10
+    },
+    {
+      "dependencies": [
+        "internal/cpu",
+        "math/bits",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "math",
+      "provider_count": 6,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 130
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "math/bits",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 51
+    },
+    {
+      "dependencies": [
+        "internal/godebug",
+        "math",
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "math/rand",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "test-benchmark"
+      ],
+      "required_api_records": 47
+    },
+    {
+      "dependencies": [
+        "cmp",
+        "context",
+        "errors",
+        "internal/bytealg",
+        "internal/godebug",
+        "internal/itoa",
+        "internal/nettrace",
+        "internal/poll",
+        "internal/singleflight",
+        "internal/stringslite",
+        "internal/syscall/unix",
+        "io",
+        "io/fs",
+        "net/netip",
+        "os",
+        "runtime",
+        "slices",
+        "sync",
+        "sync/atomic",
+        "syscall",
+        "time",
+        "unsafe",
+        "vendor/golang.org/x/net/dns/dnsmessage"
+      ],
+      "direct_root_groups": [
+        "raw-network"
+      ],
+      "import_path": "net",
+      "provider_count": 11,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 377
+    },
+    {
+      "dependencies": [
+        "cmp",
+        "errors",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/itoa",
+        "math",
+        "math/bits",
+        "strconv",
+        "unique"
+      ],
+      "direct_root_groups": [
+        "raw-network"
+      ],
+      "import_path": "net/netip",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 79
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/filepathlite",
+        "internal/goarch",
+        "internal/itoa",
+        "internal/poll",
+        "internal/stringslite",
+        "internal/syscall/execenv",
+        "internal/syscall/unix",
+        "internal/testlog",
+        "io",
+        "io/fs",
+        "runtime",
+        "slices",
+        "sync",
+        "sync/atomic",
+        "syscall",
+        "time",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "os",
+      "provider_count": 3,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 262
+    },
+    {
+      "dependencies": [
+        "bytes",
+        "context",
+        "errors",
+        "internal/godebug",
+        "internal/syscall/execenv",
+        "internal/syscall/unix",
+        "io",
+        "io/fs",
+        "os",
+        "path/filepath",
+        "runtime",
+        "strconv",
+        "strings",
+        "syscall",
+        "time"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "os/exec",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 49
+    },
+    {
+      "dependencies": [
+        "context",
+        "os",
+        "slices",
+        "sync",
+        "syscall"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "os/signal",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "cli-file-data"
+      ],
+      "required_api_records": 6
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "path",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 9
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/filepathlite",
+        "io/fs",
+        "os",
+        "runtime",
+        "slices",
+        "strings",
+        "syscall",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "cli-file-data"
+      ],
+      "import_path": "path/filepath",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "test-benchmark"
+      ],
+      "required_api_records": 30
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/abi",
+        "internal/bytealg",
+        "internal/goarch",
+        "internal/itoa",
+        "internal/race",
+        "internal/runtime/maps",
+        "internal/runtime/sys",
+        "internal/unsafeheader",
+        "iter",
+        "math",
+        "runtime",
+        "strconv",
+        "sync",
+        "unicode",
+        "unicode/utf8",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "reflect",
+      "provider_count": 10,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "test-benchmark"
+      ],
+      "required_api_records": 258
+    },
+    {
+      "dependencies": [
+        "bytes",
+        "io",
+        "regexp/syntax",
+        "slices",
+        "strconv",
+        "strings",
+        "sync",
+        "unicode",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "regexp",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 50
+    },
+    {
+      "dependencies": [
+        "slices",
+        "sort",
+        "strconv",
+        "strings",
+        "unicode",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "regexp/syntax",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 178
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/chacha8rand",
+        "internal/coverage/rtcov",
+        "internal/cpu",
+        "internal/goarch",
+        "internal/godebugs",
+        "internal/goexperiment",
+        "internal/goos",
+        "internal/profilerecord",
+        "internal/runtime/atomic",
+        "internal/runtime/exithook",
+        "internal/runtime/maps",
+        "internal/runtime/math",
+        "internal/runtime/sys",
+        "internal/runtime/syscall",
+        "internal/stringslite",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "runtime",
+      "provider_count": 221,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 120
+    },
+    {
+      "dependencies": [
+        "fmt",
+        "internal/poll",
+        "os",
+        "runtime",
+        "slices",
+        "strconv",
+        "strings",
+        "time",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "runtime/debug",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "test-benchmark"
+      ],
+      "required_api_records": 37
+    },
+    {
+      "dependencies": [
+        "context",
+        "fmt",
+        "io",
+        "runtime",
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "runtime/trace",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "test-benchmark"
+      ],
+      "required_api_records": 12
+    },
+    {
+      "dependencies": [
+        "cmp",
+        "iter",
+        "math/bits",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "slices",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 40
+    },
+    {
+      "dependencies": [
+        "internal/reflectlite",
+        "math/bits",
+        "slices"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "sort",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "portable-core"
+      ],
+      "required_api_records": 40
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/stringslite",
+        "math",
+        "math/bits",
+        "unicode/utf8"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "strconv",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 44
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/abi",
+        "internal/bytealg",
+        "internal/stringslite",
+        "io",
+        "iter",
+        "math/bits",
+        "sync",
+        "unicode",
+        "unicode/utf8",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "strings",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core",
+        "test-benchmark"
+      ],
+      "required_api_records": 83
+    },
+    {
+      "dependencies": [
+        "internal/race",
+        "internal/sync",
+        "runtime",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "sync",
+      "provider_count": 2,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 45
+    },
+    {
+      "dependencies": [
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "sync/atomic",
+      "provider_count": 3,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 94
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/asan",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/goarch",
+        "internal/itoa",
+        "internal/msan",
+        "internal/oserror",
+        "internal/race",
+        "internal/runtime/syscall",
+        "runtime",
+        "sync",
+        "sync/atomic",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "syscall",
+      "provider_count": 13,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 4458
+    },
+    {
+      "dependencies": [
+        "bytes",
+        "context",
+        "errors",
+        "flag",
+        "fmt",
+        "internal/goexperiment",
+        "internal/race",
+        "internal/sysinfo",
+        "io",
+        "math",
+        "math/rand",
+        "os",
+        "path/filepath",
+        "reflect",
+        "runtime",
+        "runtime/debug",
+        "runtime/trace",
+        "slices",
+        "strconv",
+        "strings",
+        "sync",
+        "sync/atomic",
+        "time",
+        "unicode",
+        "unicode/utf8",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "test-benchmark"
+      ],
+      "import_path": "testing",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "test-benchmark"
+      ],
+      "required_api_records": 158
+    },
+    {
+      "dependencies": [
+        "errors",
+        "internal/bytealg",
+        "internal/godebug",
+        "internal/stringslite",
+        "math/bits",
+        "runtime",
+        "sync",
+        "syscall",
+        "unsafe"
+      ],
+      "direct_root_groups": [
+        "core-runtime-api"
+      ],
+      "import_path": "time",
+      "provider_count": 4,
+      "reached_from_groups": [
+        "cli-file-data",
+        "core-runtime-api",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 189
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "unicode",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "portable-core",
+        "test-benchmark"
+      ],
+      "required_api_records": 325
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "unicode/utf16",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "portable-core"
+      ],
+      "required_api_records": 7
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "portable-core"
+      ],
+      "import_path": "unicode/utf8",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 23
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "internal/stringslite",
+        "internal/sync",
+        "runtime",
+        "sync",
+        "unsafe",
+        "weak"
+      ],
+      "direct_root_groups": [],
+      "import_path": "unique",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 3
+    },
+    {
+      "dependencies": [],
+      "direct_root_groups": [
+        "compiler-runtime-bootstrap"
+      ],
+      "import_path": "unsafe",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "cli-file-data",
+        "compiler-runtime-bootstrap",
+        "core-runtime-api",
+        "portable-core",
+        "raw-network",
+        "test-benchmark"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "errors"
+      ],
+      "direct_root_groups": [],
+      "import_path": "vendor/golang.org/x/net/dns/dnsmessage",
+      "provider_count": 0,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 0
+    },
+    {
+      "dependencies": [
+        "internal/abi",
+        "runtime",
+        "unsafe"
+      ],
+      "direct_root_groups": [],
+      "import_path": "weak",
+      "provider_count": 1,
+      "reached_from_groups": [
+        "raw-network"
+      ],
+      "required_api_records": 3
+    }
+  ],
+  "root_groups": [
+    {
+      "closure_count": 38,
+      "comparison_workloads": [
+        "same-source-language-codegen",
+        "object-model",
+        "allocation-gc-stack"
+      ],
+      "id": "compiler-runtime-bootstrap",
+      "introduced_count": 38,
+      "purpose": "Compiler/runtime/descriptor bootstrap and observable language semantics.",
+      "root_count": 10,
+      "roots": [
+        "unsafe",
+        "internal/abi",
+        "internal/goarch",
+        "internal/goos",
+        "internal/goexperiment",
+        "internal/goversion",
+        "internal/unsafeheader",
+        "runtime",
+        "reflect",
+        "errors"
+      ]
+    },
+    {
+      "closure_count": 38,
+      "comparison_workloads": [
+        "goroutine-channel-select-synchronization-timer"
+      ],
+      "id": "core-runtime-api",
+      "introduced_count": 6,
+      "purpose": "Common synchronization, cancellation, time, and arithmetic APIs.",
+      "root_count": 6,
+      "roots": [
+        "sync",
+        "sync/atomic",
+        "time",
+        "context",
+        "math",
+        "math/bits"
+      ]
+    },
+    {
+      "closure_count": 47,
+      "comparison_workloads": [
+        "language-codegen",
+        "portable-algorithm-differential"
+      ],
+      "id": "portable-core",
+      "introduced_count": 12,
+      "purpose": "Allocation-sensitive text, collection, ordering, and regexp algorithms.",
+      "root_count": 15,
+      "roots": [
+        "bytes",
+        "strings",
+        "strconv",
+        "unicode",
+        "unicode/utf8",
+        "unicode/utf16",
+        "cmp",
+        "iter",
+        "slices",
+        "maps",
+        "sort",
+        "container/heap",
+        "container/list",
+        "regexp",
+        "regexp/syntax"
+      ]
+    },
+    {
+      "closure_count": 73,
+      "comparison_workloads": [
+        "cli-json-transform",
+        "concurrent-file-crc32"
+      ],
+      "id": "cli-file-data",
+      "introduced_count": 24,
+      "purpose": "Representative CLI, buffered file, path, JSON, and checksum workloads.",
+      "root_count": 18,
+      "roots": [
+        "io",
+        "io/fs",
+        "bufio",
+        "fmt",
+        "flag",
+        "log",
+        "path",
+        "path/filepath",
+        "os",
+        "os/exec",
+        "os/signal",
+        "encoding",
+        "encoding/base64",
+        "encoding/binary",
+        "encoding/hex",
+        "encoding/json",
+        "hash",
+        "hash/crc32"
+      ]
+    },
+    {
+      "closure_count": 59,
+      "comparison_workloads": [
+        "tcp-request-response"
+      ],
+      "id": "raw-network",
+      "introduced_count": 7,
+      "purpose": "Raw TCP correctness and throughput without pulling the HTTP/TLS long tail.",
+      "root_count": 2,
+      "roots": [
+        "net",
+        "net/netip"
+      ]
+    },
+    {
+      "closure_count": 67,
+      "comparison_workloads": [
+        "package-test",
+        "package-benchmark"
+      ],
+      "id": "test-benchmark",
+      "introduced_count": 5,
+      "purpose": "Go-shaped unit/benchmark execution and correctness-before-performance harnessing.",
+      "root_count": 1,
+      "roots": [
+        "testing"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scope_digest": "63dd720a3519528d04149f431ee190937c9939aae1f1772239be9f03d893dd23",
+  "status": "superseded-planning-input/adr-0039",
+  "summary": {
+    "deferred_api_records": 10860,
+    "deferred_packages": 253,
+    "deferred_provider_requirements": 113,
+    "deferred_public_packages": 118,
+    "inventory_packages": 345,
+    "pre_performance_provider_requirements": 339,
+    "pre_performance_required_api_records": 8051,
+    "pre_performance_required_packages": 92,
+    "pre_performance_required_public_packages": 51,
+    "root_packages": 52
+  },
+  "target": "linux/amd64"
+}

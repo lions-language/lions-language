@@ -1,0 +1,1372 @@
+{
+  "schema_version": 1,
+  "id": "go1.24.6-grammar-coverage-v1",
+  "baseline": {
+    "go_version": "go1.24.6",
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055",
+    "spec_path": "doc/go_spec.html",
+    "spec_sha256": "f4b4b40aec7d456e5026727e3d775f7b6c067ed5840c32689d6d07b2b7cb7925",
+    "ebnf_production_count": 166,
+    "ebnf_sha256": "dbd973a5e59b0d9da1caf4860201548776aa8f83cef63fcfce44efc9576bd544"
+  },
+  "coverage_policy": {
+    "statuses": [
+      "planned",
+      "partial",
+      "implemented",
+      "verified"
+    ],
+    "complete_status": "verified",
+    "required_corpus_kinds": [
+      "positive",
+      "negative",
+      "recovery"
+    ]
+  },
+  "lexical_sections": [
+    {
+      "id": "source-code-representation",
+      "spec_section_id": "Source_code_representation",
+      "chapter": "01",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Basic",
+          "Lex"
+        ],
+        "entry_points": [
+          "SourceManager::addVirtualFile",
+          "SourceManager::loadFile",
+          "SourceManager::resolve",
+          "Lexer::lex"
+        ]
+      },
+      "representation": [
+        "SourceBuffer",
+        "SourcePosition",
+        "TokenBuffer"
+      ],
+      "corpus": {
+        "positive": "spec/ch01-source-code-representation",
+        "negative": "negative/ch01-source-code-representation",
+        "recovery": "recovery/ch01-source-code-representation"
+      }
+    },
+    {
+      "id": "characters",
+      "spec_section_id": "Characters",
+      "chapter": "01",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "detail::decodeUTF8",
+          "Lexer::lex"
+        ]
+      },
+      "representation": [
+        "UTF8DecodeResult",
+        "SourceLocation"
+      ],
+      "corpus": {
+        "positive": "spec/ch01-characters",
+        "negative": "negative/ch01-characters",
+        "recovery": "recovery/ch01-characters"
+      }
+    },
+    {
+      "id": "letters-and-digits",
+      "spec_section_id": "Letters_and_digits",
+      "chapter": "01",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "detail::isGoUnicodeLetter",
+          "detail::isGoUnicodeDigit",
+          "Lexer::lexIdentifier"
+        ]
+      },
+      "representation": [
+        "UTF8DecodeResult",
+        "TokenKind::Identifier"
+      ],
+      "corpus": {
+        "positive": "spec/ch01-letters-and-digits",
+        "negative": "negative/ch01-letters-and-digits",
+        "recovery": "recovery/ch01-letters-and-digits"
+      }
+    },
+    {
+      "id": "comments",
+      "spec_section_id": "Comments",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::scanLeadingTrivia"
+        ]
+      },
+      "representation": [
+        "Trivia"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-comments",
+        "negative": "negative/ch06-comments",
+        "recovery": "recovery/ch06-comments"
+      }
+    },
+    {
+      "id": "tokens",
+      "spec_section_id": "Tokens",
+      "chapter": "02",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lex"
+        ]
+      },
+      "representation": [
+        "Token",
+        "TokenBuffer"
+      ],
+      "corpus": {
+        "positive": "spec/ch02-tokens",
+        "negative": "negative/ch02-tokens",
+        "recovery": "recovery/ch02-tokens"
+      }
+    },
+    {
+      "id": "semicolons",
+      "spec_section_id": "Semicolons",
+      "chapter": "05",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::run"
+        ]
+      },
+      "representation": [
+        "Token",
+        "TokenFlags::Inserted"
+      ],
+      "corpus": {
+        "positive": "spec/ch05-semicolons",
+        "negative": "negative/ch05-semicolons",
+        "recovery": "recovery/ch05-semicolons"
+      }
+    },
+    {
+      "id": "identifiers",
+      "spec_section_id": "Identifiers",
+      "chapter": "02",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexIdentifier"
+        ]
+      },
+      "representation": [
+        "TokenKind::Identifier",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch02-identifiers",
+        "negative": "negative/ch02-identifiers",
+        "recovery": "recovery/ch02-identifiers"
+      }
+    },
+    {
+      "id": "keywords",
+      "spec_section_id": "Keywords",
+      "chapter": "02",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "keywordKind"
+        ]
+      },
+      "representation": [
+        "TokenKind"
+      ],
+      "corpus": {
+        "positive": "spec/ch02-keywords",
+        "negative": "negative/ch02-keywords",
+        "recovery": "recovery/ch02-keywords"
+      }
+    },
+    {
+      "id": "operators-and-punctuation",
+      "spec_section_id": "Operators_and_punctuation",
+      "chapter": "02",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexOperatorOrPunctuation"
+        ]
+      },
+      "representation": [
+        "TokenKind",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch02-operators-and-punctuation",
+        "negative": "negative/ch02-operators-and-punctuation",
+        "recovery": "recovery/ch02-operators-and-punctuation"
+      }
+    },
+    {
+      "id": "integer-literals",
+      "spec_section_id": "Integer_literals",
+      "chapter": "03",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexNumber"
+        ]
+      },
+      "representation": [
+        "TokenKind::IntegerLiteral",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch03-integer-literals",
+        "negative": "negative/ch03-integer-literals",
+        "recovery": "recovery/ch03-integer-literals"
+      }
+    },
+    {
+      "id": "floating-point-literals",
+      "spec_section_id": "Floating-point_literals",
+      "chapter": "03",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexNumber"
+        ]
+      },
+      "representation": [
+        "TokenKind::FloatLiteral",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch03-floating-point-literals",
+        "negative": "negative/ch03-floating-point-literals",
+        "recovery": "recovery/ch03-floating-point-literals"
+      }
+    },
+    {
+      "id": "imaginary-literals",
+      "spec_section_id": "Imaginary_literals",
+      "chapter": "03",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexNumber"
+        ]
+      },
+      "representation": [
+        "TokenKind::ImaginaryLiteral",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch03-imaginary-literals",
+        "negative": "negative/ch03-imaginary-literals",
+        "recovery": "recovery/ch03-imaginary-literals"
+      }
+    },
+    {
+      "id": "rune-literals",
+      "spec_section_id": "Rune_literals",
+      "chapter": "04",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexRuneLiteral"
+        ]
+      },
+      "representation": [
+        "TokenKind::RuneLiteral",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch04-rune-literals",
+        "negative": "negative/ch04-rune-literals",
+        "recovery": "recovery/ch04-rune-literals"
+      }
+    },
+    {
+      "id": "string-literals",
+      "spec_section_id": "String_literals",
+      "chapter": "04",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexStringLiteral"
+        ]
+      },
+      "representation": [
+        "TokenKind::StringLiteral",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch04-string-literals",
+        "negative": "negative/ch04-string-literals",
+        "recovery": "recovery/ch04-string-literals"
+      }
+    }
+  ],
+  "coverage_groups": [
+    {
+      "id": "character-classes",
+      "chapter": "01",
+      "status": "verified",
+      "productions": [
+        "newline",
+        "unicode_char",
+        "unicode_letter",
+        "unicode_digit",
+        "letter",
+        "decimal_digit",
+        "binary_digit",
+        "octal_digit",
+        "hex_digit"
+      ],
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "detail::decodeUTF8",
+          "detail::isGoUnicodeChar",
+          "detail::isGoNewline",
+          "detail::isGoLetter",
+          "detail::isGoUnicodeDigit",
+          "detail::isGoDecimalDigit",
+          "detail::isGoBinaryDigit",
+          "detail::isGoOctalDigit",
+          "detail::isGoHexDigit",
+          "Lexer::lexIdentifier"
+        ]
+      },
+      "representation": [
+        "UTF8DecodeResult",
+        "SourceLocation",
+        "TokenKind::Identifier"
+      ],
+      "corpus": {
+        "positive": "spec/ch01-character-classes",
+        "negative": "negative/ch01-character-classes",
+        "recovery": "recovery/ch01-character-classes"
+      }
+    },
+    {
+      "id": "identifier-production",
+      "chapter": "02",
+      "status": "verified",
+      "productions": [
+        "identifier"
+      ],
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexIdentifier"
+        ]
+      },
+      "representation": [
+        "TokenKind::Identifier",
+        "Token"
+      ],
+      "corpus": {
+        "positive": "spec/ch02-identifier-production",
+        "negative": "negative/ch02-identifier-production",
+        "recovery": "recovery/ch02-identifier-production"
+      }
+    },
+    {
+      "id": "numeric-literal-productions",
+      "chapter": "03",
+      "status": "verified",
+      "productions": [
+        "int_lit",
+        "decimal_lit",
+        "binary_lit",
+        "octal_lit",
+        "hex_lit",
+        "decimal_digits",
+        "binary_digits",
+        "octal_digits",
+        "hex_digits",
+        "float_lit",
+        "decimal_float_lit",
+        "decimal_exponent",
+        "hex_float_lit",
+        "hex_mantissa",
+        "hex_exponent",
+        "imaginary_lit"
+      ],
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexNumber"
+        ]
+      },
+      "representation": [
+        "Token",
+        "TokenBuffer"
+      ],
+      "corpus": {
+        "positive": "spec/ch03-numeric-literal-productions",
+        "negative": "negative/ch03-numeric-literal-productions",
+        "recovery": "recovery/ch03-numeric-literal-productions"
+      }
+    },
+    {
+      "id": "rune-and-string-productions",
+      "chapter": "04",
+      "status": "verified",
+      "productions": [
+        "rune_lit",
+        "unicode_value",
+        "byte_value",
+        "octal_byte_value",
+        "hex_byte_value",
+        "little_u_value",
+        "big_u_value",
+        "escaped_char",
+        "string_lit",
+        "raw_string_lit",
+        "interpreted_string_lit"
+      ],
+      "implementation": {
+        "components": [
+          "Lex"
+        ],
+        "entry_points": [
+          "Lexer::lexRuneLiteral",
+          "Lexer::lexStringLiteral"
+        ]
+      },
+      "representation": [
+        "Token",
+        "TokenBuffer"
+      ],
+      "corpus": {
+        "positive": "spec/ch04-rune-and-string-productions",
+        "negative": "negative/ch04-rune-and-string-productions",
+        "recovery": "recovery/ch04-rune-and-string-productions"
+      }
+    },
+    {
+      "id": "type-reference-productions",
+      "chapter": "08",
+      "status": "verified",
+      "productions": [
+        "Type",
+        "TypeName"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseType"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::Type",
+        "TokenKind::Identifier"
+      ],
+      "corpus": {
+        "positive": "spec/ch08-type-reference-productions",
+        "negative": "negative/ch08-type-reference-productions",
+        "recovery": "recovery/ch08-type-reference-productions"
+      }
+    },
+    {
+      "id": "type-argument-productions",
+      "chapter": "14",
+      "status": "verified",
+      "productions": [
+        "TypeArgs",
+        "TypeList"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseTypeArguments"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::TypeParameters"
+      ],
+      "corpus": {
+        "positive": "spec/ch14-type-argument-productions",
+        "negative": "negative/ch14-type-argument-productions",
+        "recovery": "recovery/ch14-type-argument-productions"
+      }
+    },
+    {
+      "id": "type-literal-productions",
+      "chapter": "08",
+      "status": "verified",
+      "productions": [
+        "TypeLit",
+        "ArrayType",
+        "ArrayLength",
+        "ElementType",
+        "SliceType",
+        "StructType",
+        "FieldDecl",
+        "EmbeddedField",
+        "Tag",
+        "PointerType",
+        "BaseType",
+        "FunctionType",
+        "Signature",
+        "Result",
+        "Parameters",
+        "ParameterList",
+        "ParameterDecl",
+        "InterfaceType",
+        "InterfaceElem",
+        "MethodElem",
+        "MethodName",
+        "TypeElem",
+        "TypeTerm",
+        "UnderlyingType",
+        "MapType",
+        "KeyType",
+        "ChannelType"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseType",
+          "SyntaxParserImpl::parseSignature",
+          "SyntaxParserImpl::parseInterfaceType"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::Type",
+        "SyntaxKind::FieldDecl",
+        "SyntaxKind::ParameterList"
+      ],
+      "corpus": {
+        "positive": "spec/ch08-type-literal-productions",
+        "negative": "negative/ch08-type-literal-productions",
+        "recovery": "recovery/ch08-type-literal-productions"
+      }
+    },
+    {
+      "id": "block-productions",
+      "chapter": "12",
+      "status": "verified",
+      "productions": [
+        "Block",
+        "StatementList"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseBlock"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::BlockStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch12-block-productions",
+        "negative": "negative/ch12-block-productions",
+        "recovery": "recovery/ch12-block-productions"
+      }
+    },
+    {
+      "id": "declaration-common-productions",
+      "chapter": "07",
+      "status": "verified",
+      "productions": [
+        "Declaration",
+        "TopLevelDecl",
+        "ConstDecl",
+        "ConstSpec",
+        "IdentifierList",
+        "ExpressionList"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseDeclarationGroup",
+          "SyntaxParserImpl::run"
+        ]
+      },
+      "representation": [
+        "SyntaxNode",
+        "SyntaxKind::ExpressionList"
+      ],
+      "corpus": {
+        "positive": "spec/ch07-declaration-common-productions",
+        "negative": "negative/ch07-declaration-common-productions",
+        "recovery": "recovery/ch07-declaration-common-productions"
+      }
+    },
+    {
+      "id": "type-declaration-productions",
+      "chapter": "07",
+      "status": "verified",
+      "productions": [
+        "TypeDecl",
+        "TypeSpec",
+        "AliasDecl",
+        "TypeDef"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseTypeDecl"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::TypeDecl",
+        "SyntaxKind::TypeSpec"
+      ],
+      "corpus": {
+        "positive": "spec/ch07-type-declaration-productions",
+        "negative": "negative/ch07-type-declaration-productions",
+        "recovery": "recovery/ch07-type-declaration-productions"
+      }
+    },
+    {
+      "id": "type-parameter-productions",
+      "chapter": "14",
+      "status": "verified",
+      "productions": [
+        "TypeParameters",
+        "TypeParamList",
+        "TypeParamDecl",
+        "TypeConstraint"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseTypeParameters",
+          "SyntaxParserImpl::parseTypeElement"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::TypeParameters",
+        "SyntaxKind::ParameterDecl"
+      ],
+      "corpus": {
+        "positive": "spec/ch14-type-parameter-productions",
+        "negative": "negative/ch14-type-parameter-productions",
+        "recovery": "recovery/ch14-type-parameter-productions"
+      }
+    },
+    {
+      "id": "variable-declaration-productions",
+      "chapter": "07",
+      "status": "verified",
+      "productions": [
+        "VarDecl",
+        "VarSpec"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseVarDecl"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::VarDecl",
+        "SyntaxKind::VarSpec"
+      ],
+      "corpus": {
+        "positive": "spec/ch07-variable-declaration-productions",
+        "negative": "negative/ch07-variable-declaration-productions",
+        "recovery": "recovery/ch07-variable-declaration-productions"
+      }
+    },
+    {
+      "id": "short-variable-declaration-production",
+      "chapter": "11",
+      "status": "verified",
+      "productions": [
+        "ShortVarDecl"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseSimpleStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::ShortVarDeclStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch11-short-variable-declaration-production",
+        "negative": "negative/ch11-short-variable-declaration-production",
+        "recovery": "recovery/ch11-short-variable-declaration-production"
+      }
+    },
+    {
+      "id": "function-and-method-declaration-productions",
+      "chapter": "07",
+      "status": "verified",
+      "productions": [
+        "FunctionDecl",
+        "FunctionName",
+        "FunctionBody",
+        "MethodDecl",
+        "Receiver"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseFuncDecl"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::FuncDecl",
+        "SyntaxKind::MethodDecl"
+      ],
+      "corpus": {
+        "positive": "spec/ch07-function-and-method-declaration-productions",
+        "negative": "negative/ch07-function-and-method-declaration-productions",
+        "recovery": "recovery/ch07-function-and-method-declaration-productions"
+      }
+    },
+    {
+      "id": "operand-and-literal-productions",
+      "chapter": "09",
+      "status": "verified",
+      "productions": [
+        "Operand",
+        "Literal",
+        "BasicLit",
+        "OperandName",
+        "QualifiedIdent",
+        "CompositeLit",
+        "LiteralType",
+        "LiteralValue",
+        "ElementList",
+        "KeyedElement",
+        "Key",
+        "FieldName",
+        "Element",
+        "FunctionLit"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parsePrimaryExpression",
+          "SyntaxParserImpl::parseCompositeLiteral"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::Expression",
+        "SyntaxKind::CompositeLiteralExpr",
+        "SyntaxKind::FunctionLiteralExpr"
+      ],
+      "corpus": {
+        "positive": "spec/ch09-operand-and-literal-productions",
+        "negative": "negative/ch09-operand-and-literal-productions",
+        "recovery": "recovery/ch09-operand-and-literal-productions"
+      }
+    },
+    {
+      "id": "primary-expression-productions",
+      "chapter": "09",
+      "status": "verified",
+      "productions": [
+        "PrimaryExpr",
+        "Selector",
+        "Index",
+        "Slice",
+        "TypeAssertion",
+        "Arguments",
+        "MethodExpr",
+        "ReceiverType"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parsePrimaryExpression",
+          "SyntaxParserImpl::parseArguments"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::Expression",
+        "SyntaxKind::CallExpr"
+      ],
+      "corpus": {
+        "positive": "spec/ch09-primary-expression-productions",
+        "negative": "negative/ch09-primary-expression-productions",
+        "recovery": "recovery/ch09-primary-expression-productions"
+      }
+    },
+    {
+      "id": "operator-expression-productions",
+      "chapter": "10",
+      "status": "verified",
+      "productions": [
+        "Expression",
+        "UnaryExpr",
+        "binary_op",
+        "rel_op",
+        "add_op",
+        "mul_op",
+        "unary_op"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseExpression",
+          "SyntaxParserImpl::parseUnaryExpression"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::UnaryExpr",
+        "SyntaxKind::BinaryExpr"
+      ],
+      "corpus": {
+        "positive": "spec/ch10-operator-expression-productions",
+        "negative": "negative/ch10-operator-expression-productions",
+        "recovery": "recovery/ch10-operator-expression-productions"
+      }
+    },
+    {
+      "id": "conversion-production",
+      "chapter": "09",
+      "status": "verified",
+      "productions": [
+        "Conversion"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parsePrimaryExpression"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::CallExpr"
+      ],
+      "corpus": {
+        "positive": "spec/ch09-conversion-production",
+        "negative": "negative/ch09-conversion-production",
+        "recovery": "recovery/ch09-conversion-production"
+      }
+    },
+    {
+      "id": "statement-root-production",
+      "chapter": "12",
+      "status": "verified",
+      "productions": [
+        "Statement"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseStatement"
+        ]
+      },
+      "representation": [
+        "SyntaxNode"
+      ],
+      "corpus": {
+        "positive": "spec/ch12-statement-root-production",
+        "negative": "negative/ch12-statement-root-production",
+        "recovery": "recovery/ch12-statement-root-production"
+      }
+    },
+    {
+      "id": "simple-statement-root-production",
+      "chapter": "11",
+      "status": "verified",
+      "productions": [
+        "SimpleStmt"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseSimpleStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxNode"
+      ],
+      "corpus": {
+        "positive": "spec/ch11-simple-statement-root-production",
+        "negative": "negative/ch11-simple-statement-root-production",
+        "recovery": "recovery/ch11-simple-statement-root-production"
+      }
+    },
+    {
+      "id": "empty-and-labeled-statement-productions",
+      "chapter": "12",
+      "status": "verified",
+      "productions": [
+        "EmptyStmt",
+        "LabeledStmt",
+        "Label"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseStatement"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::EmptyStmt",
+        "SyntaxKind::LabeledStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch12-empty-and-labeled-statement-productions",
+        "negative": "negative/ch12-empty-and-labeled-statement-productions",
+        "recovery": "recovery/ch12-empty-and-labeled-statement-productions"
+      }
+    },
+    {
+      "id": "simple-statement-productions",
+      "chapter": "11",
+      "status": "verified",
+      "productions": [
+        "ExpressionStmt",
+        "SendStmt",
+        "Channel",
+        "IncDecStmt",
+        "Assignment",
+        "assign_op"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseSimpleStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::ExprStmt",
+        "SyntaxKind::SendStmt",
+        "SyntaxKind::IncDecStmt",
+        "SyntaxKind::AssignmentStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch11-simple-statement-productions",
+        "negative": "negative/ch11-simple-statement-productions",
+        "recovery": "recovery/ch11-simple-statement-productions"
+      }
+    },
+    {
+      "id": "control-flow-statement-productions",
+      "chapter": "12",
+      "status": "verified",
+      "productions": [
+        "IfStmt",
+        "SwitchStmt",
+        "ExprSwitchStmt",
+        "ExprCaseClause",
+        "ExprSwitchCase",
+        "TypeSwitchStmt",
+        "TypeSwitchGuard",
+        "TypeCaseClause",
+        "TypeSwitchCase",
+        "ForStmt",
+        "Condition",
+        "ForClause",
+        "InitStmt",
+        "PostStmt",
+        "RangeClause"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseIfStmt",
+          "SyntaxParserImpl::parseSwitchStmt",
+          "SyntaxParserImpl::parseForStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::IfStmt",
+        "SyntaxKind::SwitchStmt",
+        "SyntaxKind::ForStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch12-control-flow-statement-productions",
+        "negative": "negative/ch12-control-flow-statement-productions",
+        "recovery": "recovery/ch12-control-flow-statement-productions"
+      }
+    },
+    {
+      "id": "concurrency-statement-productions",
+      "chapter": "13",
+      "status": "verified",
+      "productions": [
+        "GoStmt",
+        "SelectStmt",
+        "CommClause",
+        "CommCase",
+        "RecvStmt",
+        "RecvExpr"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseCallStmt",
+          "SyntaxParserImpl::parseSelectStmt",
+          "SyntaxParserImpl::parseCaseClauses"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::GoStmt",
+        "SyntaxKind::SelectStmt",
+        "SyntaxKind::CommClause"
+      ],
+      "corpus": {
+        "positive": "spec/ch13-concurrency-statement-productions",
+        "negative": "negative/ch13-concurrency-statement-productions",
+        "recovery": "recovery/ch13-concurrency-statement-productions"
+      }
+    },
+    {
+      "id": "return-and-branch-statement-productions",
+      "chapter": "12",
+      "status": "verified",
+      "productions": [
+        "ReturnStmt",
+        "BreakStmt",
+        "ContinueStmt",
+        "GotoStmt",
+        "FallthroughStmt"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseStatement",
+          "SyntaxParserImpl::parseBranchStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::ReturnStmt",
+        "SyntaxKind::BranchStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch12-return-and-branch-statement-productions",
+        "negative": "negative/ch12-return-and-branch-statement-productions",
+        "recovery": "recovery/ch12-return-and-branch-statement-productions"
+      }
+    },
+    {
+      "id": "defer-statement-production",
+      "chapter": "13",
+      "status": "verified",
+      "productions": [
+        "DeferStmt"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParserImpl::parseCallStmt"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::DeferStmt"
+      ],
+      "corpus": {
+        "positive": "spec/ch13-defer-statement-production",
+        "negative": "negative/ch13-defer-statement-production",
+        "recovery": "recovery/ch13-defer-statement-production"
+      }
+    },
+    {
+      "id": "source-file-and-import-productions",
+      "chapter": "07",
+      "status": "verified",
+      "productions": [
+        "SourceFile",
+        "PackageClause",
+        "PackageName",
+        "ImportDecl",
+        "ImportSpec",
+        "ImportPath"
+      ],
+      "implementation": {
+        "components": [
+          "Parse"
+        ],
+        "entry_points": [
+          "SyntaxParser::parse",
+          "SyntaxParserImpl::parsePackageClause",
+          "SyntaxParserImpl::parseImportDecl"
+        ]
+      },
+      "representation": [
+        "SyntaxKind::SourceFile",
+        "SyntaxKind::PackageClause",
+        "SyntaxKind::ImportDecl"
+      ],
+      "corpus": {
+        "positive": "spec/ch07-source-file-and-import-productions",
+        "negative": "negative/ch07-source-file-and-import-productions",
+        "recovery": "recovery/ch07-source-file-and-import-productions"
+      }
+    }
+  ],
+  "compatibility_requirements": [
+    {
+      "id": "invalid-utf8-forward-progress",
+      "authority": "book-02-exit-gate",
+      "chapter": "01",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Basic"
+        ],
+        "entry_points": [
+          "detail::decodeUTF8",
+          "Lexer::validateEncoding",
+          "DiagnosticEngine::report"
+        ]
+      },
+      "representation": [
+        "TokenKind::Invalid",
+        "Diagnostic"
+      ],
+      "corpus": {
+        "positive": "spec/ch01-invalid-utf8-forward-progress",
+        "negative": "negative/ch01-invalid-utf8-forward-progress",
+        "recovery": "recovery/ch01-invalid-utf8-forward-progress"
+      }
+    },
+    {
+      "id": "lossless-trivia",
+      "authority": "ADR-0008",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Parse"
+        ],
+        "entry_points": [
+          "Lexer::scanLeadingTrivia",
+          "SyntaxTree::reconstructSource"
+        ]
+      },
+      "representation": [
+        "Trivia",
+        "SyntaxTree"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-lossless-trivia",
+        "negative": "negative/ch06-lossless-trivia",
+        "recovery": "recovery/ch06-lossless-trivia"
+      }
+    },
+    {
+      "id": "line-directive-position",
+      "authority": "go1.24.6-policy:special_directives.line",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Basic"
+        ],
+        "entry_points": [
+          "Lexer::classifyCommentDirective",
+          "SourceManager::addPresumedLocation"
+        ]
+      },
+      "representation": [
+        "DirectiveKind::Line",
+        "PresumedSourcePosition"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-line-directive-position",
+        "negative": "negative/ch06-line-directive-position",
+        "recovery": "recovery/ch06-line-directive-position"
+      }
+    },
+    {
+      "id": "go-build-constraint-preservation",
+      "authority": "go1.24.6-policy:directives.go:build",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Parse"
+        ],
+        "entry_points": [
+          "Lexer::classifyCommentDirective"
+        ]
+      },
+      "representation": [
+        "DirectiveKind::GoBuild",
+        "Directive"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-go-build-constraint-preservation",
+        "negative": "negative/ch06-go-build-constraint-preservation",
+        "recovery": "recovery/ch06-go-build-constraint-preservation"
+      }
+    },
+    {
+      "id": "legacy-build-constraint-preservation",
+      "authority": "go1.24.6-policy:special_directives.legacy-plus-build",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Parse"
+        ],
+        "entry_points": [
+          "Lexer::classifyCommentDirective"
+        ]
+      },
+      "representation": [
+        "DirectiveKind::LegacyBuild",
+        "Directive"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-legacy-build-constraint-preservation",
+        "negative": "negative/ch06-legacy-build-constraint-preservation",
+        "recovery": "recovery/ch06-legacy-build-constraint-preservation"
+      }
+    },
+    {
+      "id": "known-directive-preservation",
+      "authority": "go1.24.6-policy:directives",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Parse"
+        ],
+        "entry_points": [
+          "Lexer::classifyCommentDirective",
+          "Lexer::addToken"
+        ]
+      },
+      "representation": [
+        "DirectiveKind::KnownCompiler",
+        "Directive"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-known-directive-preservation",
+        "negative": "negative/ch06-known-directive-preservation",
+        "recovery": "recovery/ch06-known-directive-preservation"
+      }
+    },
+    {
+      "id": "unknown-directive-classification",
+      "authority": "go1.24.6-policy:unknown-directive-test-fixture",
+      "chapter": "06",
+      "status": "verified",
+      "implementation": {
+        "components": [
+          "Lex",
+          "Parse"
+        ],
+        "entry_points": [
+          "Lexer::classifyCommentDirective"
+        ]
+      },
+      "representation": [
+        "DirectiveKind::UnknownCompiler",
+        "Directive"
+      ],
+      "corpus": {
+        "positive": "spec/ch06-unknown-directive-classification",
+        "negative": "negative/ch06-unknown-directive-classification",
+        "recovery": "recovery/ch06-unknown-directive-classification"
+      }
+    }
+  ]
+}

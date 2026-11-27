@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-module-differential-final-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "go_version", "manifest_graph_cases", "mvs_graph_cases", "selected_modules", "module_differences", "unclassified_differences", "nonfixture_network_connections", "private_proxy_requests"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-module-differential-final-v1"},
+    "go_version": {"const": "go version go1.24.6 linux/amd64"},
+    "manifest_graph_cases": {"const": 2},
+    "mvs_graph_cases": {"const": 1},
+    "selected_modules": {"const": 8},
+    "module_differences": {"const": 0},
+    "unclassified_differences": {"const": 0},
+    "nonfixture_network_connections": {"const": 0},
+    "private_proxy_requests": {"const": 0}
+  }
+}

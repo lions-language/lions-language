@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-final-differential-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "go_version", "package_cases", "module_graph_cases", "selected_modules", "package_differences", "module_differences", "source_selection_differences", "program_result_differences", "unclassified_differences", "system_go_compile_fallbacks", "nonfixture_network_connections"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-final-differential-v1"},
+    "go_version": {"const": "go version go1.24.6 linux/amd64"},
+    "package_cases": {"const": 2},
+    "module_graph_cases": {"const": 3},
+    "selected_modules": {"const": 8},
+    "package_differences": {"const": 0},
+    "module_differences": {"const": 0},
+    "source_selection_differences": {"const": 0},
+    "program_result_differences": {"const": 0},
+    "unclassified_differences": {"const": 0},
+    "system_go_compile_fallbacks": {"const": 0},
+    "nonfixture_network_connections": {"const": 0}
+  }
+}

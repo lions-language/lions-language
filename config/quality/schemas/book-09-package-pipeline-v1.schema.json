@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions.dev/schemas/book-09-package-pipeline-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "target",
+    "source_files",
+    "body_symbols",
+    "package_cases",
+    "objects",
+    "input_order_exact",
+    "direct_objects",
+    "direct_input_order_exact",
+    "package_relative_debug",
+    "global_objects",
+    "helpers_objects",
+    "global_init_runs",
+    "link_run_cases",
+    "semantic_failures",
+    "hir_failures",
+    "published_partial_objects"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-package-pipeline-v1"},
+    "target": {"const": "x86_64-unknown-linux-gnu"},
+    "source_files": {"type": "integer", "const": 3},
+    "body_symbols": {"type": "integer", "const": 3},
+    "package_cases": {"type": "integer", "const": 3},
+    "objects": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "sha256", "elf", "required_symbols"],
+        "properties": {
+          "profile": {"enum": ["O0", "O0-reversed", "O2"]},
+          "sha256": {"type": "string"},
+          "elf": {"const": true},
+          "required_symbols": {"type": "integer", "const": 3}
+        }
+      }
+    },
+    "input_order_exact": {"const": true},
+    "direct_objects": {"type": "integer", "const": 2},
+    "direct_input_order_exact": {"const": true},
+    "package_relative_debug": {"const": true},
+    "global_objects": {"type": "integer", "const": 2},
+    "helpers_objects": {"type": "integer", "const": 2},
+    "global_init_runs": {"type": "integer", "const": 2},
+    "link_run_cases": {"type": "integer", "const": 9},
+    "semantic_failures": {"type": "integer", "const": 1},
+    "hir_failures": {"type": "integer", "const": 1},
+    "published_partial_objects": {"type": "integer", "const": 0}
+  }
+}

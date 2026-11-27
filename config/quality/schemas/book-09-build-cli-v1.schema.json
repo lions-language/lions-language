@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-build-cli-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "workflow_schema", "listed_packages", "selected_sources",
+    "clean_computations", "warm_cache_hits", "clean_warm_action_exact",
+    "clean_warm_object_exact", "clean_warm_executable_exact", "run_exit_code",
+    "install_exit_code", "dry_run_writes", "ordinary_workflow_writes",
+    "failed_publications", "negative_exit_cases", "nonfixture_network_connections",
+    "system_go_invocations"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-build-cli-v1"},
+    "workflow_schema": {"const": 0},
+    "listed_packages": {"const": 2},
+    "selected_sources": {"const": 3},
+    "clean_computations": {"const": 1},
+    "warm_cache_hits": {"const": 1},
+    "clean_warm_action_exact": {"const": true},
+    "clean_warm_object_exact": {"const": true},
+    "clean_warm_executable_exact": {"const": true},
+    "run_exit_code": {"const": 0},
+    "install_exit_code": {"const": 0},
+    "dry_run_writes": {"const": 0},
+    "ordinary_workflow_writes": {"const": 0},
+    "failed_publications": {"const": 0},
+    "negative_exit_cases": {"const": 3},
+    "nonfixture_network_connections": {"const": 0},
+    "system_go_invocations": {"const": 0}
+  }
+}

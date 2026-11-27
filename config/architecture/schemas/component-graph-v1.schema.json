@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/component-graph-v1.schema.json",
+  "title": "Lions compiler component dependency graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "edge_semantics",
+    "components",
+    "consumer_roots"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "schemas/component-graph-v1.schema.json"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "edge_semantics": {
+      "const": "consumer-to-direct-dependency"
+    },
+    "components": {
+      "type": "array",
+        "minItems": 13,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "consumer_roots": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/consumerRoot"
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "target",
+        "alias",
+        "layer",
+        "implementation",
+        "public_include",
+        "private_source",
+        "allowed_direct_dependencies",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^lions[A-Z][A-Za-z0-9]*$"
+        },
+        "alias": {
+          "type": "string",
+          "pattern": "^Lions::[A-Z][A-Za-z0-9]*$"
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "implementation": {
+          "enum": [
+            "compiled-static",
+            "reserved-interface"
+          ]
+        },
+        "public_include": {
+          "type": "string",
+          "pattern": "^include/lions/[A-Z][A-Za-z0-9]*$"
+        },
+        "private_source": {
+          "type": "string",
+          "pattern": "^lib/[A-Z][A-Za-z0-9]*$"
+        },
+        "allowed_direct_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*$"
+          }
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "consumerRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "path",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "Tools",
+            "Tests"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(tools|tests)$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

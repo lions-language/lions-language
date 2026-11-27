@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Lions contributors
+# SPDX-License-Identifier: LicenseRef-Lions-Project
+
+version = 1
+
+[[annotations]]
+path = [
+  "CMakePresets.json",
+  "benchmarks/**",
+  "config/**",
+  "docs/**",
+  "THIRD_PARTY_NOTICES.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Lions contributors"
+SPDX-License-Identifier = "LicenseRef-Lions-Project"

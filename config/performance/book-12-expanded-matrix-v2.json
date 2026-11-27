@@ -1,0 +1,245 @@
+{
+  "schema_id": "lions.performance.book-12-expanded-matrix-v2-contract.v1",
+  "schema_version": 1,
+  "plan_id": "book-12-expanded-matrix-v2",
+  "status": "frozen",
+  "frozen_at": "2026-09-10",
+  "artifact_root": "out/book-12-optimization/matrix-expansion-v2-20260910",
+  "baseline": {
+    "v1_manifest": "config/performance/book-12-expanded-matrix-v1.json",
+    "v1_manifest_sha256": "524749fac213530d757d0fd152e4d5306e1f6651e64bde4349c06c6a8e79c49d",
+    "mx10_batch1": "config/performance/book-12-v2-mx10-batch1.json",
+    "mx10_batch2": "config/performance/book-12-v2-mx10-batch2.json",
+    "go_version": "go1.24.6",
+    "go_revision": "7f36edc26d4e3becb6d9c9008ff00f260bb19055"
+  },
+  "evidence_bindings": [
+    {
+      "id": "mx01-scheduler-scaling",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/scaling/report.json",
+      "sha256": "ef560e5e9808ac7659bfeab63be0305d57431764dd35a2a66fc2da1e89ce9223"
+    },
+    {
+      "id": "mx01-channel-topology",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/channel-topology/report.json",
+      "sha256": "2ba9605d974ab15c3764113dbd6eed5ba1bd86aad440933f6504ce952920fe44"
+    },
+    {
+      "id": "mx01-channel-blocked",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/channel-blocked/report.json",
+      "sha256": "3cf41ee1ec2c13825d8704035bf23d6f666689eb10c6e00b652cf351af02fbeb"
+    },
+    {
+      "id": "mx01-channel-close-race",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/channel-close-race/report.json",
+      "sha256": "ef7478a6a3e6727850e53b4e37eb7b64592ee7caec0069b05a47cec74b1277e4"
+    },
+    {
+      "id": "mx01-select-width",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/select-width/report.json",
+      "sha256": "6a93a5ed5eb7eb0361d9b3343516e43eef8b4efdeff1652ac7cdfff995540ef7"
+    },
+    {
+      "id": "mx01-timer-lifecycle",
+      "work_package": "V2-MX11",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX01/final-v2/timer-lifecycle/report.json",
+      "sha256": "a9eaf07bc3b0facd880f9fb6d769310af70b6ac311857770dead83154e33ca8d"
+    },
+    {
+      "id": "mx02-gc-container-shape",
+      "work_package": "V2-MX12",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX02/final-v2/report.json",
+      "sha256": "dab3e883cf89799662066f659b0981682e70edd09dbf073876b99e7ddc4c6b1c"
+    },
+    {
+      "id": "mx03-gc-lifecycle",
+      "work_package": "V2-MX12",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX03/final-v2/report.json",
+      "sha256": "362f1e54c85f48963b1b0c8da88c751e633e055964af934a5f5c8fa4763a99e0"
+    },
+    {
+      "id": "mx04-map-shape",
+      "work_package": "V2-MX12",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX04/final-v1/report.json",
+      "sha256": "29cfa617e63e42a61d2bd5e639c918b330f6a03311db1ee53ab109f59d1db8b7"
+    },
+    {
+      "id": "mx05-slice-shape",
+      "work_package": "V2-MX12",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX05/final-v2/report.json",
+      "sha256": "6f5dc2866ae72e15e2838c07b4c88060bef234f176558ff2f43c39290f58414a"
+    },
+    {
+      "id": "mx06-build-scale",
+      "work_package": "V2-MX13",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX06/final-v1/report.json",
+      "sha256": "711e24dfc2e49e6746f1015db01171205754b0ca03bbf1ae88c145681b39c715"
+    },
+    {
+      "id": "mx07-startup-scale",
+      "work_package": "V2-MX13",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX07/final-v1/report.json",
+      "sha256": "451c68406ddd9c0e97fe238a28115de1266131fd1d13561b90798a0fe8a5c3dd"
+    },
+    {
+      "id": "mx08-steady-platform",
+      "work_package": "V2-MX14",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX08/final-v1/report.json",
+      "sha256": "ef369e98a5905f84b3488ee800a36e81619f59843034ddcdf1026ce7dd82b006"
+    },
+    {
+      "id": "mx09-v1-completion",
+      "work_package": "V2-MX15",
+      "path": "out/book-12-optimization/matrix-expansion-20260909/MX09/final-audit/report.json",
+      "sha256": "040103c7c87207007e3393f3f378c0b4bc2e56f1e8af538c8381ee9a3690f0d2"
+    }
+  ],
+  "live_regressions": [
+    {
+      "id": "scheduler-stack-allocation",
+      "work_package": "V2-MX11",
+      "binary": "lions-book07-allocation-tests",
+      "expected_stdout": "PASS Book 7 slice 02B allocation: size classes, limits, zeroing exact"
+    },
+    {
+      "id": "scheduler-growing-stack",
+      "work_package": "V2-MX11",
+      "binary": "lions-book07-growing-stack-strategy-tests",
+      "expected_stdout": "PASS Book 7 slice 05B stack strategies: fixed, reserved, copying exact"
+    },
+    {
+      "id": "scheduler-stack-adjustment",
+      "work_package": "V2-MX11",
+      "binary": "lions-book07-stack-adjustment-tests",
+      "expected_stdout": "PASS Book 7 slice 05C stack adjustment: interior, external, metadata exact"
+    },
+    {
+      "id": "scheduler-stack-recursion-unwind",
+      "work_package": "V2-MX11",
+      "binary": "lions-book07-stack-integration-tests",
+      "expected_stdout": "PASS Book 7 slice 05D2 integration: recursion, unwind, GC, overflow exact"
+    },
+    {
+      "id": "scheduler-create-run-park-wake-exit",
+      "work_package": "V2-MX11",
+      "binary": "lions-book08-goroutine-execution-tests",
+      "expected_stdout": "PASS Book 8 slice 02B goroutine: entry, yield, park, ready, return exact"
+    },
+    {
+      "id": "scheduler-channel-select-state-machine",
+      "work_package": "V2-MX11",
+      "binary": "lions-book08-channel-select-tests",
+      "expected_stdout": "PASS Book 8 slice 04 channel/select: buffer, close, stack wait, select exact"
+    },
+    {
+      "id": "scheduler-timer-syscall-handoff",
+      "work_package": "V2-MX11",
+      "binary": "lions-book08-os-runtime-tests",
+      "expected_stdout": "PASS Book 8 slice 05 OS runtime: timer, epoll generation, syscall handoff exact"
+    },
+    {
+      "id": "gc-scalar-bulk-barrier",
+      "work_package": "V2-MX12",
+      "binary": "lions-book07-barrier-tests",
+      "expected_stdout": "PASS Book 7 slice 04B barriers: deletion, insertion, root, bulk, zero exact"
+    },
+    {
+      "id": "channel-managed-root-release",
+      "work_package": "V2-MX12",
+      "binary": "lions-book10-channel-abi-tests",
+      "expected_stdout": "PASS Book 10 channel provider ABI v1 with managed make v2: channel=48/48/24/32/40/16 select=40/48-byte case/frame, buffered/root-STW/active-mark-frame-relocation/typed-select-winner-cancel/closed/wakeup/nil-park semantics, 26 invalid mutations"
+    }
+  ],
+  "new_axes": {
+    "asymmetric_channel": {
+      "topology": ["1x8", "8x1"],
+      "capacity": ["0", "1", "64"],
+      "payload": ["scalar-8", "struct-64", "pointer"],
+      "expected_cases": 18,
+      "equivalence": "strict-checksum-and-completion"
+    },
+    "build_source_pairwise": [
+      {"topology": "diamond", "files_per_package": 1, "source_complexity": "simple"},
+      {"topology": "diamond", "files_per_package": 4, "source_complexity": "large"},
+      {"topology": "mixed", "files_per_package": 1, "source_complexity": "large"},
+      {"topology": "mixed", "files_per_package": 4, "source_complexity": "simple"}
+    ],
+    "build_mutations": ["dependency-add", "dependency-remove", "package-rename"],
+    "build_concurrent_processes": [2, 4, 8],
+    "startup_source_shapes": [
+      {"id": "small-zero", "globals": 1, "text_functions": 1, "init": "zero"},
+      {"id": "threshold-work", "globals": 64, "text_functions": 64, "init": "work"},
+      {"id": "large-work", "globals": 512, "text_functions": 256, "init": "work"}
+    ]
+  },
+  "capability_rows": [
+    {
+      "id": "gc-explicit-heap-goal",
+      "work_package": "V2-MX12",
+      "status": "deferred-runtime-tuning-capability",
+      "reason": "Lions Runtime has no public per-run heap-goal control equivalent to Go GOGC; pressure/live-set rows remain executable without relabeling them as heap-goal rows",
+      "replay": "utils/performance/run_book12_gc_shape_matrix.py"
+    },
+    {
+      "id": "build-generic-source",
+      "work_package": "V2-MX13",
+      "status": "probe-required",
+      "reason": "runner must either compile the generic fixture or reproduce the executable-HIR capability diagnostic",
+      "replay": "utils/performance/run_book12_v2_completion.py"
+    },
+    {
+      "id": "build-intra-action-jobs-2",
+      "work_package": "V2-MX13",
+      "status": "probe-required",
+      "reason": "runner must prove a jobs option or preserve the exact CLI capability defer",
+      "replay": "utils/performance/run_book12_v2_completion.py"
+    },
+    {
+      "id": "build-intra-action-jobs-4",
+      "work_package": "V2-MX13",
+      "status": "probe-required",
+      "reason": "runner must prove a jobs option or preserve the exact CLI capability defer",
+      "replay": "utils/performance/run_book12_v2_completion.py"
+    },
+    {
+      "id": "build-intra-action-jobs-8",
+      "work_package": "V2-MX13",
+      "status": "probe-required",
+      "reason": "runner must prove a jobs option or preserve the exact CLI capability defer",
+      "replay": "utils/performance/run_book12_v2_completion.py"
+    },
+    {
+      "id": "steady-600-second-exclusive",
+      "work_package": "V2-MX14",
+      "status": "deferred-exclusive-runner",
+      "reason": "600-second rows require an exclusive registered host; shared-host smoke evidence cannot be promoted to long-run data",
+      "replay": "config/performance/book-12-v2-platform-replay.json"
+    },
+    {
+      "id": "steady-burst-idle-exclusive",
+      "work_package": "V2-MX14",
+      "status": "deferred-exclusive-runner",
+      "reason": "burst/idle phase rows require independent-process exclusive replay with fixed P and phase windows",
+      "replay": "config/performance/book-12-v2-platform-replay.json"
+    },
+    {
+      "id": "platform-x86-pmu-arm64-numa",
+      "work_package": "V2-MX14",
+      "status": "deferred-hardware-runner",
+      "reason": "complete PMU event groups, native ARM64, and bound multi-node NUMA cannot be synthesized on the current host",
+      "replay": "config/performance/book-12-v2-platform-replay.json"
+    }
+  ],
+  "completion_requirements": {
+    "planned": 0,
+    "invalid": 0,
+    "missing_runner": 0,
+    "required_profiles": ["book-11-debug", "book-11-release", "book-11-sanitize"],
+    "performance_conclusion": false
+  }
+}

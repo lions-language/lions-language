@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-10-sdk-bootstrap-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "inventory_digest", "bootstrap_digest", "package_count", "packages", "clean_builds", "byte_exact", "negative_cases", "accepted_invalid_cases", "descriptor_objects", "sdk_files"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-10-sdk-bootstrap-v1"},
+    "status": {"const": "pass"},
+    "inventory_digest": {"const": "32195b9389b3c4cbe7456d69c8f205add557bffb180cb3fd4799692cb12198b3"},
+    "bootstrap_digest": {"const": "f897667175bae6f93c604775f4625d5f4b59040c4fe92a6027e251bb9ee8db57"},
+    "package_count": {"const": 19},
+    "packages": {"const": ["unsafe", "internal/goarch", "internal/goos", "internal/goexperiment", "internal/goversion", "internal/unsafeheader", "container/list", "encoding", "internal/byteorder", "internal/coverage", "internal/coverage/calloc", "internal/coverage/rtcov", "internal/coverage/uleb128", "internal/asan", "internal/msan", "internal/godebugs", "internal/itoa", "internal/profilerecord", "internal/runtime/math"]},
+    "clean_builds": {"const": 2},
+    "byte_exact": {"const": true},
+    "negative_cases": {"const": 6},
+    "accepted_invalid_cases": {"const": 0},
+    "descriptor_objects": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {
+        "type": "object",
+        "required": ["package", "fingerprint", "types", "signatures", "call_plans"],
+        "properties": {
+          "package": {"type": "string"},
+          "fingerprint": {"type": "string"},
+          "types": {"type": "integer"},
+          "signatures": {"type": "integer"},
+          "call_plans": {"type": "integer"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sdk_files": {
+      "type": "array",
+      "minItems": 65,
+      "maxItems": 65,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

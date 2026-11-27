@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-06-performance-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "classification", "performance_conclusion",
+    "go_baseline", "kernels", "iterations", "valid_samples_per_implementation",
+    "checksum_differences", "lions_binary_size", "go_binary_size", "summaries",
+    "raw_samples"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-06-object-performance-v1"},
+    "classification": {"const": "trend-only"},
+    "performance_conclusion": {"const": false},
+    "go_baseline": {"const": "go1.24.6"},
+    "kernels": {
+      "const": ["string", "slice", "map", "interface", "closure", "defer"]
+    },
+    "iterations": {"type": "integer", "minimum": 1},
+    "valid_samples_per_implementation": {"type": "integer", "minimum": 3},
+    "checksum_differences": {"const": 0},
+    "lions_binary_size": {"type": "integer", "minimum": 1},
+    "go_binary_size": {"type": "integer", "minimum": 1},
+    "summaries": {"type": "array", "minItems": 12, "maxItems": 12},
+    "raw_samples": {"type": "array", "minItems": 96, "maxItems": 96}
+  },
+  "additionalProperties": false
+}

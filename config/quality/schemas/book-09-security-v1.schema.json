@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lions-lang.invalid/schemas/book-09-security-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "resolver_rejections", "archive_store_rejections", "vendor_rejections", "workflow_negative_cases", "accepted_corruptions", "credential_leaks", "nonfixture_network_connections", "private_proxy_requests", "shell_expansions", "system_go_invocations", "failed_publications", "orphaned_tools", "temporary_file_leaks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "book-09-security-v1"},
+    "resolver_rejections": {"const": 3},
+    "archive_store_rejections": {"const": 11},
+    "vendor_rejections": {"const": 5},
+    "workflow_negative_cases": {"const": 5},
+    "accepted_corruptions": {"const": 0},
+    "credential_leaks": {"const": 0},
+    "nonfixture_network_connections": {"const": 0},
+    "private_proxy_requests": {"const": 0},
+    "shell_expansions": {"const": 0},
+    "system_go_invocations": {"const": 0},
+    "failed_publications": {"const": 0},
+    "orphaned_tools": {"const": 0},
+    "temporary_file_leaks": {"const": 0}
+  }
+}

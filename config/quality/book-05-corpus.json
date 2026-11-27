@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "id": "book-05-corpus-v1",
+  "book": 5,
+  "primary_target": "x86_64-unknown-linux-gnu",
+  "cross_targets": ["aarch64-unknown-linux-gnu"],
+  "profiles": ["debug", "release", "sanitize"],
+  "llvm_baseline": {
+    "version": "23.0.0git",
+    "targets_built": ["X86", "AArch64"],
+    "default_toolchain": "out/toolchains/llvm23"
+  },
+  "regression_manifests": {
+    "book01": "config/quality/book-01-corpus.json",
+    "book02": "config/quality/book-02-corpus.json",
+    "book03": "config/quality/book-03-corpus.json",
+    "book04": "config/quality/book-04-corpus.json"
+  },
+  "contracts": {
+    "call_abi": "docs/abi/call-abi-v0.md",
+    "llvm_lowering": "docs/abi/llvm-lowering-v0.md",
+    "runtime_declarations": "docs/runtime-contract/runtime-declarations-v0.md",
+    "mir_runtime": "docs/runtime-contract/mir-operations-v1.md"
+  },
+  "conformance_schema": "config/quality/schemas/book-05-conformance-v1.schema.json",
+  "allocation_free_performance_schema": "config/quality/schemas/book-05-allocation-free-performance-v1.schema.json",
+  "required_tests": [
+    "book05.chapter-00",
+    "book05.chapter-01",
+    "book05.chapter-02",
+    "book05.chapter-03",
+    "book05.chapter-04",
+    "book05.chapter-05",
+    "book05.chapter-06",
+    "book05.chapter-07",
+    "book05.chapter-08",
+    "book05.chapter-09",
+    "book05.chapter-10",
+    "book05.chapter-11",
+    "book05.chapter-12",
+    "book05.chapter-13",
+    "book05.chapter-14",
+    "book05.chapter-15",
+    "book05.chapter-16",
+    "book05.chapter-17",
+    "book05.chapter-18",
+    "book05.chapter-19",
+    "book05.conformance",
+    "book05.manifest",
+    "book05.manifest-selftest"
+  ],
+  "policy": {
+    "chapter_cases": 20,
+    "x86_64_optimization_executions": 2,
+    "lions_codegen_performance_profiles": 3,
+    "go_trend_baselines": 1,
+    "allocation_free_kernels": 3,
+    "allocation_free_variants": 2,
+    "allocation_free_valid_samples_per_variant": 30,
+    "allowed_allocation_free_heap_or_runtime_paths": 0,
+    "aarch64_object_executions": 1,
+    "runtime_declarations": 21,
+    "allowed_unproved_flags": 0,
+    "allowed_verifier_failures": 0,
+    "allowed_unclassified_differences": 0,
+    "allowed_crashes_or_timeouts": 0,
+    "allowed_missing_tests": 0
+  },
+  "cases": [
+    {
+      "id": "llvm-responsibility-boundary",
+      "chapter": "00",
+      "test": "book05.chapter-00",
+      "features": ["verified-mir-input", "target-registry", "fail-closed"],
+      "sources": ["include/lions/CodeGen/ProductionBackend.h", "docs/books/05-llvm-backend-abi-linking/README.md"]
+    },
+    {
+      "id": "target-triple-data-layout",
+      "chapter": "01",
+      "test": "book05.chapter-01",
+      "features": ["normalized-triple", "data-layout", "object-format"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "lions-type-layout",
+      "chapter": "02",
+      "test": "book05.chapter-02",
+      "features": ["padding", "pointer-bitmap", "llvm-struct-layout-cross-check"],
+      "sources": ["include/lions/CodeGen/ProductionBackend.h", "lib/CodeGen/ProductionBackend.cpp"]
+    },
+    {
+      "id": "semantic-lowering-contract",
+      "chapter": "03",
+      "test": "book05.chapter-03",
+      "features": ["integer-overflow", "poison", "flag-audit"],
+      "sources": ["docs/abi/llvm-lowering-v0.md", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "call-abi-v0",
+      "chapter": "04",
+      "test": "book05.chapter-04",
+      "features": ["register-stack", "multiple-result", "sret"],
+      "sources": ["docs/abi/call-abi-v0.md", "lib/CodeGen/ProductionBackend.cpp"]
+    },
+    {
+      "id": "llvm-context-ownership",
+      "chapter": "05",
+      "test": "book05.chapter-05",
+      "features": ["pimpl-lifetime", "module-verifier", "semantic-hash"],
+      "sources": ["include/lions/CodeGen/ProductionBackend.h", "lib/CodeGen/ProductionBackend.cpp"]
+    },
+    {
+      "id": "constant-global-registration",
+      "chapter": "06",
+      "test": "book05.chapter-06",
+      "features": ["constant", "module-section", "compiler-used"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "scalar-memory-addressing",
+      "chapter": "07",
+      "test": "book05.chapter-07",
+      "features": ["alloca-load-store", "safe-division", "no-inbounds"],
+      "sources": ["docs/abi/llvm-lowering-v0.md", "lib/CodeGen/ProductionBackend.cpp"]
+    },
+    {
+      "id": "cfg-switch-terminator",
+      "chapter": "08",
+      "test": "book05.chapter-08",
+      "features": ["basic-block", "switch-default", "llvm-verifier"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "multiple-return-call-boundary",
+      "chapter": "09",
+      "test": "book05.chapter-09",
+      "features": ["literal-struct-result", "abi-classification", "package-table-boundary"],
+      "sources": ["docs/abi/call-abi-v0.md", "tests/CodeGen/Book05Test.cpp", "tests/CodeGen/Inputs/book05_reference_callee.cpp"]
+    },
+    {
+      "id": "aggregate-dynamic-shell-layout",
+      "chapter": "10",
+      "test": "book05.chapter-10",
+      "features": ["slice-shell", "string-shell", "closure-shell"],
+      "sources": ["include/lions/CodeGen/ProductionBackend.h", "docs/abi/llvm-lowering-v0.md"]
+    },
+    {
+      "id": "runtime-operation-abi-v0",
+      "chapter": "11",
+      "test": "book05.chapter-11",
+      "features": ["21-versioned-symbols", "operation-frame", "effect-preservation"],
+      "sources": ["docs/runtime-contract/runtime-declarations-v0.md", "lib/CodeGen/ProductionBackend.cpp"]
+    },
+    {
+      "id": "safepoint-marker-feasibility",
+      "chapter": "12",
+      "test": "book05.chapter-12",
+      "features": ["convergent-call", "safepoint-audit", "stackmap-boundary"],
+      "sources": ["docs/adr/0023-versioned-runtime-declaration-and-convergent-safepoint-marker.md", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "passbuilder-optimization",
+      "chapter": "13",
+      "test": "book05.chapter-13",
+      "features": ["o0", "o2", "post-pipeline-verifier", "allocation-free-go-lions-trend"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "utils/codegen/run_book05_conformance.py", "utils/codegen/run_book05_allocation_free.py", "tests/CodeGen/Inputs/book05_allocation_free_kernels.go"]
+    },
+    {
+      "id": "target-machine-object-emission",
+      "chapter": "14",
+      "test": "book05.chapter-14",
+      "features": ["elf-object", "assembly", "atomic-publication"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "utils/codegen/run_book05_conformance.py"]
+    },
+    {
+      "id": "link-entry-registration",
+      "chapter": "15",
+      "test": "book05.chapter-15",
+      "features": ["lld-link", "c-main-adapter", "o0-o2-execution"],
+      "sources": ["utils/codegen/run_book05_conformance.py", "tests/CodeGen/Book05Test.cpp"]
+    },
+    {
+      "id": "dwarf-source-debug",
+      "chapter": "16",
+      "test": "book05.chapter-16",
+      "features": ["compile-unit", "subprogram", "local-variable"],
+      "sources": ["lib/CodeGen/ProductionBackend.cpp", "utils/codegen/run_book05_conformance.py"]
+    },
+    {
+      "id": "unwind-traceback-metadata",
+      "chapter": "17",
+      "test": "book05.chapter-17",
+      "features": ["uwtable", "eh-frame", "panic-boundary"],
+      "sources": ["docs/abi/llvm-lowering-v0.md", "utils/codegen/run_book05_conformance.py"]
+    },
+    {
+      "id": "x86-aarch64-matrix",
+      "chapter": "18",
+      "test": "book05.chapter-18",
+      "features": ["x86-64-execution", "aarch64-layout", "aarch64-object-disassembly"],
+      "sources": ["utils/bootstrap/build-llvm.sh", "utils/codegen/run_book05_conformance.py"]
+    },
+    {
+      "id": "abi-lowering-conformance",
+      "chapter": "19",
+      "test": "book05.chapter-19",
+      "features": ["schema-report", "negative-audit", "cross-target-conformance"],
+      "sources": ["tests/CodeGen/Book05Test.cpp", "utils/quality/check_book05.py"]
+    }
+  ],
+  "coverage": {
+    "positive": ["20-chapter-contract-cases", "x86-o0-o2-link-run", "aarch64-object-disassembly", "dwarf-unwind-inspection", "three-allocation-free-go-lions-kernels"],
+    "negative": ["invalid-target", "invalid-layout-abi", "unproved-flag-audit", "runtime-frame-adapter-boundary", "zero-allocation-symbol-and-go-escape-audit"],
+    "recovery": ["atomic-output-publication", "post-optimization-verifier", "unknown-target-fail-closed"],
+    "regression": ["all-book01-tests", "all-book02-tests", "all-book03-tests", "all-book04-tests"]
+  }
+}

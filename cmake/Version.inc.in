@@ -1,0 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Lions contributors
+// SPDX-License-Identifier: LicenseRef-Lions-Project
+
+#define LIONS_VERSION_STRING "@PROJECT_VERSION@-dev"
+
