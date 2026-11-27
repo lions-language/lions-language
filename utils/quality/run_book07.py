@@ -17,6 +17,7 @@ import sys
 import time
 import xml.etree.ElementTree as ElementTree
 
+from go_reference import go_executable
 from schema_subset import validate_instance
 
 
@@ -114,9 +115,7 @@ def host_details():
         "compiler": command_version([
             ROOT / "out/toolchains/llvm23/bin/clang++", "--version",
         ]),
-        "go": command_version([
-            ROOT.parent / "go-compiler-research/workspace/go/bin/go", "version",
-        ]),
+        "go": command_version([go_executable(), "version"]),
     }
 
 

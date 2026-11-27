@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 
 from check_book09 import active_tests, expected_tests, load, validate
+from go_reference import go_executable
 from schema_subset import validate_instance
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -281,7 +282,7 @@ def run_stage_stability(manifest, artifacts):
         "--mode", "stage", "--duration", str(manifest["policy"]["stage_stability_seconds"]),
         "--lion", ROOT / "out" / "book-09-release" / "lion",
         "--helper", ROOT / "out" / "book-09-release" / "lions-book09-command-workflow-helper",
-        "--go", ROOT.parent / "go-compiler-research" / "workspace" / "go" / "bin" / "go",
+        "--go", go_executable(),
         "--fixture-root", ROOT / "tests" / "Build" / "Inputs" / "book09-cli",
         "--module-manifest-producer",
         ROOT / "out" / "book-09-release" / "lions-book09-module-manifest-tests",

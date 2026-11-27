@@ -13,7 +13,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_GO = ROOT.parent / "go-compiler-research/workspace/go/bin/go"
+DEFAULT_GO_SOURCE = ROOT.parent / "go-compiler-research/workspace/go"
 SOURCE = ROOT / "tests/MIR/Inputs/differential.go"
 
 
@@ -45,7 +45,8 @@ def atomic_json(path, value):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lions", required=True)
-    parser.add_argument("--go", default=str(DEFAULT_GO))
+    go_source = Path(os.environ.get("LIONS_GO_SOURCE") or DEFAULT_GO_SOURCE)
+    parser.add_argument("--go", default=str(go_source / "bin/go"))
     parser.add_argument("--report", required=True)
     arguments = parser.parse_args()
     try:

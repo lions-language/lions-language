@@ -17,6 +17,8 @@ import sys
 import time
 import xml.etree.ElementTree as ElementTree
 
+from go_reference import go_executable
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "config/quality/book-04-corpus.json"
@@ -110,7 +112,7 @@ def host_details():
         "cmake": command_version(["cmake", "--version"]),
         "ninja": command_version(["ninja", "--version"]),
         "compiler": command_version([ROOT / "out/toolchains/llvm23/bin/clang++", "--version"]),
-        "go": command_version([ROOT.parent / "go-compiler-research/workspace/go/bin/go", "version"]),
+        "go": command_version([go_executable(), "version"]),
     }
 
 

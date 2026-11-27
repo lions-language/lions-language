@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
-#include <bit>
 #include <cstddef>
 #include <cstring>
 #include <limits>
@@ -278,6 +277,12 @@ template <typename Word> Word loadMapWord(const void *bytes) noexcept {
   return word;
 }
 
+template <unsigned Bits> constexpr std::uint64_t rotateMapWord(std::uint64_t word) noexcept {
+  constexpr unsigned width = std::numeric_limits<std::uint64_t>::digits;
+  static_assert(Bits > 0 && Bits < width);
+  return (word << Bits) | (word >> (width - Bits));
+}
+
 std::uint64_t hashMapBytes(const void *data, std::size_t size, std::uint64_t seed) noexcept {
   const auto *bytes = static_cast<const std::byte *>(data);
   std::uint64_t hash = seed ^ (static_cast<std::uint64_t>(size) * UINT64_C(0x9e3779b97f4a7c15));
@@ -296,7 +301,7 @@ std::uint64_t hashMapBytes(const void *data, std::size_t size, std::uint64_t see
       bytes += 32U;
       size -= 32U;
     } while (size >= 32U);
-    hash = a ^ std::rotl(b, 17) ^ std::rotl(c, 33) ^ std::rotl(d, 49);
+    hash = a ^ rotateMapWord<17>(b) ^ rotateMapWord<33>(c) ^ rotateMapWord<49>(d);
   }
   while (size >= 8U) {
     hash = mixMapHash(hash ^ loadMapWord<std::uint64_t>(bytes));

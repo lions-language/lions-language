@@ -105,6 +105,13 @@ include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 3.7 REQUIRED COMPONENTS Interpreter)
 
+  set(lions_default_go_source "$ENV{LIONS_GO_SOURCE}")
+  if(lions_default_go_source STREQUAL "")
+    set(lions_default_go_source "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go")
+  endif()
+  set(LIONS_GO_SOURCE "${lions_default_go_source}" CACHE PATH
+    "Go 1.24.6 source checkout with a built bin/go, used by the test suite")
+
   add_test(NAME book01.toolchain-probe COMMAND lions-toolchain-probe)
   set_tests_properties(
     book01.toolchain-probe
@@ -249,6 +256,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/compatibility/generate_go_inventory.py"
+      --go-root "${LIONS_GO_SOURCE}"
       --check
   )
 
@@ -263,6 +271,7 @@ if(BUILD_TESTING)
   set_tests_properties(
     book01.performance-harness-selftest
     PROPERTIES
+      ENVIRONMENT "LIONS_GO_SOURCE=${LIONS_GO_SOURCE}"
       RUN_SERIAL TRUE
       TIMEOUT 180
       PASS_REGULAR_EXPRESSION "PASS performance harness self-test"
@@ -314,6 +323,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/syntax/check_go_grammar.py"
+      --go-root "${LIONS_GO_SOURCE}"
       --check
   )
   set_tests_properties(
@@ -328,6 +338,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/syntax/check_go_grammar.py"
+      --go-root "${LIONS_GO_SOURCE}"
       --self-test
   )
   set_tests_properties(
@@ -358,6 +369,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/syntax/generate_unicode_tables.py"
+      --go-root "${LIONS_GO_SOURCE}"
       --check
   )
   set_tests_properties(
@@ -405,6 +417,7 @@ if(BUILD_TESTING)
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/syntax/run_differential.py"
       --lion
       "$<TARGET_FILE:lion>"
+      --go-source "${LIONS_GO_SOURCE}"
       --report
       "${CMAKE_CURRENT_BINARY_DIR}/book02-differential.json"
   )
@@ -492,6 +505,7 @@ if(BUILD_TESTING)
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/semantics/run_semantic_differential.py"
       --lions
       "$<TARGET_FILE:lions-semantic-differential-tests>"
+      --go-source "${LIONS_GO_SOURCE}"
       --report
       "${CMAKE_CURRENT_BINARY_DIR}/book03-semantic-differential.json"
   )
@@ -509,6 +523,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/semantics/check_go_semantics.py"
+      --go-source "${LIONS_GO_SOURCE}"
       --check
   )
   set_tests_properties(
@@ -523,6 +538,7 @@ if(BUILD_TESTING)
     COMMAND
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/semantics/check_go_semantics.py"
+      --go-source "${LIONS_GO_SOURCE}"
       --self-test
   )
   set_tests_properties(
@@ -590,7 +606,7 @@ if(BUILD_TESTING)
       --lions
       "$<TARGET_FILE:lions-book04-tests>"
       --go
-      "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      "${LIONS_GO_SOURCE}/bin/go"
       --report
       "${CMAKE_CURRENT_BINARY_DIR}/book04-mir-differential.json"
   )
@@ -665,7 +681,7 @@ if(BUILD_TESTING)
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
       --llvm-objdump "${LLVM_TOOLS_BINARY_DIR}/llvm-objdump"
       --llvm-dwarfdump "${LLVM_TOOLS_BINARY_DIR}/llvm-dwarfdump"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --go-source "${CMAKE_CURRENT_SOURCE_DIR}/tests/CodeGen/Inputs/book05_baseline.go"
       --reference-callee "${CMAKE_CURRENT_SOURCE_DIR}/tests/CodeGen/Inputs/book05_reference_callee.cpp"
       --allocation-kernel-source "${CMAKE_CURRENT_SOURCE_DIR}/tests/CodeGen/Inputs/book05_allocation_free_kernels.go"
@@ -771,7 +787,7 @@ if(BUILD_TESTING)
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/runtime/run_book06_performance.py"
       --lions "$<TARGET_FILE:lions-book06-benchmark>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --go-source
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Runtime/Inputs/book06_benchmark.go"
       --work-dir "${CMAKE_CURRENT_BINARY_DIR}/book06-performance"
@@ -1307,7 +1323,7 @@ if(BUILD_TESTING)
       "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/runtime/run_book07_performance.py"
       --lions "$<TARGET_FILE:lions-book07-benchmark>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --go-source "${CMAKE_CURRENT_SOURCE_DIR}/tests/Runtime/Inputs/book07_benchmark.go"
       --work-dir "${CMAKE_CURRENT_BINARY_DIR}/book07-performance"
       --report "${CMAKE_CURRENT_BINARY_DIR}/book07-performance.json"
@@ -1773,7 +1789,7 @@ if(BUILD_TESTING)
   add_test(NAME book08.performance COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/utils/runtime/run_book08_performance.py"
     --lions "$<TARGET_FILE:lions-book08-benchmark>"
-    --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+    --go "${LIONS_GO_SOURCE}/bin/go"
     --go-source "${CMAKE_CURRENT_SOURCE_DIR}/tests/Runtime/Inputs/book08_benchmark.go"
     --work-dir "${CMAKE_CURRENT_BINARY_DIR}/book08-performance"
     --report "${CMAKE_CURRENT_BINARY_DIR}/book08-performance.json")
@@ -1833,7 +1849,7 @@ if(BUILD_TESTING)
     add_test(NAME ${book09_source_test} COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/build/run_book09_source_selection.py"
       --selector "$<TARGET_FILE:lions-book09-source-selection-tests>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --report "${CMAKE_CURRENT_BINARY_DIR}/${book09_source_test}.json")
     set_tests_properties(${book09_source_test} PROPERTIES TIMEOUT 120 PASS_REGULAR_EXPRESSION
       "PASS Book 9 source selection: 4 Go 1.24.6 matrices, 10 invalid mutations, 0 differences")
@@ -1898,7 +1914,7 @@ if(BUILD_TESTING)
       --producer "$<TARGET_FILE:lions-book09-export-metadata-tests>"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --go-fixture
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-export-generics"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/${book09_export_test}"
@@ -1920,7 +1936,7 @@ if(BUILD_TESTING)
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/build/run_book09_archive_link.py"
       --producer "$<TARGET_FILE:lions-book09-archive-link-tests>"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --go-fixture
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-archive-link"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/${book09_archive_test}"
@@ -1955,7 +1971,7 @@ if(BUILD_TESTING)
     add_test(NAME ${book09_manifest_test} COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/build/run_book09_module_manifest.py"
       --producer "$<TARGET_FILE:lions-book09-module-manifest-tests>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --fixture-root "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-module-graphs"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/${book09_manifest_test}"
       --report "${CMAKE_CURRENT_BINARY_DIR}/${book09_manifest_test}.json")
@@ -1973,7 +1989,7 @@ if(BUILD_TESTING)
     add_test(NAME ${book09_resolution_test} COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/build/run_book09_module_resolution.py"
       --producer "$<TARGET_FILE:lions-book09-module-resolution-tests>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --fixture-root "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-module-resolution"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/${book09_resolution_test}"
       --report "${CMAKE_CURRENT_BINARY_DIR}/${book09_resolution_test}.json")
@@ -2020,7 +2036,7 @@ if(BUILD_TESTING)
       --mode ${mode}
       --lion "$<TARGET_FILE:lion>"
       --helper "$<TARGET_FILE:lions-book09-command-workflow-helper>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --fixture-root "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-cli"
       --module-manifest-producer "$<TARGET_FILE:lions-book09-module-manifest-tests>"
       --module-resolution-producer "$<TARGET_FILE:lions-book09-module-resolution-tests>"
@@ -2049,7 +2065,7 @@ if(BUILD_TESTING)
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/build/run_book09_local_production.py"
       --mode ${mode}
       --lion "$<TARGET_FILE:lion>"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --fixture-root
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Build/Inputs/book09-local-production"
@@ -2192,7 +2208,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_abi_probe.py"
       --probe "$<TARGET_FILE:lions-book10-internal-abi-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/stdlib.internal-abi-production-probe"
       --report "${CMAKE_CURRENT_BINARY_DIR}/stdlib.internal-abi-production-probe.json")
@@ -2224,7 +2240,7 @@ if(BUILD_TESTING)
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
       --surface-inspector "$<TARGET_FILE:lions-book10-encoding-surface-tests>"
       --descriptor-inspector "$<TARGET_FILE:lions-book10-descriptor-abi-tests>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
       --llvm-objdump "${LLVM_TOOLS_BINARY_DIR}/llvm-objdump"
@@ -2239,7 +2255,7 @@ if(BUILD_TESTING)
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
       --surface-inspector "$<TARGET_FILE:lions-book10-container-list-surface-tests>"
       --descriptor-inspector "$<TARGET_FILE:lions-book10-descriptor-abi-tests>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2253,7 +2269,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_byteorder_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2268,7 +2284,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_runtime_math_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2282,7 +2298,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_runtime_sys_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2297,7 +2313,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_itoa_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2312,7 +2328,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_godebugs_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2327,7 +2343,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_profilerecord_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2342,7 +2358,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_coverage_rtcov_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2357,7 +2373,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_coverage_uleb128_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2372,7 +2388,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_coverage_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2387,7 +2403,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_coverage_calloc_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2402,7 +2418,7 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_internal_sanitizer_stubs_probe.py"
       --probe "$<TARGET_FILE:lions-book10-package-probe>"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
@@ -2465,7 +2481,7 @@ if(BUILD_TESTING)
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-objcopy "${LLVM_TOOLS_BINARY_DIR}/llvm-objcopy"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
-      --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+      --go-root "${LIONS_GO_SOURCE}"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/book10.slice-06-capsule"
       --report "${CMAKE_CURRENT_BINARY_DIR}/book10.slice-06-capsule.json"
       ${book10_core_capsule_sanitizer_argument})
@@ -2488,7 +2504,7 @@ if(BUILD_TESTING)
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-objcopy "${LLVM_TOOLS_BINARY_DIR}/llvm-objcopy"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/book11.core-benchmark-protocol"
       --report "${CMAKE_CURRENT_BINARY_DIR}/book11.core-benchmark-protocol.json"
       ${book11_core_protocol_sanitizer_argument})
@@ -2593,7 +2609,7 @@ if(BUILD_TESTING)
       --clang "${LLVM_TOOLS_BINARY_DIR}/clang++"
       --llvm-objcopy "${LLVM_TOOLS_BINARY_DIR}/llvm-objcopy"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --artifact-directory
         "${CMAKE_CURRENT_SOURCE_DIR}/out/book-12-optimization/post-v2-r4/${book12_build_profile}/v2-generality-regression"
       --report
@@ -2641,7 +2657,7 @@ if(BUILD_TESTING)
       --llvm-objcopy "${LLVM_TOOLS_BINARY_DIR}/llvm-objcopy"
       --llvm-readobj "${LLVM_TOOLS_BINARY_DIR}/llvm-readobj"
       --llvm-objdump "${LLVM_TOOLS_BINARY_DIR}/llvm-objdump"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --artifact-directory
         "${CMAKE_CURRENT_SOURCE_DIR}/out/book-12-optimization/post-v2-r4/${book12_build_profile}/v2-type-escape-regression"
       --report
@@ -2696,7 +2712,7 @@ if(BUILD_TESTING)
       --binary-directory "${CMAKE_CURRENT_BINARY_DIR}"
       --lion "$<TARGET_FILE:lion>"
       --linker "${LLVM_TOOLS_BINARY_DIR}/clang++"
-      --go "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go/bin/go"
+      --go "${LIONS_GO_SOURCE}/bin/go"
       --artifact-directory
         "${CMAKE_CURRENT_SOURCE_DIR}/out/book-12-optimization/matrix-expansion-v2-20260910/V2-MX15/${book12_build_profile}/final-audit"
       --report
@@ -2901,13 +2917,15 @@ if(BUILD_TESTING)
       "PASS Book 10 source Select: HIR/MIR/LLVM v1 producer, scalar/pointer/aggregate/interface roots, default/break/blocking exact")
 
   add_test(NAME book10.inventory COMMAND "${Python3_EXECUTABLE}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/generate_book10_inventory.py" --check)
+    "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/generate_book10_inventory.py"
+    --go-root "${LIONS_GO_SOURCE}" --check)
   set_tests_properties(book10.inventory PROPERTIES TIMEOUT 120
     PASS_REGULAR_EXPRESSION
       "PASS Book 10 inventory: 345 packages, 169 API packages, 18911 records, 452 provider requirements")
 
   add_test(NAME book10.inventory-selftest COMMAND "${Python3_EXECUTABLE}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/generate_book10_inventory.py" --self-test)
+    "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/generate_book10_inventory.py"
+    --go-root "${LIONS_GO_SOURCE}" --self-test)
   set_tests_properties(book10.inventory-selftest PROPERTIES TIMEOUT 120
     PASS_REGULAR_EXPRESSION
       "PASS Book 10 inventory self-test: 14 invalid mutations rejected")
@@ -2980,7 +2998,7 @@ if(BUILD_TESTING)
     "${CMAKE_CURRENT_SOURCE_DIR}/utils/stdlib/run_book10_sdk_bootstrap.py"
     --lion "$<TARGET_FILE:lion>"
     --descriptor-inspector "$<TARGET_FILE:lions-book10-descriptor-abi-tests>"
-    --go-root "${CMAKE_CURRENT_SOURCE_DIR}/../go-compiler-research/workspace/go"
+    --go-root "${LIONS_GO_SOURCE}"
     --artifact-directory "${CMAKE_CURRENT_BINARY_DIR}/book10.foundation-sdk"
     --report "${CMAKE_CURRENT_BINARY_DIR}/book10.foundation-sdk.json")
   set_tests_properties(book10.foundation-sdk PROPERTIES TIMEOUT 300

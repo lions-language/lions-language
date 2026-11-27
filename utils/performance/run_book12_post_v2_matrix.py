@@ -35,7 +35,8 @@ DEFAULT_GROUPS = ("scheduler", "channel", "select", "pointer-gc", "map", "slice"
 CACHE = REPO_ROOT / "out/book-11-release"
 RUNTIME = CACHE / "components/Runtime/liblionsRuntime.a"
 TOOLS = REPO_ROOT / "out/toolchains/llvm23/bin"
-GO = REPO_ROOT.parent / "go-compiler-research/workspace/go/bin/go"
+DEFAULT_GO_SOURCE = REPO_ROOT.parent / "go-compiler-research/workspace/go"
+GO = Path(os.environ.get("LIONS_GO_SOURCE") or DEFAULT_GO_SOURCE).resolve() / "bin/go"
 
 
 def run(command, log, environment):

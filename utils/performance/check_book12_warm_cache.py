@@ -142,9 +142,10 @@ def main():
     arguments = parser.parse_args()
     try:
         directory = task_directory(arguments.artifact_directory)
-        for name in ("source", "book10_handoff", "producer", "runtime_library",
-                     "clang", "llvm_objcopy", "llvm_readobj"):
+        for name in ("source", "book10_handoff", "producer", "runtime_library"):
             setattr(arguments, name, repository_file(getattr(arguments, name), name))
+        for name in ("clang", "llvm_objcopy", "llvm_readobj"):
+            setattr(arguments, name, getattr(arguments, name).resolve())
         arguments.include_root = Path(arguments.include_root).resolve()
         require(arguments.include_root.is_dir(), "include root is missing")
         if directory.exists():

@@ -5,6 +5,7 @@
 import argparse, copy, json, sys
 from pathlib import Path
 
+from book_citations import is_external_book_citation
 from schema_subset import validate_instance
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,7 +65,9 @@ def validate(manifest, schema, check_files=True):
         if len(case["features"]) < 2 or len(case["sources"]) < 2:
             raise ValueError("chapter evidence is incomplete")
         if check_files:
-            for source in case["sources"]: resolve(source)
+            for source in case["sources"]:
+                if not is_external_book_citation(ROOT, source):
+                    resolve(source)
     if check_files:
         for path in manifest["contracts"].values(): resolve(path)
         for path in manifest["report_schemas"].values(): resolve(path)

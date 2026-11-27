@@ -20,6 +20,7 @@ import zipfile
 from pathlib import Path
 
 from check_book10 import MANIFEST, SCHEMA, load, validate
+from go_reference import go_executable
 from schema_subset import validate_instance
 
 
@@ -407,7 +408,7 @@ def version_output(command):
 def environment_snapshot(child_max_rss_kib):
     values = {
         "target": "x86_64-unknown-linux-gnu",
-        "go": version_output([ROOT.parent / "go-compiler-research/workspace/go/bin/go", "version"]),
+        "go": version_output([go_executable(), "version"]),
         "llvm": version_output([ROOT / "out/toolchains/llvm23/bin/clang++", "--version"]),
         "lions": version_output([ROOT / "out/book-10-release/lion", "--version"]),
         "git_commit": version_output(["git", "rev-parse", "HEAD"]),

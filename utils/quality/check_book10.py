@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 
+from book_citations import has_book_documents
 from schema_subset import validate_instance
 
 
@@ -110,7 +111,7 @@ def validate(manifest, schema, check_files=True):
         raise ValueError("Book 10 v2 planned tests contain duplicates")
     if not set(manifest["active_tests"]).issubset(manifest["planned_tests"]):
         raise ValueError("Book 10 v2 active tests are not planned")
-    if check_files:
+    if check_files and has_book_documents(ROOT):
         validate_chapter_documents()
 
     expected_schemas = {

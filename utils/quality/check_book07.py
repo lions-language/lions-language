@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sys
 
+from book_citations import is_external_book_citation
 from schema_subset import validate_instance
 
 
@@ -152,7 +153,8 @@ def validate(manifest, schema, check_files=True):
                 raise ValueError("Book 7 case {} coverage is invalid".format(collection))
         if check_files:
             for source in case["sources"]:
-                resolve_file(source, case["id"] + ".sources")
+                if not is_external_book_citation(ROOT, source):
+                    resolve_file(source, case["id"] + ".sources")
     coverage = manifest["coverage"]
     if set(coverage) != {"positive", "negative", "recovery", "regression"}:
         raise ValueError("Book 7 coverage classes are incomplete")

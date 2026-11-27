@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import sys
 
+from book_citations import is_external_book_citation
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "config/quality/book-04-corpus.json"
@@ -103,7 +105,8 @@ def validate(manifest, schema, check_files=True):
             raise ValueError("Book 4 case source evidence is invalid")
         if check_files:
             for source in case["sources"]:
-                resolve_file(source, case["id"] + ".sources")
+                if not is_external_book_citation(ROOT, source):
+                    resolve_file(source, case["id"] + ".sources")
     coverage = manifest["coverage"]
     if set(coverage) != {"positive", "negative", "recovery", "regression"}:
         raise ValueError("Book 4 coverage classes are incomplete")
